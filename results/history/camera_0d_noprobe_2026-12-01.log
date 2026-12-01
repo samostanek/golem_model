@@ -1,0 +1,3 @@
+camera {'br_stray_rel': np.float64(0.108), 'g_vertical_mT': np.float64(0.007), 'z0_mm': np.float64(-4.702)} 1-sigma [0.021 0.012 0.543] within 15.0 mm: 37/39 (35 with a vertical waveform); median rms 6.2 mm (before 6.2); spread of measured z 8.5 mm
+[camera] 19 s
+$P -u calibrate.py camera  73.06s user 1.39s system 391% cpu 19.035 total

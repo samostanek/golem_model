@@ -1,0 +1,55 @@
+{
+ "shot": 55039,
+ "t_plasma_start": 2.808,
+ "t_plasma_end": 26.652,
+ "t_plasma_duration": 23.844,
+ "b_plasma": 1.0,
+ "U_Bt_final": 1203.0,
+ "U_CD_final": 551.0,
+ "U_bt_discharge_request": 1200.0,
+ "U_cd_discharge_request": 550.0,
+ "p_working_gas_discharge_request": 8.0,
+ "p_chamber_pressure_predischarge": 7.76,
+ "t_bt_discharge_request": 1000.0,
+ "t_cd_discharge_request": 1200.0,
+ "outcome": "completed",
+ "comment": "Torino  2026 Group 01 p=8 mPa group 4D test 6",
+ "parameters": {
+  "infrastructure.toroidal_magnetic_field": {
+   "voltage_v": 1200.0,
+   "hold_for_trigger": 1.0,
+   "charge_tolerance_fraction": 0.15
+  },
+  "infrastructure.toroidal_electric_field": {
+   "voltage_v": 550.0,
+   "connect_primary": 1.0,
+   "charge_tolerance_fraction": 0.15
+  },
+  "infrastructure.triggering": {
+   "bt_delay_us": 1000.0,
+   "ecd_delay_us": 1200.0,
+   "das_delay_us": 0.0,
+   "das_duration_us": 100000.0,
+   "bt_duration_us": 100000.0,
+   "ecd_duration_us": 100000.0
+  },
+  "infrastructure.working_gas": {
+   "gas": "H2",
+   "pressure_mpa": 8.0
+  },
+  "infrastructure.capacitor_charging": {
+   "measure_response": 1.0
+  }
+ },
+ "modules": [
+  "diagnostics.basic_diagnostics",
+  "diagnostics.fast_cameras",
+  "diagnostics.interferometry",
+  "diagnostics.mini_spectrometer",
+  "infrastructure.capacitor_charging",
+  "infrastructure.toroidal_electric_field",
+  "infrastructure.toroidal_magnetic_field",
+  "infrastructure.triggering",
+  "infrastructure.working_gas"
+ ]
+}

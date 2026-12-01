@@ -1,0 +1,113 @@
+{
+ "T2": {
+  "target": [
+   7500,
+   3.6,
+   24,
+   46,
+   62
+  ],
+  "version": "1.3.0",
+  "Kp": -4096,
+  "Ki": 0,
+  "setpoint": "0,0;3.6,0;24,5597;46,5597;62,0;64,0",
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4676;33,1428;38,4986;43,6680;48,7190;54,7200;64,0",
+  "metrics": {
+   "duration_ms": 53.4,
+   "end": "quench as the core saturates (flux exhausted)",
+   "flat_mean_kA": 7.675,
+   "flat_pp_pct": 14.56,
+   "flat_rms_pct": 4.03,
+   "flat_offset_pct": 2.34,
+   "up_rate_kA_ms": 0.333,
+   "up_lin_rms_pct": 2.7,
+   "down_rate_kA_ms": -0.409,
+   "down_lin_rms_pct": 0.48,
+   "Ip_at_end_kA": 2.65,
+   "t_below10_ms": 57.3,
+   "overrun_ms": 0.0,
+   "rms_pct": 5.27,
+   "ok": true,
+   "q_min": 4.67,
+   "Ia_max_A": 158.7,
+   "dac_saturated_ms": 25.6,
+   "k1_overflow": false,
+   "U_loop_mean_V": 3.23,
+   "phi_end_Vs": 0.187
+  }
+ },
+ "T3": {
+  "target": [
+   7500,
+   3.6,
+   24,
+   46,
+   62
+  ],
+  "version": "1.3.0",
+  "Kp": 0,
+  "Ki": 0,
+  "setpoint": "0,0;3.6,0;24,5597;46,5597;62,0;64,0",
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-6569;15,-6599;19,-7146;23,-5531;28,1312;33,7199;38,7200;43,5392;48,-2632;54,-7200;64,0",
+  "metrics": {
+   "duration_ms": 49.33,
+   "end": "quench as the core saturates (flux exhausted)",
+   "flat_mean_kA": 7.577,
+   "flat_pp_pct": 8.05,
+   "flat_rms_pct": 2.02,
+   "flat_offset_pct": 1.03,
+   "up_rate_kA_ms": 0.388,
+   "up_lin_rms_pct": 3.23,
+   "down_rate_kA_ms": -0.483,
+   "down_lin_rms_pct": 0.31,
+   "Ip_at_end_kA": 4.42,
+   "t_below10_ms": 53.1,
+   "overrun_ms": 0.0,
+   "rms_pct": 8.56,
+   "ok": true,
+   "q_min": 4.6,
+   "Ia_max_A": 131.8,
+   "dac_saturated_ms": 0.0,
+   "k1_overflow": false,
+   "U_loop_mean_V": 3.53,
+   "phi_end_Vs": 0.1883
+  }
+ },
+ "T5": {
+  "target": [
+   7500,
+   3.6,
+   24,
+   46,
+   62
+  ],
+  "version": "1.3.0",
+  "Kp": -4096,
+  "Ki": -1,
+  "setpoint": "0,0;3.6,0;24,5597;46,5597;62,0;64,0",
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7154;11,-7138;15,-7115;19,-7118;23,-7122;28,-4273;33,1522;38,4362;43,5568;48,5978;54,6201;64,0",
+  "metrics": {
+   "duration_ms": 53.65,
+   "end": "quench as the core saturates (flux exhausted)",
+   "flat_mean_kA": 7.717,
+   "flat_pp_pct": 14.25,
+   "flat_rms_pct": 4.35,
+   "flat_offset_pct": 2.89,
+   "up_rate_kA_ms": 0.361,
+   "up_lin_rms_pct": 2.26,
+   "down_rate_kA_ms": -0.411,
+   "down_lin_rms_pct": 0.47,
+   "Ip_at_end_kA": 2.61,
+   "t_below10_ms": 57.6,
+   "overrun_ms": 0.0,
+   "rms_pct": 4.81,
+   "ok": true,
+   "q_min": 4.63,
+   "Ia_max_A": 158.4,
+   "dac_saturated_ms": 26.0,
+   "k1_overflow": false,
+   "U_loop_mean_V": 3.22,
+   "phi_end_Vs": 0.187
+  }
+ }
+}

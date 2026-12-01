@@ -1,0 +1,21 @@
+ok test_wrap14_is_the_K2_quirk
+ok test_output_integrator_rate_is_954_per_second_at_Kp_4096
+ok test_K1_overflow_jumps_to_the_opposite_full_scale
+ok test_K19_window_end_drops_dac_to_zero
+ok test_commandline_and_window
+ok test_version_1_3_0_sets_the_130_ms_window_and_the_K1_fix
+ok test_K1_fixed_holds_at_the_end_reached
+ok test_fpga_model_matches_the_1_3_0_rtl
+ok test_bt_fit_reproduces_55094
+ok test_measured_amplifier_and_sign
+ok test_closed_form_circuit_step_equals_the_6x6_solve
+ok test_trapezoid_metrics_score_a_perfect_trapezoid_zero
+ok test_fit_trapezoid_recovers_a_known_trapezoid
+Traceback (most recent call last):
+  File "/Users/samuelstanek/Downloads/temp_golem_KB/golem_model/test_model.py", line 378, in <module>
+    fn()
+    ~~^^
+  File "/Users/samuelstanek/Downloads/temp_golem_KB/golem_model/test_model.py", line 180, in test_build_flattop_T2_numbers_hold
+    assert abs(m[k] - v) <= T2_TOL[k], (k, m[k], v)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('rms_pct', 12.61, 9.6)

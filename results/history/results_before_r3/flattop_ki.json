@@ -1,0 +1,326 @@
+[
+ {
+  "name": "FF, Kp \u22124096 (T2)",
+  "Kp": -4096,
+  "Ki": 0,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4676;33,1428;38,4986;43,6680;48,7190;54,7200;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4676;33,1428;38,4986;43,6680;48,7190;54,7200;64,0',PID_Kp=-4096,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 5.27,
+   "flat_rms_pct": 4.03,
+   "up_lin_rms_pct": 2.7,
+   "down_lin_rms_pct": 0.48,
+   "t_below10_ms": 57.3,
+   "Ia_max_A": 158.7,
+   "dac_saturated_ms": 25.6
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 11.08,
+   "flat_rms_pct": 10.78,
+   "down_lin_rms_pct": 0.35,
+   "t_below10_ms": 59.75,
+   "dac_saturated_ms": 26.1,
+   "level_p10": 6.77,
+   "level_p90": 8.61
+  }
+ },
+ {
+  "name": "FF, Kp \u22124096, Ki \u22121 (T5)",
+  "Kp": -4096,
+  "Ki": -1,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7154;11,-7138;15,-7115;19,-7118;23,-7122;28,-4273;33,1522;38,4362;43,5568;48,5978;54,6201;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7154;11,-7138;15,-7115;19,-7118;23,-7122;28,-4273;33,1522;38,4362;43,5568;48,5978;54,6201;64,0',PID_Kp=-4096,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 4.81,
+   "flat_rms_pct": 4.35,
+   "up_lin_rms_pct": 2.26,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 57.6,
+   "Ia_max_A": 158.4,
+   "dac_saturated_ms": 26.0
+  },
+  "mc": {
+   "n": 32,
+   "rms_pct": 7.37,
+   "flat_rms_pct": 7.36,
+   "down_lin_rms_pct": 0.51,
+   "t_below10_ms": 58.95,
+   "dac_saturated_ms": 26.4,
+   "level_p10": 6.89,
+   "level_p90": 8.42
+  }
+ },
+ {
+  "name": "FF, Kp \u22124096, Ki \u22122",
+  "Kp": -4096,
+  "Ki": -2,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4247;33,1665;38,5099;43,6721;48,7199;54,7200;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4247;33,1665;38,5099;43,6721;48,7199;54,7200;64,0',PID_Kp=-4096,PID_Ki=-2,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 4.92,
+   "flat_rms_pct": 4.42,
+   "up_lin_rms_pct": 2.87,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 57.7,
+   "Ia_max_A": 158.4,
+   "dac_saturated_ms": 26.2
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 10.15,
+   "flat_rms_pct": 8.17,
+   "down_lin_rms_pct": 0.38,
+   "t_below10_ms": 58.05,
+   "dac_saturated_ms": 26.6,
+   "level_p10": 7.43,
+   "level_p90": 8.8
+  }
+ },
+ {
+  "name": "FF, Kp \u22122048, Ki \u22121",
+  "Kp": -2048,
+  "Ki": -1,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4392;33,1617;38,5094;43,6727;48,7200;54,7200;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4392;33,1617;38,5094;43,6727;48,7200;54,7200;64,0',PID_Kp=-2048,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 4.84,
+   "flat_rms_pct": 4.27,
+   "up_lin_rms_pct": 2.06,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 57.6,
+   "Ia_max_A": 158.5,
+   "dac_saturated_ms": 26.0
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 9.19,
+   "flat_rms_pct": 8.96,
+   "down_lin_rms_pct": 0.35,
+   "t_below10_ms": 55.8,
+   "dac_saturated_ms": 24.2,
+   "level_p10": 6.6,
+   "level_p90": 8.88
+  }
+ },
+ {
+  "name": "FF, Kp \u22121024, Ki \u22121",
+  "Kp": -1024,
+  "Ki": -1,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4436;33,1597;38,5084;43,6720;48,7198;54,7200;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4436;33,1597;38,5084;43,6720;48,7198;54,7200;64,0',PID_Kp=-1024,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 4.85,
+   "flat_rms_pct": 4.23,
+   "up_lin_rms_pct": 1.98,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 57.5,
+   "Ia_max_A": 158.6,
+   "dac_saturated_ms": 25.9
+  },
+  "mc": {
+   "n": 33,
+   "rms_pct": 10.36,
+   "flat_rms_pct": 9.65,
+   "down_lin_rms_pct": 0.43,
+   "t_below10_ms": 57.9,
+   "dac_saturated_ms": 26.1,
+   "level_p10": 6.86,
+   "level_p90": 8.53
+  }
+ },
+ {
+  "name": "FF, Ki \u22121",
+  "Kp": 0,
+  "Ki": -1,
+  "fitted_ff": true,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4487;33,1556;38,5059;43,6711;48,7196;54,7200;64,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0;8,-7200;11,-7200;15,-7200;19,-7200;23,-7200;28,-4487;33,1556;38,5059;43,6711;48,7196;54,7200;64,0',PID_Kp=0,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\"",
+  "nominal": {
+   "rms_pct": 4.88,
+   "flat_rms_pct": 4.18,
+   "up_lin_rms_pct": 1.95,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 57.5,
+   "Ia_max_A": 158.6,
+   "dac_saturated_ms": 25.8
+  },
+  "mc": {
+   "n": 33,
+   "rms_pct": 10.48,
+   "flat_rms_pct": 10.92,
+   "down_lin_rms_pct": 0.38,
+   "t_below10_ms": 59.7,
+   "dac_saturated_ms": 28.1,
+   "level_p10": 6.99,
+   "level_p90": 8.8
+  }
+ },
+ {
+  "name": "PID only, Kp \u22124096 (T4)",
+  "Kp": -4096,
+  "Ki": 0,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=-4096,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 5.08,
+   "flat_rms_pct": 6.29,
+   "up_lin_rms_pct": 1.41,
+   "down_lin_rms_pct": 0.45,
+   "t_below10_ms": 58.4,
+   "Ia_max_A": 157.8,
+   "dac_saturated_ms": 26.6
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 7.88,
+   "flat_rms_pct": 7.34,
+   "down_lin_rms_pct": 0.44,
+   "t_below10_ms": 56.3,
+   "dac_saturated_ms": 17.6,
+   "level_p10": 7.23,
+   "level_p90": 8.71
+  }
+ },
+ {
+  "name": "PID only, Kp \u22128191",
+  "Kp": -8191,
+  "Ki": 0,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=-8191,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 5.68,
+   "flat_rms_pct": 7.18,
+   "up_lin_rms_pct": 0.96,
+   "down_lin_rms_pct": 0.46,
+   "t_below10_ms": 58.8,
+   "Ia_max_A": 157.5,
+   "dac_saturated_ms": 36.3
+  },
+  "mc": {
+   "n": 33,
+   "rms_pct": 6.75,
+   "flat_rms_pct": 8.4,
+   "down_lin_rms_pct": 0.45,
+   "t_below10_ms": 55.8,
+   "dac_saturated_ms": 29.2,
+   "level_p10": 7.15,
+   "level_p90": 8.55
+  }
+ },
+ {
+  "name": "PID only, Kp \u22128191, Ki \u22121",
+  "Kp": -8191,
+  "Ki": -1,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=-8191,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 6.11,
+   "flat_rms_pct": 7.71,
+   "up_lin_rms_pct": 1.75,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 59.0,
+   "Ia_max_A": 157.3,
+   "dac_saturated_ms": 49.9
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 7.56,
+   "flat_rms_pct": 8.31,
+   "down_lin_rms_pct": 0.56,
+   "t_below10_ms": 58.65,
+   "dac_saturated_ms": 47.8,
+   "level_p10": 7.13,
+   "level_p90": 8.63
+  }
+ },
+ {
+  "name": "PID only, Kp \u22124096, Ki \u22121",
+  "Kp": -4096,
+  "Ki": -1,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=-4096,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 6.04,
+   "flat_rms_pct": 7.64,
+   "up_lin_rms_pct": 1.5,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 59.0,
+   "Ia_max_A": 157.3,
+   "dac_saturated_ms": 49.2
+  },
+  "mc": {
+   "n": 32,
+   "rms_pct": 9.04,
+   "flat_rms_pct": 8.71,
+   "down_lin_rms_pct": 0.55,
+   "t_below10_ms": 57.2,
+   "dac_saturated_ms": 46.0,
+   "level_p10": 7.1,
+   "level_p90": 8.77
+  }
+ },
+ {
+  "name": "PID only, Kp \u22122048, Ki \u22121",
+  "Kp": -2048,
+  "Ki": -1,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=-2048,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 6.01,
+   "flat_rms_pct": 7.58,
+   "up_lin_rms_pct": 1.39,
+   "down_lin_rms_pct": 0.47,
+   "t_below10_ms": 58.9,
+   "Ia_max_A": 157.4,
+   "dac_saturated_ms": 48.8
+  },
+  "mc": {
+   "n": 33,
+   "rms_pct": 9.48,
+   "flat_rms_pct": 10.62,
+   "down_lin_rms_pct": 0.39,
+   "t_below10_ms": 59.3,
+   "dac_saturated_ms": 48.6,
+   "level_p10": 7.29,
+   "level_p90": 8.97
+  }
+ },
+ {
+  "name": "PID only, Ki \u22121",
+  "Kp": 0,
+  "Ki": -1,
+  "fitted_ff": false,
+  "ff": "0,0;3.6,0;4.6,-3000;6,0",
+  "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;9000,2;14000,4;19000,5;24000,6;29000,10;34000,15;39000,16;44000,16;49000,16;54000,15;59000,0;67325,0',vertical_switch='on',vertical_waveform='1000,0;4000,0;9000,0;14000,0;19000,0;24000,0;29000,2;34000,4;39000,7;44000,8;49000,7;54000,5;59000,0;67325,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;3.6,0;24,5597;46,5597;62,0;64,0',waveform_FF='0,0;3.6,0;4.6,-3000;6,0',PID_Kp=0,PID_Ki=-1,PID_Kd=0,FPGA_bitstream_version='1.3.0'\"",
+  "nominal": {
+   "rms_pct": 5.98,
+   "flat_rms_pct": 7.49,
+   "up_lin_rms_pct": 1.29,
+   "down_lin_rms_pct": 0.46,
+   "t_below10_ms": 58.8,
+   "Ia_max_A": 157.5,
+   "dac_saturated_ms": 48.2
+  },
+  "mc": {
+   "n": 34,
+   "rms_pct": 9.87,
+   "flat_rms_pct": 9.54,
+   "down_lin_rms_pct": 0.54,
+   "t_below10_ms": 59.15,
+   "dac_saturated_ms": 47.6,
+   "level_p10": 7.26,
+   "level_p90": 8.73
+  }
+ }
+]

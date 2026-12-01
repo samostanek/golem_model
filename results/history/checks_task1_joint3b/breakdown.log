@@ -1,0 +1,24 @@
+breakdown: failure = no plasma or < 5 ms
+   U_CD_final       0-300    n= 27  measured 0.74 +- 0.08  model 0.18  
+   U_CD_final     300-340    n= 62  measured 0.19 +- 0.05  model 0.12  
+   U_CD_final     340-390    n= 82  measured 0.20 +- 0.04  model 0.21  OK
+   U_CD_final     390-430    n=114  measured 0.21 +- 0.04  model 0.17  OK
+   U_CD_final     430-470    n=109  measured 0.13 +- 0.03  model 0.13  OK
+   U_CD_final     470-10000  n= 60  measured 0.30 +- 0.06  model 0.20  
+   pressure_mpa     0-9      n= 32  measured 0.53 +- 0.09  model 0.12  
+   pressure_mpa     9-11     n=278  measured 0.21 +- 0.03  model 0.18  
+   pressure_mpa    11-13     n= 65  measured 0.15 +- 0.04  model 0.12  OK
+   pressure_mpa    13-1000   n= 79  measured 0.23 +- 0.05  model 0.20  OK
+breakdown: failure = no plasma or < 10 ms
+   U_CD_final       0-300    n= 27  measured 0.81 +- 0.07  model 0.24  
+   U_CD_final     300-340    n= 62  measured 0.24 +- 0.05  model 0.13  
+   U_CD_final     340-390    n= 82  measured 0.27 +- 0.05  model 0.22  OK
+   U_CD_final     390-430    n=114  measured 0.34 +- 0.04  model 0.19  
+   U_CD_final     430-470    n=109  measured 0.33 +- 0.04  model 0.14  
+   U_CD_final     470-10000  n= 60  measured 0.32 +- 0.06  model 0.23  
+   pressure_mpa     0-9      n= 32  measured 0.59 +- 0.09  model 0.17  
+   pressure_mpa     9-11     n=278  measured 0.36 +- 0.03  model 0.19  
+   pressure_mpa    11-13     n= 65  measured 0.21 +- 0.05  model 0.14  
+   pressure_mpa    13-1000   n= 79  measured 0.24 +- 0.05  model 0.22  OK
+   measured logistic: {'P_273V_12mPa': 0.281, 'P_293V_12mPa': 0.263, 'P_320V_12mPa': 0.239, 'P_450V_10mPa': 0.196}
+[breakdown] 22 s

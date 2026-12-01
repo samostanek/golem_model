@@ -1,0 +1,46 @@
+{
+ "variants": [
+  "fitted",
+  "N_aux \u22128",
+  "N_aux \u221215",
+  "wall f_imp \u00d70.7",
+  "wall f_imp \u00d71.4",
+  "\u03c4_E \u221d q^1.5"
+ ],
+ "rows": [
+  {
+   "name": "900/300 V, no bias, PID SP50",
+   "values": [
+    72,
+    71,
+    73,
+    73,
+    1,
+    54
+   ]
+  },
+  {
+   "name": "900/300 V, bias, PID SP50",
+   "values": [
+    86,
+    82,
+    93,
+    88,
+    85,
+    70
+   ]
+  },
+  {
+   "name": "1100/240 V, bias + brake",
+   "values": [
+    103,
+    98,
+    108,
+    104,
+    101,
+    82
+   ]
+  }
+ ],
+ "note": "nominal length [ms] with shaped position waveforms; from the sensitivity run of 2026-11-29"
+}

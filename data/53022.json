@@ -1,0 +1,15 @@
+{
+ "shot": 53022,
+ "t_plasma_start": 4.347,
+ "t_plasma_end": 39.201,
+ "t_plasma_duration": 34.854,
+ "b_plasma": 1.0,
+ "U_Bt_final": 0.0,
+ "U_CD_final": 0.0,
+ "U_bt_discharge_request": 800.0,
+ "U_cd_discharge_request": 400.0,
+ "p_working_gas_discharge_request": 13.0,
+ "p_chamber_pressure_predischarge": 12.7,
+ "t_bt_discharge_request": 1000.0,
+ "t_cd_discharge_request": 2000.0
+}

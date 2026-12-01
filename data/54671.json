@@ -1,0 +1,61 @@
+{
+ "shot": 54671,
+ "t_plasma_start": -1.0,
+ "t_plasma_end": -1.0,
+ "t_plasma_duration": -1.0,
+ "b_plasma": 0.0,
+ "U_Bt_final": 1189.0,
+ "U_CD_final": 273.0,
+ "U_bt_discharge_request": 1200.0,
+ "U_cd_discharge_request": 300.0,
+ "p_working_gas_discharge_request": 10.0,
+ "p_chamber_pressure_predischarge": 9.68,
+ "t_bt_discharge_request": 5000.0,
+ "t_cd_discharge_request": 5070.0,
+ "outcome": "completed",
+ "comment": "Position stabilization ON, first Conductor shot with it: 54586 without current stabilization and without preionization",
+ "parameters": {
+  "infrastructure.working_gas": {
+   "gas": "H2",
+   "pressure_mpa": 10.0
+  },
+  "infrastructure.toroidal_magnetic_field": {
+   "voltage_v": 1200.0,
+   "hold_for_trigger": 1.0
+  },
+  "infrastructure.toroidal_electric_field": {
+   "voltage_v": 300.0,
+   "connect_primary": 1.0
+  },
+  "infrastructure.capacitor_charging": {
+   "measure_response": 1.0
+  },
+  "infrastructure.triggering": {
+   "das_delay_us": 0.0,
+   "das_duration_us": 100000.0,
+   "bt_delay_us": 5000.0,
+   "bt_duration_us": 100000.0,
+   "ecd_delay_us": 5070.0,
+   "ecd_duration_us": 100000.0
+  },
+  "infrastructure.position_stabilization": {
+   "main_switch": "on",
+   "radial_switch": "on",
+   "radial_waveform": "1000,0;4000,0;15000,0;40000,16;50000,0",
+   "vertical_switch": "on",
+   "vertical_waveform": "1000,0;8000,0;40000,-16;50000,0"
+  }
+ },
+ "modules": [
+  "diagnostics.basic_diagnostics",
+  "diagnostics.fast_cameras",
+  "diagnostics.interferometry",
+  "infrastructure.capacitor_charging",
+  "infrastructure.current_stabilization",
+  "infrastructure.position_stabilization",
+  "infrastructure.toroidal_electric_field",
+  "infrastructure.toroidal_magnetic_field",
+  "infrastructure.triggering",
+  "infrastructure.working_gas"
+ ]
+}

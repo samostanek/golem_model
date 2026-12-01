@@ -1,0 +1,6 @@
+__pycache__/
+results/trace*.npz
+results/*.log
+.DS_Store
+gurobi.log
+*.lic

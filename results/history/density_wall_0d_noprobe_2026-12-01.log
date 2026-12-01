@@ -1,0 +1,41 @@
+density {'fuel_fraction': 0.1827, 'tau_p': 0.0013, 'recycling': 0.8227, 'k_wall': 7.2954, 'k_wall_exp': 1.4983} rms legacy 1.14 start 0.85 fitted 0.83; wall_inventory median 17.47e18, sd(log) 0.38
+   Session 4772: n 3  wall inventory 22.31e18
+   Session 4773: n 1  wall inventory 14.21e18
+   Session 4774: n 17  wall inventory 19.84e18
+   Session 4775: n 6  wall inventory 22.61e18
+   Session 4777: n 9  wall inventory 12.17e18
+   Session 4779: n 9  wall inventory 20.95e18
+   Session 4787: n 2  wall inventory 31.36e18
+   Session 4790: n 1  wall inventory 54.51e18
+   Session 4794: n 9  wall inventory 27.41e18
+   Session 4803: n 13  wall inventory 17.47e18
+   Session 4804: n 1  wall inventory 36.26e18
+   Session 4807: n 1  wall inventory 17.61e18
+   Session 4808: n 2  wall inventory 20.67e18
+   Session 4809: n 19  wall inventory 13.86e18
+   Session 4812: n 11  wall inventory 12.39e18
+   Session 4813: n 11  wall inventory 12.52e18
+   Session 4814: n 4  wall inventory 10.67e18
+   Session 4815: n 2  wall inventory 44.29e18
+[density] 1009 s
+wall: 121 shots, 18 Sessions; sd within 0.113, between 0.187; misfit median no factor 1.62, Session (leave-one-out) 1.17, own 0.92; LOO better on 65%; corr(factor, failures) 0.41880743392560826, consecutive Sessions -0.16119151613514796
+   Session 4772: n 3  log factor -0.03  failures 0.40 of 5
+   Session 4773: n 1  log factor +1.47  failures 0.41 of 63
+   Session 4774: n 17  log factor -0.28  failures 0.29 of 24
+   Session 4775: n 6  log factor +0.00  failures 0.00 of 6
+   Session 4777: n 9  log factor -0.02  failures 0.10 of 10
+   Session 4779: n 9  log factor -0.16  failures 0.00 of 10
+   Session 4787: n 2  log factor +0.06  failures 0.00 of 2
+   Session 4790: n 1  log factor -0.17  failures 0.00 of 1
+   Session 4794: n 9  log factor -0.26  failures 0.00 of 9
+   Session 4803: n 13  log factor -0.07  failures 0.22 of 18
+   Session 4804: n 1  log factor +0.12  failures 0.00 of 1
+   Session 4807: n 1  log factor +0.01  failures 0.31 of 54
+   Session 4808: n 2  log factor +0.59  failures 0.36 of 25
+   Session 4809: n 19  log factor +0.11  failures 0.12 of 25
+   Session 4812: n 11  log factor +0.18  failures 0.07 of 14
+   Session 4813: n 11  log factor +0.33  failures 0.00 of 11
+   Session 4814: n 4  log factor +0.29  failures 0.05 of 21
+   Session 4815: n 2  log factor +0.06  failures 0.00 of 20
+[wall] 24 s
+$P -u calibrate.py density wall  4484.78s user 28.90s system 436% cpu 17:13.58 total

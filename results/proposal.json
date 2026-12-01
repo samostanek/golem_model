@@ -1,0 +1,953 @@
+{
+ "kp_star": -1024,
+ "gain_scale": 1.0,
+ "rows": [
+  {
+   "name": "REF-55094",
+   "phase": "ref",
+   "what": "#55094's recipe: position + open-loop current stabilization",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='on',waveform='1000,0;18000,0;20000,1;22000,3;24000,5;33000,14;55000,14;65000,0'\"",
+   "nominal": {
+    "duration_ms": 59.63,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.3,
+    "Ip_max_kA": 7.06,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1946,
+    "U_loop_mean_V": 3.04,
+    "q_min": 3.66,
+    "Te0_max_eV": 149.1,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 146.6
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.5,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.7,
+    "duration_max_ms": 59.7,
+    "short_fraction": 0.13,
+    "Ip_max_median_kA": 7.12,
+    "end_reasons": {
+     "position lost (column on the limiter)": 44,
+     "radiative collapse (burn-through failed)": 8,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "REF-noCS",
+   "phase": "ref",
+   "what": "position only (what the PID lines start from)",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 7.92,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1973,
+    "U_loop_mean_V": 3.08,
+    "q_min": 3.69,
+    "Te0_max_eV": 147.6,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 0.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 15.7,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.08,
+    "Ip_max_median_kA": 7.93,
+    "end_reasons": {
+     "position lost (column on the limiter)": 48,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 4
+    }
+   }
+  },
+  {
+   "name": "P0",
+   "phase": "0",
+   "what": "PID loaded, gains 0",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=0,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 7.92,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1973,
+    "U_loop_mean_V": 3.08,
+    "q_min": 3.69,
+    "Te0_max_eV": 147.6,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 0.4
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 15.7,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.08,
+    "Ip_max_median_kA": 7.93,
+    "end_reasons": {
+     "position lost (column on the limiter)": 48,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 4
+    }
+   }
+  },
+  {
+   "name": "P1 Kp=-256",
+   "phase": "1",
+   "what": "sign test",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-256,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 7.86,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1974,
+    "U_loop_mean_V": 3.08,
+    "q_min": 3.79,
+    "Te0_max_eV": 147.6,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 16.6
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.13,
+    "Ip_max_median_kA": 7.92,
+    "end_reasons": {
+     "position lost (column on the limiter)": 45,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 7
+    }
+   }
+  },
+  {
+   "name": "P1 Kp=+256",
+   "phase": "1",
+   "what": "sign test",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=256,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 7.98,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1972,
+    "U_loop_mean_V": 3.08,
+    "q_min": 3.58,
+    "Te0_max_eV": 147.6,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 17.9
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.5,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.15,
+    "Ip_max_median_kA": 8.02,
+    "end_reasons": {
+     "position lost (column on the limiter)": 44,
+     "radiative collapse (burn-through failed)": 8,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=-512",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-512,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 7.8,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1975,
+    "U_loop_mean_V": 3.08,
+    "q_min": 3.9,
+    "Te0_max_eV": 147.7,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 31.7
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 11.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.1,
+    "Ip_max_median_kA": 7.8,
+    "end_reasons": {
+     "position lost (column on the limiter)": 47,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 5
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=+512",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=512,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 8.02,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1971,
+    "U_loop_mean_V": 3.07,
+    "q_min": 3.49,
+    "Te0_max_eV": 147.7,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 37.9
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.5,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.13,
+    "Ip_max_median_kA": 8.0,
+    "end_reasons": {
+     "position lost (column on the limiter)": 45,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 7
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=-1024",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.8,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.48,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1976,
+    "U_loop_mean_V": 3.08,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 58.4
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.7,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=+1024",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 8.08,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1966,
+    "U_loop_mean_V": 3.07,
+    "q_min": 3.35,
+    "Te0_max_eV": 147.9,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 85.3
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.13,
+    "Ip_max_median_kA": 8.16,
+    "end_reasons": {
+     "position lost (column on the limiter)": 45,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 7
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=-2048",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-2048,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.8,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.48,
+    "Ip_max_kA": 7.47,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1977,
+    "U_loop_mean_V": 3.09,
+    "q_min": 4.26,
+    "Te0_max_eV": 148.1,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 101.6
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.7,
+    "duration_p10_ms": 8.7,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.12,
+    "Ip_max_median_kA": 7.5,
+    "end_reasons": {
+     "position lost (column on the limiter)": 45,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 7
+    }
+   }
+  },
+  {
+   "name": "P2 Kp=+2048",
+   "phase": "2",
+   "what": "gain ladder",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=2048,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.82,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.5,
+    "Ip_max_kA": 8.41,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1961,
+    "U_loop_mean_V": 3.06,
+    "q_min": 2.83,
+    "Te0_max_eV": 148.2,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 9.4,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 10.8,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.1,
+    "Ip_max_median_kA": 8.57,
+    "end_reasons": {
+     "position lost (column on the limiter)": 47,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 5
+    }
+   }
+  },
+  {
+   "name": "P3 SP50",
+   "phase": "3",
+   "what": "flat-top level, Kp*=-1024",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,3800;12,4200;50,4200',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.68,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.35,
+    "Ip_max_kA": 7.34,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1967,
+    "U_loop_mean_V": 3.08,
+    "q_min": 4.24,
+    "Te0_max_eV": 148.4,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 4.5,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.6,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.7,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.15,
+    "Ip_max_median_kA": 7.31,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P3 SP60",
+   "phase": "3",
+   "what": "flat-top level, Kp*=-1024",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.8,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.48,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1976,
+    "U_loop_mean_V": 3.08,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 58.4
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.7,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P3 SP70",
+   "phase": "3",
+   "what": "flat-top level, Kp*=-1024",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4600;12,5800;50,5800',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.88,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.55,
+    "Ip_max_kA": 8.03,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1983,
+    "U_loop_mean_V": 3.09,
+    "q_min": 3.51,
+    "Te0_max_eV": 147.2,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 91.4
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.9,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.9,
+    "duration_max_ms": 60.0,
+    "short_fraction": 0.17,
+    "Ip_max_median_kA": 8.07,
+    "end_reasons": {
+     "position lost (column on the limiter)": 43,
+     "radiative collapse (burn-through failed)": 9,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P4 SP60d",
+   "phase": "4",
+   "what": "late decline",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;30,5000;50,4200',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.1.1'\"",
+   "nominal": {
+    "duration_ms": 59.8,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.48,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1975,
+    "U_loop_mean_V": 3.08,
+    "q_min": 4.21,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 74.9
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.8,
+    "duration_p10_ms": 7.7,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.9,
+    "short_fraction": 0.12,
+    "Ip_max_median_kA": 7.72,
+    "end_reasons": {
+     "position lost (column on the limiter)": 45,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 7
+    }
+   }
+  },
+  {
+   "name": "P5a SP60 1.2.0",
+   "phase": "5",
+   "what": "75 ms window, Phase-3 winner",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 59.75,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.43,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1995,
+    "U_loop_mean_V": 3.12,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.6,
+    "duration_p10_ms": 1.2,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.69,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P5 SP60x",
+   "phase": "5",
+   "what": "75 ms window",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;67,5000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 59.75,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.43,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1995,
+    "U_loop_mean_V": 3.12,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.6,
+    "duration_p10_ms": 1.2,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.69,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P5 SPq30",
+   "phase": "5",
+   "what": "75 ms window",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;58,5000;67,3500',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 59.75,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.43,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1994,
+    "U_loop_mean_V": 3.12,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.7,
+    "duration_p10_ms": 1.1,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.69,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 10,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P5 SPq35",
+   "phase": "5",
+   "what": "75 ms window",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 59.75,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.43,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1991,
+    "U_loop_mean_V": 3.11,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.7,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.18,
+    "Ip_max_median_kA": 7.67,
+    "end_reasons": {
+     "position lost (column on the limiter)": 42,
+     "radiative collapse (burn-through failed)": 11,
+     "MHD disruption (random)": 7
+    }
+   }
+  },
+  {
+   "name": "P5 SPq40",
+   "phase": "5",
+   "what": "75 ms window",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;50000,16;65000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;50000,-16;65000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;50,5000;67,2600',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 59.78,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 63.45,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1986,
+    "U_loop_mean_V": 3.1,
+    "q_min": 4.11,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 59.7,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 59.8,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.2,
+    "Ip_max_median_kA": 7.62,
+    "end_reasons": {
+     "position lost (column on the limiter)": 40,
+     "radiative collapse (burn-through failed)": 13,
+     "MHD disruption (random)": 7
+    }
+   }
+  },
+  {
+   "name": "P5d SPq35+POSx",
+   "phase": "5",
+   "what": "scaled, extended position waveforms",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 54.68,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 58.35,
+    "Ip_max_kA": 7.68,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1942,
+    "U_loop_mean_V": 3.31,
+    "q_min": 2.92,
+    "Te0_max_eV": 147.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 53.8,
+    "duration_p10_ms": 0.9,
+    "duration_p90_ms": 56.6,
+    "duration_max_ms": 59.1,
+    "short_fraction": 0.3,
+    "Ip_max_median_kA": 7.6,
+    "end_reasons": {
+     "position lost (column on the limiter)": 38,
+     "radiative collapse (burn-through failed)": 18,
+     "MHD disruption (random)": 4
+    }
+   }
+  },
+  {
+   "name": "P5e 850/320",
+   "phase": "5",
+   "what": "bank scan",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=850,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 71.42,
+    "end_reason": "current decayed (flux or voltage exhausted)",
+    "t_start_ms": 3.65,
+    "t_end_ms": 75.08,
+    "Ip_max_kA": 8.03,
+    "Bt_max_T": 0.496,
+    "phi_end_Vs": 0.202,
+    "U_loop_mean_V": 2.65,
+    "q_min": 4.26,
+    "Te0_max_eV": 159.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 119.4
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 71.4,
+    "duration_p10_ms": 11.6,
+    "duration_p90_ms": 71.8,
+    "duration_max_ms": 73.7,
+    "short_fraction": 0.07,
+    "Ip_max_median_kA": 8.08,
+    "end_reasons": {
+     "current decayed (flux or voltage exhausted)": 44,
+     "MHD disruption (random)": 11,
+     "radiative collapse (burn-through failed)": 5
+    }
+   }
+  },
+  {
+   "name": "P5e 900/320",
+   "phase": "5",
+   "what": "bank scan",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=900,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 71.53,
+    "end_reason": "current decayed (flux or voltage exhausted)",
+    "t_start_ms": 3.65,
+    "t_end_ms": 75.18,
+    "Ip_max_kA": 8.23,
+    "Bt_max_T": 0.525,
+    "phi_end_Vs": 0.1997,
+    "U_loop_mean_V": 2.61,
+    "q_min": 4.27,
+    "Te0_max_eV": 167.8,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 132.9
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 71.5,
+    "duration_p10_ms": 1.2,
+    "duration_p90_ms": 75.6,
+    "duration_max_ms": 77.4,
+    "short_fraction": 0.23,
+    "Ip_max_median_kA": 8.18,
+    "end_reasons": {
+     "current decayed (flux or voltage exhausted)": 38,
+     "radiative collapse (burn-through failed)": 14,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "P5e 775/300",
+   "phase": "5",
+   "what": "bank scan",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=300,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 56.33,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.8,
+    "t_end_ms": 60.13,
+    "Ip_max_kA": 7.4,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1928,
+    "U_loop_mean_V": 3.19,
+    "q_min": 3.01,
+    "Te0_max_eV": 148.3,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 56.1,
+    "duration_p10_ms": 1.3,
+    "duration_p90_ms": 59.0,
+    "duration_max_ms": 71.4,
+    "short_fraction": 0.22,
+    "Ip_max_median_kA": 7.38,
+    "end_reasons": {
+     "position lost (column on the limiter)": 34,
+     "radiative collapse (burn-through failed)": 14,
+     "MHD disruption (random)": 7,
+     "current decayed (flux or voltage exhausted)": 5
+    }
+   }
+  },
+  {
+   "name": "P5e 775/340",
+   "phase": "5",
+   "what": "bank scan",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=340,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='off',FPGA_waveform='0,0;4,0;6,1700;9,4200;12,5000;55,5000;67,3000',PID_Kp=-1024,PID_Ki=0,PID_Kd=0,FPGA_bitstream_version='1.2.0'\"",
+   "nominal": {
+    "duration_ms": 53.42,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.55,
+    "t_end_ms": 56.98,
+    "Ip_max_kA": 7.96,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1959,
+    "U_loop_mean_V": 3.42,
+    "q_min": 2.91,
+    "Te0_max_eV": 147.3,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 150.0
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 53.2,
+    "duration_p10_ms": 9.9,
+    "duration_p90_ms": 55.7,
+    "duration_max_ms": 56.5,
+    "short_fraction": 0.1,
+    "Ip_max_median_kA": 7.99,
+    "end_reasons": {
+     "position lost (column on the limiter)": 46,
+     "radiative collapse (burn-through failed)": 7,
+     "MHD disruption (random)": 7
+    }
+   }
+  },
+  {
+   "name": "W1 REF-55094+POSx",
+   "phase": "what-if",
+   "what": "#55094 recipe with extended position waveforms",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='on',waveform='1000,0;18000,0;20000,1;22000,3;24000,5;33000,14;55000,14;65000,0'\"",
+   "nominal": {
+    "duration_ms": 56.8,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 60.48,
+    "Ip_max_kA": 7.06,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1914,
+    "U_loop_mean_V": 3.14,
+    "q_min": 2.93,
+    "Te0_max_eV": 149.1,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 146.6
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 56.4,
+    "duration_p10_ms": 1.4,
+    "duration_p90_ms": 69.7,
+    "duration_max_ms": 71.1,
+    "short_fraction": 0.13,
+    "Ip_max_median_kA": 7.08,
+    "end_reasons": {
+     "position lost (column on the limiter)": 36,
+     "radiative collapse (burn-through failed)": 8,
+     "current decayed (flux or voltage exhausted)": 8,
+     "MHD disruption (random)": 8
+    }
+   }
+  },
+  {
+   "name": "W2 open-loop CS to 85 ms",
+   "phase": "what-if",
+   "what": "open-loop waveform held longer",
+   "command": "./Dirigent.sh --discharge --infrastructure.bt_ecd \"U_Bt=775,t_Bt=1000,U_cd=320,t_cd=1200,O_Bt='CW',O_cd='CW'\" --infrastructure.workinggas \"S_mode='p_wg',S_gas='H',p_H=12,U_v=0\" --infrastructure.positionstabilization \"main_switch='on',radial_switch='on',radial_waveform='1000,0;4000,0;15000,0;40000,16;55000,16;67000,10;85000,10;95000,0',vertical_switch='on',vertical_waveform='1000,0;8000,0;40000,-16;55000,-16;67000,-10;85000,-10;95000,0'\" --infrastructure.currentstabilization \"main_switch='on',waveform='1000,0;18000,0;20000,1;22000,3;24000,5;33000,14;55000,14;75000,14;85000,0'\"",
+   "nominal": {
+    "duration_ms": 55.28,
+    "end_reason": "position lost (column on the limiter)",
+    "t_start_ms": 3.68,
+    "t_end_ms": 58.95,
+    "Ip_max_kA": 7.06,
+    "Bt_max_T": 0.452,
+    "phi_end_Vs": 0.1884,
+    "U_loop_mean_V": 3.17,
+    "q_min": 3.0,
+    "Te0_max_eV": 149.1,
+    "ne_mean": 1.17e+18,
+    "dac_saturated_ms": 0.0,
+    "Ia_max_A": 155.7
+   },
+   "mc": {
+    "n": 60,
+    "duration_median_ms": 55.1,
+    "duration_p10_ms": 8.1,
+    "duration_p90_ms": 56.4,
+    "duration_max_ms": 59.8,
+    "short_fraction": 0.12,
+    "Ip_max_median_kA": 7.03,
+    "end_reasons": {
+     "position lost (column on the limiter)": 46,
+     "MHD disruption (random)": 8,
+     "radiative collapse (burn-through failed)": 6
+    }
+   }
+  }
+ ]
+}

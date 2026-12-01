@@ -1,0 +1,236 @@
+wallgas: 58 shots; Sessions without an inventory: [4780, 4785, 4806]
+   J   445.76 {'inv_first': 1.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': 0.5, '4785': 1.0, '4806': 1.5}
+   J   441.49 {'inv_first': 1.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': 0.5, '4785': 1.5, '4806': 1.5}
+   J   393.21 {'inv_first': 1.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.5, '4806': 1.5}
+   J   417.63 {'inv_first': 1.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 2.0, '4785': 1.5, '4806': 1.5}
+   J   427.30 {'inv_first': 1.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 1.5, '4785': 2.0, '4806': 1.5}
+   J   414.15 {'inv_first': 1.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.0} {'4780': 0.0, '4785': 1.0, '4806': 1.5}
+   J   376.50 {'inv_first': 1.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 1.0, '4806': 1.5}
+   J   400.85 {'inv_first': 1.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.0, '4806': 1.5}
+   J   437.76 {'inv_first': 1.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 1.0, '4806': 1.5}
+   J   470.12 {'inv_first': 1.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.4} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   413.73 {'inv_first': 1.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': 0.0, '4785': 0.5, '4806': 1.5}
+   J   377.10 {'inv_first': 1.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 1.0, '4806': 1.5}
+   J   414.12 {'inv_first': 1.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.0, '4806': 1.5}
+   J   407.00 {'inv_first': 1.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   494.65 {'inv_first': 1.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   389.88 {'inv_first': 1.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.0} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   384.92 {'inv_first': 1.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   432.87 {'inv_first': 1.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.0, '4806': 1.0}
+   J   432.20 {'inv_first': 1.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   537.08 {'inv_first': 1.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 2.0, '4806': 1.0}
+   J   458.38 {'inv_first': 2.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.0} {'4780': -0.5, '4785': 0.5, '4806': 1.0}
+   J   449.56 {'inv_first': 2.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 1.0, '4806': 1.0}
+   J   514.99 {'inv_first': 2.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.0, '4806': 1.0}
+   J   538.16 {'inv_first': 2.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 1.0, '4806': 1.0}
+   J   595.49 {'inv_first': 2.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.4} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   433.23 {'inv_first': 2.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   458.19 {'inv_first': 2.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   548.36 {'inv_first': 2.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 1.5, '4785': 1.0, '4806': 1.0}
+   J   562.93 {'inv_first': 2.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   656.03 {'inv_first': 2.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 2.0, '4806': 1.0}
+   J   449.60 {'inv_first': 2.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.0} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   505.67 {'inv_first': 2.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   530.99 {'inv_first': 2.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.1} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   672.99 {'inv_first': 2.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   775.81 {'inv_first': 2.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 2.0, '4806': 2.0}
+   J   829.40 {'inv_first': 3.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.0} {'4780': -1.0, '4785': 0.5, '4806': 1.0}
+   J   784.49 {'inv_first': 3.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 0.5, '4806': 1.0}
+   J   773.07 {'inv_first': 3.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.1} {'4780': 2.0, '4785': 1.5, '4806': 1.0}
+   J   800.35 {'inv_first': 3.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.5}
+   J   685.45 {'inv_first': 3.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 2.0, '4806': 2.0}
+   J   851.53 {'inv_first': 3.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': 2.0, '4785': 0.0, '4806': 0.5}
+   J   828.61 {'inv_first': 3.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 2.0, '4806': 0.5}
+   J   868.83 {'inv_first': 3.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 1.5, '4785': 2.0, '4806': 1.0}
+   J   972.73 {'inv_first': 3.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 0.5}
+   J   862.79 {'inv_first': 3.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 1.5, '4806': 0.5}
+   J  1011.99 {'inv_first': 3.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.0} {'4780': -0.5, '4785': 2.0, '4806': 0.5}
+   J  1019.35 {'inv_first': 3.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.03} {'4780': 1.5, '4785': 2.0, '4806': 0.5}
+   J  1120.59 {'inv_first': 3.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.1} {'4780': 1.0, '4785': 2.0, '4806': 0.5}
+   J  1250.86 {'inv_first': 3.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.2} {'4780': 1.0, '4785': 1.5, '4806': 2.0}
+   J  1338.83 {'inv_first': 3.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 1.5, '4806': 0.5}
+   J  1252.96 {'inv_first': 4.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.0} {'4780': -1.0, '4785': 1.5, '4806': 1.0}
+   J  1055.55 {'inv_first': 4.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.03} {'4780': 2.0, '4785': 1.5, '4806': 1.0}
+   J   894.05 {'inv_first': 4.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.1} {'4780': 0.5, '4785': 2.0, '4806': 1.5}
+   J   928.21 {'inv_first': 4.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 1.5}
+   J   902.57 {'inv_first': 4.5, 'inv_kc': 0.5, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 2.0, '4806': 1.0}
+   J  1471.44 {'inv_first': 4.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': -1.0, '4785': 0.0, '4806': 0.5}
+   J  1335.04 {'inv_first': 4.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': -1.0, '4785': 2.0, '4806': 0.5}
+   J  1209.32 {'inv_first': 4.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 1.0, '4785': 2.0, '4806': 2.0}
+   J  1351.15 {'inv_first': 4.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 1.0, '4785': 1.5, '4806': 2.0}
+   J  1480.18 {'inv_first': 4.5, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 1.5, '4806': 1.5}
+   J  2278.22 {'inv_first': 4.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.0} {'4780': 1.5, '4785': -0.5, '4806': 0.0}
+   J  2098.45 {'inv_first': 4.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.03} {'4780': 1.5, '4785': 1.5, '4806': 0.0}
+   J  1978.26 {'inv_first': 4.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.1} {'4780': 1.0, '4785': 1.5, '4806': 0.5}
+   J  2011.35 {'inv_first': 4.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.2} {'4780': 0.5, '4785': 1.5, '4806': 1.5}
+   J  1407.76 {'inv_first': 4.5, 'inv_kc': 2.0, 'wall_O_ratio': 0.4} {'4780': 0.5, '4785': 1.0, '4806': 0.0}
+   J  1714.41 {'inv_first': 7.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.0} {'4780': 0.5, '4785': 1.0, '4806': 0.5}
+   J  1336.30 {'inv_first': 7.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.03} {'4780': 0.5, '4785': 2.0, '4806': 1.5}
+   J  1061.29 {'inv_first': 7.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.1} {'4780': 0.0, '4785': 2.0, '4806': 1.0}
+   J   985.22 {'inv_first': 7.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.2} {'4780': 1.5, '4785': 2.0, '4806': 2.0}
+   J   952.91 {'inv_first': 7.0, 'inv_kc': 0.5, 'wall_O_ratio': 0.4} {'4780': 1.0, '4785': 1.5, '4806': 0.5}
+   J  2628.06 {'inv_first': 7.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.0} {'4780': -1.0, '4785': 2.0, '4806': 0.0}
+   J  2227.24 {'inv_first': 7.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.03} {'4780': 1.0, '4785': 2.0, '4806': 0.0}
+   J  1929.56 {'inv_first': 7.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.1} {'4780': 0.0, '4785': 1.5, '4806': 0.0}
+   J  1667.53 {'inv_first': 7.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.2} {'4780': 0.5, '4785': 1.5, '4806': 1.5}
+   J  1156.78 {'inv_first': 7.0, 'inv_kc': 1.0, 'wall_O_ratio': 0.4} {'4780': 0.5, '4785': 1.0, '4806': 1.5}
+   J  4034.69 {'inv_first': 7.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.0} {'4780': 1.0, '4785': -0.5, '4806': 0.0}
+   J  2976.72 {'inv_first': 7.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.03} {'4780': 1.0, '4785': 1.0, '4806': 0.0}
+   J  2270.82 {'inv_first': 7.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.1} {'4780': 0.5, '4785': 2.0, '4806': 0.0}
+   J  2116.21 {'inv_first': 7.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.2} {'4780': 0.5, '4785': 2.0, '4806': 1.5}
+   J  1911.94 {'inv_first': 7.0, 'inv_kc': 2.0, 'wall_O_ratio': 0.4} {'4780': 0.0, '4785': 0.5, '4806': -0.5}
+{
+ "values": {
+  "inv_first": 1.5,
+  "inv_kc": 0.5,
+  "wall_O_ratio": 0.03
+ },
+ "cost": 376.50310726191367,
+ "cost_off": 445.75992286838505,
+ "session_log_wallgas": {
+  "4780": 2.0,
+  "4785": 1.0,
+  "4806": 1.5
+ },
+ "best10": [
+  [
+   376.5,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 0.5,
+    "wall_O_ratio": 0.03
+   }
+  ],
+  [
+   377.1,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 1.0,
+    "wall_O_ratio": 0.03
+   }
+  ],
+  [
+   384.92,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 2.0,
+    "wall_O_ratio": 0.03
+   }
+  ],
+  [
+   389.88,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 2.0,
+    "wall_O_ratio": 0.0
+   }
+  ],
+  [
+   393.21,
+   {
+    "inv_first": 1.0,
+    "inv_kc": 1.0,
+    "wall_O_ratio": 0.1
+   }
+  ],
+  [
+   400.85,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 0.5,
+    "wall_O_ratio": 0.1
+   }
+  ],
+  [
+   407.0,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 1.0,
+    "wall_O_ratio": 0.2
+   }
+  ],
+  [
+   413.73,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 1.0,
+    "wall_O_ratio": 0.0
+   }
+  ],
+  [
+   414.12,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 1.0,
+    "wall_O_ratio": 0.1
+   }
+  ],
+  [
+   414.15,
+   {
+    "inv_first": 1.5,
+    "inv_kc": 0.5,
+    "wall_O_ratio": 0.0
+   }
+  ]
+ ]
+}
+   (54670, 1, 4.8, np.float64(15.9), 'plasma outlasted the rec', 1.53, 1.03)  | off: 15.9 plasma outlasted the rec 0.9
+   (54672, 3, 31.9, np.float64(16.0), 'plasma outlasted the rec', 2.98, 2.14)  | off: 16.0 plasma outlasted the rec 1.95
+   (54673, 4, 32.2, np.float64(16.0), 'plasma outlasted the rec', 1.81, 2.2)  | off: 16.0 plasma outlasted the rec 2.02
+   (54739, 1, 26.9, np.float64(16.0), 'plasma outlasted the rec', 2.56, 3.3)  | off: 16.0 plasma outlasted the rec 1.86
+   (54741, 2, 31.8, np.float64(16.0), 'plasma outlasted the rec', 1.82, 2.27)  | off: 16.0 plasma outlasted the rec 1.94
+   (54765, 1, 27.0, np.float64(16.0), 'plasma outlasted the rec', 2.66, 3.77)  | off: 16.0 plasma outlasted the rec 2.03
+   (54766, 2, 40.5, np.float64(16.0), 'plasma outlasted the rec', 1.39, 2.31)  | off: 16.0 plasma outlasted the rec 1.95
+   (54768, 3, 21.4, np.float64(15.9), 'plasma outlasted the rec', 1.67, 1.59)  | off: 15.9 plasma outlasted the rec 1.49
+   (54769, 4, 33.5, np.float64(16.0), 'plasma outlasted the rec', 3.25, 2.23)  | off: 16.0 plasma outlasted the rec 2.03
+   (54774, 1, 27.2, np.float64(16.0), 'plasma outlasted the rec', 1.93, 1.82)  | off: 16.0 plasma outlasted the rec 1.09
+   (54775, 2, 40.7, np.float64(16.0), 'plasma outlasted the rec', 1.34, 1.21)  | off: 16.0 plasma outlasted the rec 1.07
+   (54776, 3, 45.6, np.float64(15.9), 'plasma outlasted the rec', 1.08, 1.01)  | off: 15.9 plasma outlasted the rec 0.95
+   (54777, 4, 40.4, np.float64(16.0), 'plasma outlasted the rec', 1.28, 1.08)  | off: 16.0 plasma outlasted the rec 1.03
+   (54791, 1, 28.7, np.float64(16.0), 'plasma outlasted the rec', 5.29, 3.07)  | off: 16.0 plasma outlasted the rec 1.78
+   (54792, 2, 35.9, np.float64(16.0), 'plasma outlasted the rec', 4.02, 2.46)  | off: 16.0 plasma outlasted the rec 2.09
+   (54793, 3, 30.8, np.float64(15.9), 'plasma outlasted the rec', 1.96, 1.99)  | off: 15.9 plasma outlasted the rec 1.83
+   (54794, 4, 33.8, np.float64(16.0), 'plasma outlasted the rec', 1.84, 2.15)  | off: 16.0 plasma outlasted the rec 1.98
+   (54801, 1, 7.8, 4.8, 'density limit', 4.6, 5.81)  | off: 16.0 plasma outlasted the rec 1.37
+   (54802, 2, 7.5, 6.2, 'density limit', 4.5, 6.96)  | off: 16.0 plasma outlasted the rec 1.28
+   (54803, 3, 7.8, 6.4, 'density limit', 4.66, 8.15)  | off: 16.0 plasma outlasted the rec 1.31
+   (54828, 1, 5.9, 11.5, 'density limit', 3.34, 1.65)  | off: 15.8 plasma outlasted the rec 1.24
+   (54829, 2, 6.3, np.float64(15.8), 'plasma outlasted the rec', 3.4, 1.58)  | off: 15.8 plasma outlasted the rec 1.46
+   (54830, 3, 6.4, np.float64(15.8), 'plasma outlasted the rec', 3.48, 1.34)  | off: 15.8 plasma outlasted the rec 1.31
+   (54833, 1, 21.2, np.float64(15.8), 'plasma outlasted the rec', 3.13, 3.65)  | off: 15.8 plasma outlasted the rec 2.12
+   (54834, 2, 21.5, np.float64(15.8), 'plasma outlasted the rec', 2.15, 2.43)  | off: 15.8 plasma outlasted the rec 2.09
+   (54886, 1, 14.6, 11.3, 'density limit', 6.17, 3.83)  | off: 15.4 density limit 3.87
+   (54887, 1, 14.6, np.float64(15.7), 'plasma outlasted the rec', 5.88, 2.77)  | off: 15.7 plasma outlasted the rec 1.99
+   (54889, 2, 17.5, np.float64(15.7), 'plasma outlasted the rec', 4.77, 2.08)  | off: 15.7 plasma outlasted the rec 1.95
+   (54890, 3, 18.9, np.float64(15.7), 'plasma outlasted the rec', 3.82, 1.52)  | off: 15.7 plasma outlasted the rec 1.53
+   (54891, 4, 19.5, np.float64(15.7), 'plasma outlasted the rec', 4.02, 1.98)  | off: 15.7 plasma outlasted the rec 1.96
+   (54967, 1, 14.0, np.float64(15.8), 'plasma outlasted the rec', 5.42, 2.63)  | off: 15.8 plasma outlasted the rec 1.33
+   (54968, 2, 18.1, np.float64(15.8), 'plasma outlasted the rec', 6.81, 1.2)  | off: 15.8 plasma outlasted the rec 1.12
+   (54969, 3, 21.6, np.float64(15.7), 'plasma outlasted the rec', 4.32, 1.03)  | off: 15.7 plasma outlasted the rec 1.01
+   (54970, 4, 22.7, np.float64(15.8), 'plasma outlasted the rec', 3.99, 1.13)  | off: 15.8 plasma outlasted the rec 1.12
+   (54985, 1, 25.7, np.float64(16.0), 'plasma outlasted the rec', 5.03, 7.09)  | off: 16.0 plasma outlasted the rec 3.68
+   (54987, 1, 8.3, 8.5, 'density limit', 3.52, 4.89)  | off: 13.0 density limit 3.31
+   (54988, 2, 9.8, 10.8, 'density limit', 3.61, 5.11)  | off: 13.2 density limit 4.74
+   (55048, 1, 7.0, np.float64(15.8), 'plasma outlasted the rec', 4.06, 1.03)  | off: 15.8 plasma outlasted the rec 0.9
+   (55050, 3, 18.8, np.float64(15.7), 'plasma outlasted the rec', 4.53, 1.29)  | off: 15.7 plasma outlasted the rec 1.2
+   (55074, 1, 24.3, np.float64(15.4), 'plasma outlasted the rec', 1.22, 0.85)  | off: 15.4 plasma outlasted the rec 0.85
+   (55075, 2, 39.5, np.float64(15.3), 'plasma outlasted the rec', 1.32, 0.84)  | off: 15.3 plasma outlasted the rec 0.84
+   (55076, 3, 50.5, np.float64(15.4), 'plasma outlasted the rec', 1.27, 0.85)  | off: 15.4 plasma outlasted the rec 0.85
+   (55077, 4, 51.9, np.float64(15.2), 'plasma outlasted the rec', 1.2, 0.83)  | off: 15.2 plasma outlasted the rec 0.83
+   (55105, 1, 54.9, np.float64(15.4), 'plasma outlasted the rec', 1.26, 0.98)  | off: 15.4 plasma outlasted the rec 0.98
+   (55106, 2, 40.5, np.float64(15.6), 'plasma outlasted the rec', 1.19, 1.01)  | off: 15.6 plasma outlasted the rec 1.01
+   (55107, 3, 58.8, np.float64(15.6), 'plasma outlasted the rec', 1.16, 1.01)  | off: 15.6 plasma outlasted the rec 1.01
+   (55108, 4, 5.1, np.float64(15.5), 'plasma outlasted the rec', 1.11, 1.01)  | off: 15.5 plasma outlasted the rec 1.01
+   (55119, 1, 58.4, np.float64(15.5), 'plasma outlasted the rec', 1.31, 1.03)  | off: 15.5 plasma outlasted the rec 1.03
+   (55120, 2, 57.8, np.float64(15.5), 'plasma outlasted the rec', 1.32, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55121, 3, 57.6, np.float64(15.5), 'plasma outlasted the rec', 1.33, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55122, 4, 57.6, np.float64(15.5), 'plasma outlasted the rec', 1.31, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55131, 2, 57.4, np.float64(15.5), 'plasma outlasted the rec', 1.31, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55134, 3, 58.6, np.float64(15.5), 'plasma outlasted the rec', 1.28, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55135, 4, 47.0, np.float64(15.5), 'plasma outlasted the rec', 1.25, 1.02)  | off: 15.5 plasma outlasted the rec 1.02
+   (55153, 1, 21.9, np.float64(15.5), 'plasma outlasted the rec', 3.61, 1.28)  | off: 15.5 plasma outlasted the rec 0.93
+   (55155, 2, 17.7, np.float64(16.0), 'plasma outlasted the rec', 5.47, 2.04)  | off: 16.0 plasma outlasted the rec 1.78
+   (55156, 3, 32.0, np.float64(15.5), 'plasma outlasted the rec', 1.25, 0.93)  | off: 15.5 plasma outlasted the rec 0.93
+   (55157, 4, 36.7, np.float64(15.5), 'plasma outlasted the rec', 1.26, 0.93)  | off: 15.5 plasma outlasted the rec 0.93
+[wallgas] 480 s

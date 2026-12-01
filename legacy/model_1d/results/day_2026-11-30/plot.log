@@ -1,0 +1,165 @@
+{
+ "all shots": {
+  "n": 40,
+  "0d": {
+   "ip_rms_kA": 1.0813618992921756,
+   "ip_bias_kA": 0.011362372247302814,
+   "u_rms_V": 0.9283684773614576,
+   "u_bias_V": 0.0763780640329302,
+   "ne_bias_1e18": -0.3403003938813614,
+   "ip_rms_full_kA": 1.157,
+   "u_rms_full_V": 1.1865,
+   "dt_end_ms": 1.25,
+   "abs_dt_end_ms": 4.140000000000001,
+   "ip_max_err_kA": -0.07500000000000018,
+   "fail_model": 0.10529999999999999,
+   "pit_mean": 0.39587500000000003
+  },
+  "1d": {
+   "ip_rms_kA": 1.3164729857455864,
+   "ip_bias_kA": 0.2811152997930418,
+   "u_rms_V": 1.2425370080093243,
+   "u_bias_V": -0.07360252427253165,
+   "ne_bias_1e18": -0.33524115256450115,
+   "ip_rms_full_kA": 1.426,
+   "u_rms_full_V": 1.5075,
+   "dt_end_ms": 0.855,
+   "abs_dt_end_ms": 3.66,
+   "ip_max_err_kA": 0.16500000000000092,
+   "fail_model": 0.040625,
+   "pit_mean": 0.375025
+  },
+  "meas_ms_median": 28.645
+ },
+ "not in any fit": {
+  "n": 35,
+  "0d": {
+   "ip_rms_kA": 1.1453583955633553,
+   "ip_bias_kA": -0.1604877210454577,
+   "u_rms_V": 0.939036962185226,
+   "u_bias_V": 0.19582465832299895,
+   "ne_bias_1e18": -0.3449767259769942,
+   "ip_rms_full_kA": 1.162,
+   "u_rms_full_V": 1.066,
+   "dt_end_ms": 1.2,
+   "abs_dt_end_ms": 3.75,
+   "ip_max_err_kA": -0.120000000000001,
+   "fail_model": 0.10245714285714287,
+   "pit_mean": 0.38985714285714285
+  },
+  "1d": {
+   "ip_rms_kA": 1.4047099601488788,
+   "ip_bias_kA": -0.4541316979990929,
+   "u_rms_V": 1.2549043046294641,
+   "u_bias_V": 0.4351849097258781,
+   "ne_bias_1e18": -0.3511830682718604,
+   "ip_rms_full_kA": 1.428,
+   "u_rms_full_V": 1.483,
+   "dt_end_ms": 0.58,
+   "abs_dt_end_ms": 1.7,
+   "ip_max_err_kA": -0.4400000000000004,
+   "fail_model": 0.04165714285714286,
+   "pit_mean": 0.3666571428571429
+  },
+  "meas_ms_median": 28.56
+ },
+ "no probe": {
+  "n": 6,
+  "0d": {
+   "ip_rms_kA": 0.31260643334812366,
+   "ip_bias_kA": 0.11803235241524432,
+   "u_rms_V": 0.5827533937719688,
+   "u_bias_V": -0.11707531232937068,
+   "ne_bias_1e18": -0.138846371341448,
+   "ip_rms_full_kA": 1.312,
+   "u_rms_full_V": 3.7425,
+   "dt_end_ms": 1.45,
+   "abs_dt_end_ms": 5.779999999999999,
+   "ip_max_err_kA": 0.2500000000000009,
+   "fail_model": 0.12516666666666668,
+   "pit_mean": 0.5236666666666666
+  },
+  "1d": {
+   "ip_rms_kA": 0.49092961275643576,
+   "ip_bias_kA": 0.3160952501623213,
+   "u_rms_V": 0.7051374050685046,
+   "u_bias_V": -0.20756274916415374,
+   "ne_bias_1e18": -0.16560579200173395,
+   "ip_rms_full_kA": 1.6385,
+   "u_rms_full_V": 4.6135,
+   "dt_end_ms": -0.7749999999999999,
+   "abs_dt_end_ms": 6.975,
+   "ip_max_err_kA": 0.3700000000000001,
+   "fail_model": 0.027833333333333335,
+   "pit_mean": 0.5141666666666668
+  },
+  "meas_ms_median": 52.22
+ },
+ "probe, stabilization on": {
+  "n": 18,
+  "0d": {
+   "ip_rms_kA": 1.2788536663869163,
+   "ip_bias_kA": 0.5256490502499638,
+   "u_rms_V": 1.3965792797999437,
+   "u_bias_V": -0.36198231683660576,
+   "ne_bias_1e18": -1.0568048268941712,
+   "ip_rms_full_kA": 1.4929999999999999,
+   "u_rms_full_V": 1.5695000000000001,
+   "dt_end_ms": 8.175,
+   "abs_dt_end_ms": 8.175,
+   "ip_max_err_kA": 0.5300000000000002,
+   "fail_model": 0.11122222222222224,
+   "pit_mean": 0.3213333333333333
+  },
+  "1d": {
+   "ip_rms_kA": 1.4497528961392323,
+   "ip_bias_kA": 0.7971888778617359,
+   "u_rms_V": 1.52072966636861,
+   "u_bias_V": -0.4918648467237476,
+   "ne_bias_1e18": -1.0468593251362168,
+   "ip_rms_full_kA": 1.6764999999999999,
+   "u_rms_full_V": 1.7055,
+   "dt_end_ms": 5.295,
+   "abs_dt_end_ms": 6.915,
+   "ip_max_err_kA": 0.7999999999999998,
+   "fail_model": 0.01627777777777778,
+   "pit_mean": 0.29788888888888887
+  },
+  "meas_ms_median": 36.355000000000004
+ },
+ "probe, Techrons off": {
+  "n": 16,
+  "0d": {
+   "ip_rms_kA": 1.1208399846100603,
+   "ip_bias_kA": -0.9409033940320944,
+   "u_rms_V": 0.9110133660944417,
+   "u_bias_V": 0.6828098470383002,
+   "ne_bias_1e18": -0.020258123239226794,
+   "ip_rms_full_kA": 1.1195,
+   "u_rms_full_V": 0.914,
+   "dt_end_ms": 0.47,
+   "abs_dt_end_ms": 0.47,
+   "ip_max_err_kA": -1.875,
+   "fail_model": 0.0911875,
+   "pit_mean": 0.4318125
+  },
+  "1d": {
+   "ip_rms_kA": 1.3879843178183857,
+   "ip_bias_kA": -1.101560511711472,
+   "u_rms_V": 1.2425370080093243,
+   "u_bias_V": 0.8943780444703052,
+   "ne_bias_1e18": 0.07481061094569773,
+   "ip_rms_full_kA": 1.3860000000000001,
+   "u_rms_full_V": 1.239,
+   "dt_end_ms": 0.395,
+   "abs_dt_end_ms": 0.395,
+   "ip_max_err_kA": -2.4750000000000005,
+   "fail_model": 0.0728125,
+   "pit_mean": 0.409625
+  },
+  "meas_ms_median": 27.755
+ }
+}
+animation /Users/samuelstanek/Downloads/temp_golem_KB/golem_model/results/day_2026-11-30/poloidal_55134.mp4
+animation /Users/samuelstanek/Downloads/temp_golem_KB/golem_model/results/day_2026-11-30/poloidal_55146.mp4
+animation /Users/samuelstanek/Downloads/temp_golem_KB/golem_model/results/day_2026-11-30/poloidal_55170.mp4

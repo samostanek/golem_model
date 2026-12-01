@@ -1,0 +1,264 @@
+<title>GOLEM Model Check 30 Nov</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column (~72ch) for text; figures and tables break out to a wider column. */
+:root {
+  --bg: #f7f8f9;
+  --surface: #ffffff;
+  --fg: #15181c;
+  --fg-2: #4a5059;
+  --muted: #7b828c;
+  --rule: #dfe3e8;
+  --plate: #fcfcfb;          /* figure plates stay light: the PNGs are drawn on this surface */
+  --c-meas: #0b0b0b;
+  --c-0d: #2a78d6;
+  --c-1d: #eb6834;
+  --good: #1d7a3a;
+  --warn: #9a6200;
+  --bad: #b3261e;
+  --chip-bg: #eef1f4;
+  --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121417; --surface: #1a1d21; --fg: #eceef1; --fg-2: #b9bfc8; --muted: #8a919b; --rule: #2c3138;
+    --c-meas: #f0efec; --c-0d: #3987e5; --c-1d: #d95926; --good: #5cc27c; --warn: #e0a640; --bad: #f2827a;
+    --chip-bg: #23272d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121417; --surface: #1a1d21; --fg: #eceef1; --fg-2: #b9bfc8; --muted: #8a919b; --rule: #2c3138;
+  --c-meas: #f0efec; --c-0d: #3987e5; --c-1d: #d95926; --good: #5cc27c; --warn: #e0a640; --bad: #f2827a;
+  --chip-bg: #23272d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 1180px; margin: 0 auto; display: grid; gap: 56px; }
+.col { max-width: 74ch; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 600; }
+h3 { font-size: 1.08rem; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-data); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.1rem; color: var(--fg-2); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.chip { font-family: var(--font-data); font-size: 0.8rem; background: var(--chip-bg); color: var(--fg-2); padding: 3px 9px; border-radius: 4px; }
+code, .num { font-family: var(--font-data); font-size: 0.88em; }
+.num { font-variant-numeric: tabular-nums; }
+header { display: grid; gap: 14px; }
+
+.findings { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.finding .tag { font-family: var(--font-data); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; }
+.tag.good { color: var(--good); } .tag.warn { color: var(--warn); } .tag.bad { color: var(--bad); }
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.finding p { color: var(--fg-2); font-size: 0.95rem; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; color: var(--fg-2); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+
+figure { margin: 0; display: grid; gap: 10px; }
+.plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; overflow-x: auto; }
+.plate img, .plate video { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-size: 0.92rem; color: var(--fg-2); max-width: 90ch; }
+figcaption b { color: var(--fg); font-weight: 600; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-family: var(--font-data); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.03em; color: var(--muted); text-transform: uppercase; vertical-align: bottom; }
+thead tr.models th { color: var(--fg-2); }
+td { font-family: var(--font-data); }
+td:first-child { font-family: var(--font-body); }
+tbody tr:last-child td { border-bottom: none; }
+tr.sep td { border-top: 2px solid var(--rule); }
+.d0 { color: var(--c-0d); } .d1 { color: var(--c-1d); }
+th.d0, th.d1 { font-weight: 600; }
+td.better { font-weight: 600; }
+.note { font-size: 0.85rem; color: var(--muted); }
+
+.anims { display: grid; gap: 34px; }
+details { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; }
+details > summary { cursor: pointer; font-weight: 500; }
+details[open] > summary { margin-bottom: 12px; }
+details .tablewrap { border: none; }
+summary:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid var(--c-0d); outline-offset: 2px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+pre { font-family: var(--font-data); font-size: 0.84rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; }
+a { color: var(--c-0d); }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">GOLEM tokamak · golem_model validation</div>
+    <h1>0D and 1D models against the shots of 30 November 2026</h1>
+    <p class="lede col">Every usable discharge of the last operating day (#55130–#55176, Sessions 4814 and 4815) simulated from its own Conductor request with both plasma models, and scored against Ip, U_loop, the interferometer's line-averaged density and the plasma end time.</p>
+    <div class="meta">
+      <span class="chip">40 shots scored</span>
+      <span class="chip">24 Monte Carlo copies per shot and model</span>
+      <span class="chip">Session wall state known</span>
+      <span class="chip">gm/fitted.json 2026-11-30 21:45</span>
+    </div>
+    <p class="note col">No shot has run on 1 December yet (latest is #55176, 30 Nov 18:08), so “today” is the 30 November session. Not scored: #55130 (no plasma, no Ip record), #55132/#55133/#55166/#55168 (aborted) and #55167 (charging check at Bt 200 V).</p>
+  </header>
+
+  <section>
+    <h2>What the day says</h2>
+    <div class="findings">
+      <div class="finding">
+        <span class="tag good">Holds</span>
+        <h3>Ip and U_loop while the plasma lives</h3>
+        <p>On the 35 shots that no fit has seen, the 0D model tracks Ip to <span class="num">1.15 kA</span> rms (median bias <span class="num">−0.16 kA</span>) and U_loop to <span class="num">0.94 V</span> over the window where both model and record have a plasma. Without the probe the ramp-up is within <span class="num">0.3 kA</span>.</p>
+      </div>
+      <div class="finding">
+        <span class="tag good">Holds</span>
+        <h3>End time with the amplifiers off</h3>
+        <p>All 16 “ALL-Techrons-OFF” shots (#55158–#55176) end within <span class="num">−0.3 … +1.3 ms</span> of the measured 27–28.6 ms in both models. The end comes from the position model: without the coils the column drifts outward (36–39 mm by the end), its edge radius shrinks, and q(a) drops below 2.</p>
+      </div>
+      <div class="finding">
+        <span class="tag bad">Misses</span>
+        <h3>The probe at r = 67 mm</h3>
+        <p>From #55146 on (probe moved in to r = 67 mm), the shots end at 28–36 ms with the line density climbing to 5–10 × 10¹⁸ m⁻³ just before the end. Neither model has a probe, so both run to 52–54 ms: end time <span class="num">+15 to +26 ms</span>, density <span class="num">−2 × 10¹⁸</span>. This is missing physics, not a calibration error.</p>
+      </div>
+      <div class="finding">
+        <span class="tag warn">Biased</span>
+        <h3>Amplifiers off: too little current</h3>
+        <p>With the right end time, Ip max is still <span class="num">1.2–2.4 kA</span> low (0D) and <span class="num">1.8–3.0 kA</span> low (1D), and U_loop <span class="num">0.7–0.9 V</span> high. The measured plasmas reach 8.3–9.5 kA. One candidate: the model treats an unpowered AE Techron winding as an open circuit. This is not tested.</p>
+      </div>
+      <div class="finding">
+        <span class="tag warn">Biased</span>
+        <h3>Long shots end early in the model</h3>
+        <p>The 57–59 ms shots without the probe (#55131, #55134, #55136, #55140, #55141) end on q(a) &lt; 2 about <span class="num">4–5 ms</span> early in 0D and <span class="num">6–7 ms</span> early in 1D. The model holds Ip near 9 kA after 40 ms, while the measured Ip falls to about 7 kA and keeps q(a) above 2.</p>
+      </div>
+      <div class="finding">
+        <span class="tag warn">Trade-off</span>
+        <h3>0D fits the traces, 1D fits the failures</h3>
+        <p>On the 35 unseen shots, 0D has the lower Ip rms (<span class="num">1.15</span> against <span class="num">1.40 kA</span>) and U_loop rms (<span class="num">0.94</span> against <span class="num">1.25 V</span>). 1D has the better failure rate (<span class="num">4 %</span> against <span class="num">10 %</span>; measured: 1 non-start in 41) and end error (<span class="num">1.7</span> against <span class="num">3.8 ms</span> median |Δ|). Both PIT means are near 0.4, so the Monte Carlo ends slightly late.</p>
+      </div>
+    </div>
+    <p class="note col"><b>Not fully held out.</b> Five of these shots (#55134–#55136, #55153, #55155) are in stage <code>plasma</code>'s fit from the evening of 30 Nov. The Session factors used here (wall inventory, confinement, impurity for 4814 and 4815) were fitted on this day's shots. <code>validate.py</code>'s calibration flag misses the five because it checks <code>C.PLASMA_SHOTS</code> rather than the stage's per-Session picks. The “not in any fit” row below leaves them out.</p>
+  </section>
+
+  <section>
+    <h2>Shot by shot</h2>
+    <div class="legend" aria-label="Series">
+      <span><i style="background:var(--c-meas)"></i>measured</span>
+      <span><i style="background:var(--c-0d)"></i>0D model</span>
+      <span><i style="background:var(--c-1d)"></i>1D model</span>
+    </div>
+    <figure>
+      <div class="plate"><img src="overview.png" alt="Three stacked dot plots over the 40 shots of 30 November: plasma duration, Ip maximum and mean line-averaged density, measured against the 0D and 1D models. Shading marks the hardware state."></div>
+      <figcaption><b>Duration, peak current and mean density per shot.</b> The models predict one duration for each request; the measured plasmas split when the probe goes to 67 mm (#55146). Mean density is the interferometer's ne_lav over the measured plasma. Density rises from 1 to 3–4 × 10¹⁸ m⁻³ with the probe in, and the models stay near 1.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate"><img src="traces.png" alt="Grid of time traces for shots 55134, 55146, 55170 and 55155: plasma current, loop voltage and line-averaged density, measured against both models."></div>
+      <figcaption><b>Four typical shots.</b> #55134: the long recipe without the probe. #55146: probe at 67 mm, density spike and early end. #55170: amplifiers off, right end time but Ip too low. #55155: the 54336 recipe at 399 V, which the models carry 8 ms too long. Model density is drawn only while the model has a plasma.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate"><img src="bias.png" alt="Three panels: model against measured duration with a one-to-one line; Ip bias by hardware group; density bias by hardware group, for both models."></div>
+      <figcaption><b>Where the misfit sits.</b> Biases are over the window where both model and record have a plasma, so an end at a different time does not dominate. Black bars are group medians.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Scores by hardware state</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th rowspan="2">group</th><th rowspan="2">n</th><th rowspan="2">meas. ms<br>median</th>
+            <th colspan="2">end Δ ms</th><th colspan="2">|end Δ| ms</th><th colspan="2">Ip rms kA</th><th colspan="2">Ip bias kA</th>
+            <th colspan="2">U rms V</th><th colspan="2">nₑ bias 10¹⁸</th><th colspan="2">fail %</th><th colspan="2">PIT</th></tr>
+          <tr class="models"><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">0D</th><th class="d1">1D</th></tr>
+        </thead>
+        <tbody id="groups"></tbody>
+      </table>
+    </div>
+    <p class="note col">Ip, U and nₑ use the common window (both model and record have a plasma). End Δ is model − measured from the nominal run. Fail % is the share of Monte Carlo copies without 5 ms of plasma; measured, 0 of these 40 shots failed and 1 of 41 did not start (#55130). PIT is the share of copies that end before the measured end, 0.5 when the scatter is calibrated.</p>
+  </section>
+
+  <section>
+    <h2>The poloidal plane</h2>
+    <p class="col">These are the 1D model's profiles (Tₑ, current density, safety factor, density), drawn on its plasma column. The column is shifted by the model's equilibrium and has radius a − |shift|. The dashed blue circle is the 0D model's column edge, the grey dashes are the 85 mm limiter, and the black bar is the probe head at the radius given in the discharge comment. Below each frame are the measured and modelled Ip and line density, with the time cursor. One frame per ms, 6 frames per second.</p>
+    <div class="anims">
+      <figure>
+        <div class="plate"><video controls loop muted playsinline preload="metadata" poster="poloidal_55134_still.png" src="poloidal_55134.mp4" aria-label="Animation of shot 55134 in the poloidal plane"></video></div>
+        <figcaption><b>#55134, no probe, 58.7 ms.</b> The hot core forms within 10 ms and Tₑ(0) reaches about 500 eV. With Ip held near 9 kA while Bt decays, the edge q of the shifted column reaches 2 at 55–57 ms, which is the 4–7 ms early end above.</figcaption>
+      </figure>
+      <figure>
+        <div class="plate"><video controls loop muted playsinline preload="metadata" poster="poloidal_55146_still.png" src="poloidal_55146.mp4" aria-label="Animation of shot 55146 in the poloidal plane"></video></div>
+        <figcaption><b>#55146, probe at 67 mm, 36.0 ms.</b> The probe head reaches about 15 mm into the model's column. The record ends at 40 ms after a density spike to 10 × 10¹⁸ m⁻³, while the models, with no probe, run on to 55–57 ms.</figcaption>
+      </figure>
+      <figure>
+        <div class="plate"><video controls loop muted playsinline preload="metadata" poster="poloidal_55170_still.png" src="poloidal_55170.mp4" aria-label="Animation of shot 55170 in the poloidal plane"></video></div>
+        <figcaption><b>#55170, amplifiers off, 28.0 ms.</b> Without the position coils the column moves outward and shrinks. Its q(a) reaches 2 at about 32 ms, the measured end, but the measured Ip climbs about 2 kA above both models.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <div class="plate"><img src="profiles_55134.png" alt="Heat maps of the 1D model's electron temperature, current density, safety factor and density against radius and time for shot 55134, with the internal inductance of both models."></div>
+      <figcaption><b>What the profiles rest on.</b> No Conductor-era diagnostic measures Tₑ(r), j(r) or q(r), so these are model output, not validated quantities. In 1D, Tₑ(0) reaches about 500 eV, 2.5–3 times the 150–200 eV of the knowledge base, because the stage <code>plasma1d</code> fit puts f_imp at 0.65 (Z_eff ≈ 5) with a narrow hot core. nₑ(r) is flat by assumption (<code>alpha_n</code> = 0). l_i stays near 1.8 in 1D, while the 0D fit relaxes from 6.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <details>
+      <summary>Per-shot numbers (40 shots)</summary>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>shot</th><th>group</th><th>probe r</th><th>meas. ms</th><th class="d0">0D ms</th><th class="d1">1D ms</th><th>Ip max meas.</th><th class="d0">0D</th><th class="d1">1D</th><th class="d0">Ip rms 0D</th><th class="d1">Ip rms 1D</th><th class="d0">U rms 0D</th><th class="d1">U rms 1D</th><th class="d0">fail 0D</th><th class="d1">fail 1D</th><th>0D end reason</th></tr>
+          </thead>
+          <tbody id="shots"></tbody>
+        </table>
+      </div>
+      <p class="note">Ip and U rms here are over the common window, in kA and V. “in fit” marks the five shots in stage <code>plasma</code>.</p>
+    </details>
+  </section>
+
+  <section class="col">
+    <h2>How this was run</h2>
+    <ul class="plain">
+      <li>Both models from <code>golem_model</code> as it stands: 0D with <code>gm/fitted.json</code>, 1D (<code>plasma_model</code> 1) with <code>gm/fitted_1d.json</code> on top. Each shot uses its own request (<code>calibrate.scenario_of</code>) and what ran (<code>calibrate.as_run</code>: Techrons-OFF means stabilization off), and its Session's wall inventory, confinement and impurity factors.</li>
+      <li>The nominal run gives the traces and end times. Twenty-four Monte Carlo copies per shot (seed = shot number) give the failure share and the PIT. Data come from the cached shots in <code>data/</code> (read-only GETs of golem.fjfi.cvut.cz). Nothing touched the machine.</li>
+      <li>New scripts: <code>validate_day.py</code> (scoring and traces) and <code>plot_day.py</code> (figures, animations, <code>summary.json</code>). Output is in <code>results/day_2026-11-30/</code>.</li>
+    </ul>
+<pre>python validate_day.py run --model 0d --date 2026-11-30
+python validate_day.py run --model 1d --date 2026-11-30
+python plot_day.py --date 2026-11-30</pre>
+  </section>
+</main>
+
+<script>
+const G = {"all shots":{"n":40,"0d":{"ip_rms_kA":1.0813618992921756,"ip_bias_kA":0.011362372247302814,"u_rms_V":0.9283684773614576,"u_bias_V":0.0763780640329302,"ne_bias_1e18":-0.3403003938813614,"ip_rms_full_kA":1.157,"u_rms_full_V":1.1865,"dt_end_ms":1.25,"abs_dt_end_ms":4.140000000000001,"ip_max_err_kA":-0.07500000000000018,"fail_model":0.10529999999999999,"pit_mean":0.39587500000000003},"1d":{"ip_rms_kA":1.3164729857455864,"ip_bias_kA":0.2811152997930418,"u_rms_V":1.2425370080093243,"u_bias_V":-0.07360252427253165,"ne_bias_1e18":-0.33524115256450115,"ip_rms_full_kA":1.426,"u_rms_full_V":1.5075,"dt_end_ms":0.855,"abs_dt_end_ms":3.66,"ip_max_err_kA":0.16500000000000092,"fail_model":0.040625,"pit_mean":0.375025},"meas_ms_median":28.645},"not in any fit":{"n":35,"0d":{"ip_rms_kA":1.1453583955633553,"ip_bias_kA":-0.1604877210454577,"u_rms_V":0.939036962185226,"u_bias_V":0.19582465832299895,"ne_bias_1e18":-0.3449767259769942,"ip_rms_full_kA":1.162,"u_rms_full_V":1.066,"dt_end_ms":1.2,"abs_dt_end_ms":3.75,"ip_max_err_kA":-0.120000000000001,"fail_model":0.10245714285714287,"pit_mean":0.38985714285714285},"1d":{"ip_rms_kA":1.4047099601488788,"ip_bias_kA":-0.4541316979990929,"u_rms_V":1.2549043046294641,"u_bias_V":0.4351849097258781,"ne_bias_1e18":-0.3511830682718604,"ip_rms_full_kA":1.428,"u_rms_full_V":1.483,"dt_end_ms":0.58,"abs_dt_end_ms":1.7,"ip_max_err_kA":-0.4400000000000004,"fail_model":0.04165714285714286,"pit_mean":0.3666571428571429},"meas_ms_median":28.56},"no probe":{"n":6,"0d":{"ip_rms_kA":0.31260643334812366,"ip_bias_kA":0.11803235241524432,"u_rms_V":0.5827533937719688,"u_bias_V":-0.11707531232937068,"ne_bias_1e18":-0.138846371341448,"ip_rms_full_kA":1.312,"u_rms_full_V":3.7425,"dt_end_ms":1.45,"abs_dt_end_ms":5.779999999999999,"ip_max_err_kA":0.2500000000000009,"fail_model":0.12516666666666668,"pit_mean":0.5236666666666666},"1d":{"ip_rms_kA":0.49092961275643576,"ip_bias_kA":0.3160952501623213,"u_rms_V":0.7051374050685046,"u_bias_V":-0.20756274916415374,"ne_bias_1e18":-0.16560579200173395,"ip_rms_full_kA":1.6385,"u_rms_full_V":4.6135,"dt_end_ms":-0.7749999999999999,"abs_dt_end_ms":6.975,"ip_max_err_kA":0.3700000000000001,"fail_model":0.027833333333333335,"pit_mean":0.5141666666666668},"meas_ms_median":52.22},"probe, stabilization on":{"n":18,"0d":{"ip_rms_kA":1.2788536663869163,"ip_bias_kA":0.5256490502499638,"u_rms_V":1.3965792797999437,"u_bias_V":-0.36198231683660576,"ne_bias_1e18":-1.0568048268941712,"ip_rms_full_kA":1.4929999999999999,"u_rms_full_V":1.5695000000000001,"dt_end_ms":8.175,"abs_dt_end_ms":8.175,"ip_max_err_kA":0.5300000000000002,"fail_model":0.11122222222222224,"pit_mean":0.3213333333333333},"1d":{"ip_rms_kA":1.4497528961392323,"ip_bias_kA":0.7971888778617359,"u_rms_V":1.52072966636861,"u_bias_V":-0.4918648467237476,"ne_bias_1e18":-1.0468593251362168,"ip_rms_full_kA":1.6764999999999999,"u_rms_full_V":1.7055,"dt_end_ms":5.295,"abs_dt_end_ms":6.915,"ip_max_err_kA":0.7999999999999998,"fail_model":0.01627777777777778,"pit_mean":0.29788888888888887},"meas_ms_median":36.355000000000004},"probe, Techrons off":{"n":16,"0d":{"ip_rms_kA":1.1208399846100603,"ip_bias_kA":-0.9409033940320944,"u_rms_V":0.9110133660944417,"u_bias_V":0.6828098470383002,"ne_bias_1e18":-0.020258123239226794,"ip_rms_full_kA":1.1195,"u_rms_full_V":0.914,"dt_end_ms":0.47,"abs_dt_end_ms":0.47,"ip_max_err_kA":-1.875,"fail_model":0.0911875,"pit_mean":0.4318125},"1d":{"ip_rms_kA":1.3879843178183857,"ip_bias_kA":-1.101560511711472,"u_rms_V":1.2425370080093243,"u_bias_V":0.8943780444703052,"ne_bias_1e18":0.07481061094569773,"ip_rms_full_kA":1.3860000000000001,"u_rms_full_V":1.239,"dt_end_ms":0.395,"abs_dt_end_ms":0.395,"ip_max_err_kA":-2.4750000000000005,"fail_model":0.0728125,"pit_mean":0.409625},"meas_ms_median":27.755}};
+const S = [{"shot":55131,"group":"no probe","probe_r":null,"in_fit":false,"meas_ms":57.39,"ms0":53.78,"ms1":51.55,"ipm":8.7,"ip0":8.99,"ip1":9.26,"ir0":0.20480739642176118,"ir1":0.4942036200716014,"ur0":0.4422821374776067,"ur1":0.5344657272503073,"fail0":0.125,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55134,"group":"no probe","probe_r":null,"in_fit":true,"meas_ms":58.65,"ms0":53.88,"ms1":51.7,"ipm":9.04,"ip0":8.95,"ip1":9.22,"ir0":0.2824526470918852,"ir1":0.4876556054412701,"ur0":0.34453590767270925,"ur1":0.5080188867566475,"fail0":0.167,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55135,"group":"no probe","probe_r":null,"in_fit":true,"meas_ms":47.05,"ms0":53.78,"ms1":51.55,"ipm":9.22,"ip0":8.99,"ip1":9.26,"ir0":0.7969391627588718,"ir1":0.9014823724168815,"ur0":1.6202850456765354,"ur1":1.7162040294303729,"fail0":0.167,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55136,"group":"no probe","probe_r":null,"in_fit":true,"meas_ms":58.4,"ms0":53.78,"ms1":51.55,"ipm":8.78,"ip0":8.99,"ip1":9.26,"ir0":0.3427602196043621,"ir1":0.5876358531300667,"ur0":0.3686860542397015,"ur1":0.4940944564210959,"fail0":0.167,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55137,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":48.69,"ms0":53.78,"ms1":51.55,"ipm":8.58,"ip0":8.99,"ip1":9.26,"ir0":1.2294089241752877,"ir1":1.4289008362275444,"ur0":0.939036962185226,"ur1":1.0429479340743182,"fail0":0.083,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55138,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":45.87,"ms0":53.88,"ms1":51.7,"ipm":9.07,"ip0":8.95,"ip1":9.22,"ir0":1.1969568679904632,"ir1":1.3118129951255355,"ur0":1.7727623862283557,"ur1":1.8429577368126524,"fail0":0.167,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55139,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":5.3,"ms0":53.78,"ms1":51.55,"ipm":1.96,"ip0":8.99,"ip1":9.26,"ir0":0.11499345544062119,"ir1":0.3397648475324849,"ur0":0.8728318036910077,"ur1":1.5021819065683495,"fail0":0.167,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55140,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":58.78,"ms0":53.78,"ms1":51.58,"ipm":8.49,"ip0":8.99,"ip1":9.26,"ir0":0.37399613735155396,"ir1":0.6414040266081339,"ur0":0.4039460224105974,"ur1":0.5024634029228917,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55141,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":58.21,"ms0":53.88,"ms1":51.7,"ipm":8.56,"ip0":8.95,"ip1":9.22,"ir0":0.4154140891364051,"ir1":0.6719450414864325,"ur0":0.36041311029500017,"ur1":0.48851336592813394,"fail0":0.208,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55142,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":46.94,"ms0":53.88,"ms1":51.7,"ipm":8.86,"ip0":8.95,"ip1":9.22,"ir0":1.328298408598545,"ir1":1.4706049560509205,"ur0":1.7487229080703974,"ur1":1.82432961994328,"fail0":0.125,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55143,"group":"probe, stabilization on","probe_r":76,"in_fit":false,"meas_ms":55.54,"ms0":53.78,"ms1":51.58,"ipm":8.43,"ip0":8.99,"ip1":9.26,"ir0":1.3404696326349679,"ir1":1.5026597318172623,"ur0":0.8858308094560666,"ur1":0.9678993631567602,"fail0":0.208,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55144,"group":"probe, stabilization on","probe_r":76,"in_fit":false,"meas_ms":46.83,"ms0":53.88,"ms1":51.7,"ipm":8.82,"ip0":8.95,"ip1":9.22,"ir0":0.8757919179345636,"ir1":1.016143632832093,"ur0":1.3483197360917438,"ur1":1.450889146563606,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55145,"group":"probe, stabilization on","probe_r":76,"in_fit":false,"meas_ms":49.95,"ms0":53.88,"ms1":51.7,"ipm":8.78,"ip0":8.95,"ip1":9.22,"ir0":0.9147949573261542,"ir1":1.1187928691730857,"ur0":0.8205765317849354,"ur1":0.9564887186938213,"fail0":0.167,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55146,"group":"probe, stabilization on","probe_r":67,"in_fit":false,"meas_ms":36.01,"ms0":53.78,"ms1":51.58,"ipm":7.17,"ip0":8.99,"ip1":9.26,"ir0":1.5056063414576741,"ir1":1.6625055753223619,"ur0":1.4448388235081433,"ur1":1.5392774261688706,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55147,"group":"probe, stabilization on","probe_r":67,"in_fit":false,"meas_ms":27.62,"ms0":53.78,"ms1":51.55,"ipm":5.98,"ip0":8.99,"ip1":9.26,"ir0":1.7712999335547444,"ir1":1.9552964960169232,"ur0":2.0217493494476497,"ur1":2.0782294517283773,"fail0":0.125,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55148,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":32.3,"ms0":53.78,"ms1":51.58,"ipm":6.7,"ip0":8.99,"ip1":9.26,"ir0":1.5957250948400081,"ir1":1.7545691634441836,"ur0":1.5543455127017998,"ur1":1.6272171394641413,"fail0":0.125,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55149,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":29.76,"ms0":53.88,"ms1":51.7,"ipm":6.3,"ip0":8.95,"ip1":9.22,"ir0":1.6447514278698334,"ir1":1.815383784500557,"ur0":1.7569522168661198,"ur1":1.81514704438623,"fail0":0.167,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55150,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":28.73,"ms0":53.88,"ms1":51.7,"ipm":6.17,"ip0":8.95,"ip1":9.22,"ir0":1.638249857938221,"ir1":1.820293876062205,"ur0":1.867684738887399,"ur1":1.921269351364722,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55151,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":30.77,"ms0":53.78,"ms1":51.58,"ipm":6.48,"ip0":8.99,"ip1":9.26,"ir0":1.5257676888141865,"ir1":1.6982752874467613,"ur0":1.5793239532655137,"ur1":1.6460624956904213,"fail0":0.0,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55152,"group":"probe, stabilization on","probe_r":null,"in_fit":false,"meas_ms":28.76,"ms0":53.78,"ms1":51.58,"ipm":6.17,"ip0":8.99,"ip1":9.26,"ir0":1.5503297850167164,"ir1":1.7378815182611396,"ur0":1.5757002249282026,"ur1":1.6427151974604162,"fail0":0.167,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55153,"group":"no probe","probe_r":null,"in_fit":true,"meas_ms":21.94,"ms0":40.52,"ms1":35.4,"ipm":5.36,"ip0":6.07,"ip1":5.69,"ir0":0.4094208653685577,"ir1":0.26143610280816504,"ur0":0.9733431802568996,"ur1":0.875809082886702,"fail0":0.125,"fail1":0.042,"end0":"position lost (column on the limiter)"},{"shot":55155,"group":"no probe","probe_r":null,"in_fit":true,"meas_ms":17.72,"ms0":25.7,"ms1":25.82,"ipm":6.6,"ip0":7.6,"ip1":7.01,"ir0":0.26037065239720036,"ir1":0.3716565072714112,"ur0":0.7232246500663309,"ur1":0.9023785034081858,"fail0":0.0,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55156,"group":"probe, stabilization on","probe_r":80,"in_fit":false,"meas_ms":32.04,"ms0":40.5,"ms1":35.4,"ipm":6.16,"ip0":6.1,"ip1":5.72,"ir0":0.20741848166979354,"ir1":0.5722838028832352,"ur0":0.504813430318025,"ur1":0.8154330945485602,"fail0":0.042,"fail1":0.042,"end0":"position lost (column on the limiter)"},{"shot":55157,"group":"probe, stabilization on","probe_r":80,"in_fit":false,"meas_ms":36.7,"ms0":40.52,"ms1":35.4,"ipm":6.67,"ip0":6.07,"ip1":5.69,"ir0":0.6784613324316162,"ir1":1.2991530898727064,"ur0":0.541391065717499,"ur1":0.9311872035595574,"fail0":0.083,"fail1":0.083,"end0":"position lost (column on the limiter)"},{"shot":55158,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":26.95,"ms0":28.28,"ms1":28.2,"ipm":8.31,"ip0":7.15,"ip1":6.55,"ir0":0.7725593250159152,"ir1":1.0053251024522403,"ur0":1.043334011028126,"ur1":1.2409154868960346,"fail0":0.125,"fail1":0.125,"end0":"q(a) < 2.0"},{"shot":55159,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.59,"ms0":28.28,"ms1":28.2,"ipm":8.41,"ip0":7.15,"ip1":6.55,"ir0":0.8047865496337707,"ir1":1.0636169170541505,"ur0":0.7661859969892086,"ur1":1.060010082028585,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55160,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.66,"ms0":28.28,"ms1":28.2,"ipm":8.61,"ip0":7.15,"ip1":6.55,"ir0":0.9265376877089553,"ir1":1.17716602910131,"ur0":1.5929641812746451,"ur1":1.7261091027771693,"fail0":0.208,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55161,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.14,"ms0":28.38,"ms1":28.3,"ipm":8.77,"ip0":7.12,"ip1":6.52,"ir0":1.0140793696814518,"ir1":1.2592760108960244,"ur0":1.673216873811222,"ur1":1.810092190887445,"fail0":0.083,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55162,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.83,"ms0":28.28,"ms1":28.2,"ipm":8.96,"ip0":7.15,"ip1":6.55,"ir0":1.1061065835549142,"ir1":1.3712586754878928,"ur0":0.8298966073201508,"ur1":1.15088153746038,"fail0":0.0,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55163,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.74,"ms0":28.28,"ms1":28.2,"ipm":8.73,"ip0":7.15,"ip1":6.55,"ir0":0.9944087483107247,"ir1":1.2576375403723694,"ur0":0.8065003790284588,"ur1":1.1346327081329077,"fail0":0.083,"fail1":0.042,"end0":"q(a) < 2.0"},{"shot":55164,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.18,"ms0":28.28,"ms1":28.2,"ipm":9.12,"ip0":7.15,"ip1":6.55,"ir0":1.1453583955633553,"ir1":1.420071183133784,"ur0":0.8739534502404371,"ur1":1.209709710867203,"fail0":0.125,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55165,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.68,"ms0":28.35,"ms1":28.28,"ipm":9.08,"ip0":7.12,"ip1":6.52,"ir0":1.1355733856652066,"ir1":1.4047099601488788,"ur0":0.9043267396511944,"ur1":1.2441585291226143,"fail0":0.042,"fail1":0.125,"end0":"q(a) < 2.0"},{"shot":55169,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.03,"ms0":28.38,"ms1":28.3,"ipm":8.51,"ip0":7.12,"ip1":6.52,"ir0":0.880510205036964,"ir1":1.1262187695292973,"ur0":1.0710034985475967,"ur1":1.2907865159459977,"fail0":0.042,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55170,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.0,"ms0":28.38,"ms1":28.3,"ipm":8.91,"ip0":7.12,"ip1":6.52,"ir0":1.0566172150294373,"ir1":1.3211329763656372,"ur0":1.805911248779129,"ur1":1.9360032344556148,"fail0":0.042,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55171,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.77,"ms0":28.28,"ms1":28.2,"ipm":9.09,"ip0":7.15,"ip1":6.55,"ir0":1.1504325195864804,"ir1":1.4143916173684443,"ur0":0.8842214289201912,"ur1":1.2152337567035478,"fail0":0.042,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55172,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":27.66,"ms0":28.38,"ms1":28.3,"ipm":9.08,"ip0":7.12,"ip1":6.52,"ir0":1.1621566355555624,"ir1":1.4275702983211997,"ur0":0.8583287795503858,"ur1":1.1938319604220793,"fail0":0.083,"fail1":0.167,"end0":"q(a) < 2.0"},{"shot":55173,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.51,"ms0":28.38,"ms1":28.3,"ipm":9.24,"ip0":7.12,"ip1":6.52,"ir0":1.2199125642452426,"ir1":1.4962445627440544,"ur0":0.9545397842617082,"ur1":1.288216711541653,"fail0":0.042,"fail1":0.0,"end0":"q(a) < 2.0"},{"shot":55174,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.3,"ms0":28.28,"ms1":28.2,"ipm":9.13,"ip0":7.15,"ip1":6.55,"ir0":1.1495510703455625,"ir1":1.4231873406556266,"ur0":0.8847163296612611,"ur1":1.227877276817125,"fail0":0.125,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55175,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.56,"ms0":28.28,"ms1":28.2,"ipm":9.53,"ip0":7.15,"ip1":6.55,"ir0":1.3440962670169825,"ir1":1.6155050925659669,"ur0":0.9176999925376891,"ur1":1.2549043046294641,"fail0":0.25,"fail1":0.083,"end0":"q(a) < 2.0"},{"shot":55176,"group":"probe, Techrons off","probe_r":80,"in_fit":false,"meas_ms":28.29,"ms0":28.38,"ms1":28.3,"ipm":9.26,"ip0":7.12,"ip1":6.52,"ir0":1.2156884744162428,"ir1":1.4984100020092583,"ur0":0.9467938564062859,"ur1":1.2870999830897483,"fail0":0.125,"fail1":0.083,"end0":"q(a) < 2.0"}];
+const f = (v, d = 2, sign = false) => v == null || Number.isNaN(v) ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(d);
+const pair = (a, b, d, sign, lowerAbs) => {
+  const ba = lowerAbs && a != null && b != null ? (Math.abs(a) < Math.abs(b) ? 0 : Math.abs(b) < Math.abs(a) ? 1 : -1) : -1;
+  return `<td class="${ba === 0 ? "better" : ""}">${f(a, d, sign)}</td><td class="${ba === 1 ? "better" : ""}">${f(b, d, sign)}</td>`;
+};
+const order = ["all shots", "not in any fit", "no probe", "probe, stabilization on", "probe, Techrons off"];
+const names = { "all shots": "all shots", "not in any fit": "not in any fit", "no probe": "no probe", "probe, stabilization on": "probe in, stabilization on", "probe, Techrons off": "probe in, amplifiers off" };
+document.getElementById("groups").innerHTML = order.filter(k => G[k]).map((k, i) => {
+  const g = G[k], a = g["0d"], b = g["1d"];
+  return `<tr class="${i === 2 ? "sep" : ""}"><td>${names[k]}</td><td>${g.n}</td><td>${f(g.meas_ms_median, 1)}</td>` +
+    pair(a.dt_end_ms, b.dt_end_ms, 1, true, true) + pair(a.abs_dt_end_ms, b.abs_dt_end_ms, 1, false, true) +
+    pair(a.ip_rms_kA, b.ip_rms_kA, 2, false, true) + pair(a.ip_bias_kA, b.ip_bias_kA, 2, true, true) +
+    pair(a.u_rms_V, b.u_rms_V, 2, false, true) + pair(a.ne_bias_1e18, b.ne_bias_1e18, 2, true, true) +
+    pair(a.fail_model * 100, b.fail_model * 100, 0, false, false) + pair(a.pit_mean, b.pit_mean, 2, false, false) + "</tr>";
+}).join("");
+document.getElementById("shots").innerHTML = S.map(r =>
+  `<tr><td>${r.shot}${r.in_fit ? " <span class=\"note\">in fit</span>" : ""}</td><td style="text-align:left">${names[r.group]}</td><td>${r.probe_r ?? "–"}</td>` +
+  `<td>${f(r.meas_ms, 1)}</td><td>${f(r.ms0, 1)}</td><td>${f(r.ms1, 1)}</td><td>${f(r.ipm, 2)}</td><td>${f(r.ip0, 2)}</td><td>${f(r.ip1, 2)}</td>` +
+  `<td>${f(r.ir0)}</td><td>${f(r.ir1)}</td><td>${f(r.ur0)}</td><td>${f(r.ur1)}</td><td>${f(r.fail0 * 100, 0)}%</td><td>${f(r.fail1 * 100, 0)}%</td>` +
+  `<td style="text-align:left">${r.end0}</td></tr>`).join("");
+</script>

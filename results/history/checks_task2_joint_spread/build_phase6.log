@@ -1,0 +1,10 @@
+B1ref   50.2 ms (quench as the core sat) flux-only   50.2 | MC median 48.7 p90 52.1 | start failures 9/40 | phi 0.0135->0.1805 Ip 9.45 q 3.09 U 3.33
+B1      52.1 ms (q(a) < 2.0) flux-only   65.0 | MC median 51.4 p90 55.4 | start failures 10/40 | phi -0.0717->0.1169 Ip 10.92 q 2.0 U 3.62
+B2      55.8 ms (q(a) < 2.0) flux-only   84.0 | MC median 54.4 p90 60.9 | start failures 8/40 | phi -0.0717->0.1211 Ip 9.9 q 2.0 U 3.46
+B3      60.6 ms (q(a) < 2.0) flux-only   86.9 | MC median 59.5 p90 61.8 | start failures 9/40 | phi -0.0717->0.1217 Ip 8.17 q 2.0 U 3.19
+B4      68.8 ms (q(a) < 2.0) flux-only   92.7 | MC median 68.2 p90 70.1 | start failures 7/40 | phi -0.0717->0.1309 Ip 7.56 q 2.0 U 2.95
+B5      78.1 ms (q(a) < 2.0) flux-only   99.6 | MC median 75.2 p90 78.2 | start failures 10/40 | phi -0.0718->0.1374 Ip 7.01 q 2.0 U 2.68
+B6      83.0 ms (q(a) < 2.0) flux-only  102.5 | MC median 82.7 p90 83.5 | start failures 6/40 | phi -0.0716->0.1354 Ip 6.33 q 2.0 U 2.5
+B7      65.9 ms (q(a) < 2.0) flux-only   86.2 | MC median 64.8 p90 66.5 | start failures 9/40 | phi -0.0498->0.1397 Ip 7.41 q 2.0 U 2.88
+B0a {'phi_at_tcd': 0.0, 'phi_max': 0.2086, 'swing': 0.2086, 'U_min_before': -0.0, 'Ich_min_before': 0.0, 'Ia_at_tcd': 0.0}
+B0b {'phi_at_tcd': -0.0848, 'phi_max': 0.2086, 'swing': 0.2933, 'U_min_before': -4.0, 'Ich_min_before': -412.0, 'Ia_at_tcd': 138.0}
