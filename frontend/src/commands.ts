@@ -168,7 +168,8 @@ const commands: Record<string, Command> = {
           );
         out(
           `record ${s.record_ms} ms · bank reach ${s.bank_reach ?? "0.96 (default)"} · overrides: ` +
-            (Object.keys(s.overrides).length ? Object.entries(s.overrides).map(([k2, v]) => `${k2}=${v}`).join(", ") : "none"),
+            (Object.keys(s.overrides).length ? Object.entries(s.overrides).map(([k2, v]) => `${k2}=${v}`).join(", ") : "none") +
+            ` · Monte Carlo up to ${store.get().mcMax} copies`,
         );
         return;
       }
@@ -278,12 +279,13 @@ const commands: Record<string, Command> = {
   },
   mc: {
     usage: "mc [n] [seed]",
-    help: "Monte Carlo of the last command (default 60 copies, ≤ 200): Ip/U_loop/flux 10–90 % bands, duration statistics",
+    help: "Monte Carlo of the last command (default 60 copies; `session` shows the limit): Ip/U_loop/flux 10–90 % bands, duration statistics",
     run: async (args) => {
       const command = requireLast();
       const n = args[0] ? Number(args[0]) : 60;
       const seed = args[1] ? Number(args[1]) : 0;
-      if (!Number.isInteger(n) || n < 1 || n > 200) throw new ApiError("n must be an integer within 1–200");
+      const max = store.get().mcMax;
+      if (!Number.isInteger(n) || n < 1 || n > max) throw new ApiError(`n must be an integer within 1–${max}`);
       if (!Number.isInteger(seed)) throw new ApiError("seed must be an integer");
       store.set({ busy: `Monte Carlo, ${n} copies…` });
       const m = await api.montecarlo(command, store.get().session, n, seed);
@@ -478,6 +480,7 @@ export async function boot() {
   muted("Paste a Conductor CLI line (./Dirigent.sh --discharge ...) to simulate it; `help` lists the commands.");
   try {
     const h = await api.health();
+    store.set({ mcMax: h.mc_max });
     const ss = await ensureSessions();
     void ensureParams();
     const s = store.get().session;

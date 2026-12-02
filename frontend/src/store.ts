@@ -31,6 +31,7 @@ export interface State {
   params: ParamRow[] | null;
   panels: Record<PanelKey, boolean>;
   history: string[];
+  mcMax: number;
 }
 
 const DEFAULT_SESSION: SessionCfg = { kind: "fitted", session: null, overrides: {}, record_ms: 100, bank_reach: null };
@@ -85,6 +86,7 @@ let state: State = {
   params: null,
   panels: load("golem.panels", DEFAULT_PANELS),
   history: loadList("golem.history"),
+  mcMax: 200,
 };
 
 const listeners = new Set<() => void>();

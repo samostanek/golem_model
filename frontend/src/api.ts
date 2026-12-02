@@ -48,7 +48,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ ok: boolean; fitted_updated: string | null; reference_session: number | null; cached_shots: number }>("/api/health"),
+  health: () => request<{ ok: boolean; fitted_updated: string | null; reference_session: number | null; cached_shots: number; mc_max: number }>("/api/health"),
   sessions: () => request<SessionsResponse>("/api/sessions"),
   sessionShots: (n: number) => request<{ session: number; shots: ShotRow[] }>(`/api/sessions/${n}/shots`),
   params: () => request<{ params: ParamRow[] }>("/api/params"),

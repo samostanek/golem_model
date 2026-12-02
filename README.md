@@ -79,6 +79,20 @@ API routes (all JSON; the console sends its session config with each request, th
 The interactive schema is at `/docs`. From Python, `gm.commandline.parse_verbose(line)` returns the Scenario and the
 notes, and `gm.commandline.to_line(scenario)` writes a Scenario back as a command line.
 
+### Public demo (Docker, Hugging Face Space)
+
+```bash
+docker build -t golem-console . && docker run -p 7860:7860 golem-console     # http://localhost:7860
+pip install huggingface_hub
+HF_TOKEN=hf_... python deploy/hf_space.py <hf-user>/golem-console             # public Space; --private for a private one
+```
+
+The image holds the built console, `gm/`, `api/`, `calibrate.py` and `data/` without the raw `rtp/` and `position/`
+caches (about 1 GB). `deploy/hf_space.py` uploads the committed state (HEAD) with `deploy/space_card.md` as the Space
+card; the Space builds the Dockerfile and serves the console at `https://<hf-user>-golem-console.hf.space`. Run it again
+to update the Space. In the image `GM_MC_MAX=100` caps the Monte Carlo copies per request and `WEB_CONCURRENCY=2` sets
+the uvicorn workers; both can be overridden as Space variables.
+
 ## What is modelled
 
 | Part | Model | Calibrated on | Quality |

@@ -12,6 +12,7 @@ from dataclasses import asdict, dataclass, field, fields, replace
 from functools import lru_cache
 import json
 import math
+import os
 
 import numpy as np
 
@@ -23,7 +24,7 @@ from gm.shots import DATA, load
 from gm.simulate import run
 
 TRACE_STEP_S = 50e-6          # traces sent to the browser are decimated to about this step
-MC_MAX = 200
+MC_MAX = int(os.environ.get("GM_MC_MAX", "200"))   # Monte Carlo copies per request (the public demo sets 100)
 # traces of the 0D model worth plotting (q0 and U_a are NaN columns of the legacy 1D plasma)
 TRACES = ["Ip", "U_loop", "Bt", "phi", "q", "Te", "Te_avg", "ne", "Ich", "I1", "Uc", "Ia", "Vaux", "dac", "Prad",
           "Pohm", "r_mm", "z_mm", "shift", "li", "I_re", "f_Z"]
@@ -367,4 +368,4 @@ def replay(n, cfg):
 def health():
     rep = fitted_report()
     return {"ok": True, "fitted_updated": rep.get("updated"), "reference_session": reference_session(),
-            "cached_shots": len(_cached_shots())}
+            "cached_shots": len(_cached_shots()), "mc_max": MC_MAX}

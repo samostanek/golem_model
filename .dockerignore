@@ -1,0 +1,15 @@
+# Only gm/, api/, calibrate.py, data/ (without the raw rtp/position caches) and frontend/ go into the image.
+.git
+**/__pycache__
+**/node_modules
+frontend/dist
+data/rtp
+data/position
+results
+report
+docs
+legacy
+analysis
+tools
+venv
+*.log
