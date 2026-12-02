@@ -141,6 +141,7 @@ def run(sc, params=None, h=20e-6, rng=None, overrides=None):
         o["Te_avg"][i] = plasma.Te * pl.profile if live else np.nan
         o["q0"][i] = np.nan; o["U_a"][i] = np.nan       # profile traces of the legacy 1D plasma; kept as NaN columns
     tr_out = {k: np.array(v) for k, v in tr_out.items()}
+    tr_out["Bt"] = Bt                                                   # toroidal field on axis [T]
     tr_out["U_drive"] = tr_out["U_loop"].copy()                      # d(phi)/dt of the core: the plasma loop's drive
     if pl.loop_pickup:                                                # what the U_loop pickup at b_loop measures
         L_out = MU0 * m.R0 * (math.log(8 * m.R0 / pl.b_loop) - 2)     # external flux the pickup does not link

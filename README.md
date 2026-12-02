@@ -47,6 +47,38 @@ print(stats(run_many(sc, 60, default_params())))   # spread over walls, bank vol
 
 Any parameter can be overridden: `run(sc, overrides={"amp_gain_A_per_V": -10})`.
 
+## Web console (`api/`, `frontend/`)
+
+A browser console on top of the model: a terminal that takes Conductor CLI lines (the legacy
+`./Dirigent.sh --discharge ...` form) and session commands, with the simulated traces plotted beside it.
+`api/` is a FastAPI service around the Python core; `frontend/` is React + Vite + TypeScript with Plotly.
+
+```bash
+venv/bin/pip install -r requirements.txt          # adds fastapi, uvicorn, httpx
+cd frontend && npm install && npm run build && cd ..
+venv/bin/uvicorn api.main:app                     # console and API on http://localhost:8000
+# development: venv/bin/uvicorn api.main:app --reload  +  cd frontend && npm run dev  (http://localhost:5173, /api proxied)
+venv/bin/python test_api.py                       # API checks
+```
+
+Terminal commands (`help` lists them):
+
+| Command | Does |
+|---|---|
+| `./Dirigent.sh --discharge --infrastructure.bt_ecd "..." ...` | run one nominal discharge (`./Dirigent.sh`, `--discharge` optional; `\` continuations are joined). `--comment` names the run; the parts the model does not use are listed as notes |
+| `session` · `session list` · `session <N>` · `session new` | show the session; list the fitted Sessions; run in Session N's fitted wall state (inventory, confinement, impurity and start-up hazard factors); or a new session (median wall, Monte Carlo adds the spread between Sessions, nothing to compare with) |
+| `shots` · `compare <shot>` · `compare off` | the cached shots of the Session; overlay a measured shot (Ip, U_loop, Bt, I_ch, n_e) |
+| `replay <shot>` | run a cached shot's own request in its Session, overlay what was measured, print the request as a command line |
+| `mc [n] [seed]` | Monte Carlo of the last line (≤ 200 copies): 10–90 % bands of Ip, U_loop and core flux, duration histogram, end reasons |
+| `set <param> <value>` · `unset <param>/all` · `params [filter]` | override model constants (`gm/params.py` names) for the session |
+| `record <ms>` · `reach <x>` · `hold on/off` · `rerun` · `show` · `clear` | record length; bank reach (0.96); keep earlier runs on the plots; run the last line again; what the model read from it |
+
+API routes (all JSON; the console sends its session config with each request, the server keeps no state):
+`GET /api/health`, `GET /api/sessions`, `GET /api/sessions/{N}/shots`, `GET /api/params`, `POST /api/parse`,
+`POST /api/simulate`, `POST /api/montecarlo`, `GET /api/shots/{shot}`, `POST /api/shots/{shot}/replay`.
+The interactive schema is at `/docs`. From Python, `gm.commandline.parse_verbose(line)` returns the Scenario and the
+notes, and `gm.commandline.to_line(scenario)` writes a Scenario back as a command line.
+
 ## What is modelled
 
 | Part | Model | Calibrated on | Quality |
