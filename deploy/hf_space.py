@@ -25,7 +25,7 @@ SKIP = ("data/rtp/", "data/position/", "results/", "report/", "docs/", "legacy/"
 def stage(dest):
     tar = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT, check=True, capture_output=True).stdout
     with tarfile.open(fileobj=io.BytesIO(tar)) as t:
-        members = [m for m in t.getmembers() if not m.name.startswith(SKIP)]
+        members = [m for m in t.getmembers() if not (m.name + "/").startswith(SKIP)]
         t.extractall(dest, members=members, filter="data")
     card = (ROOT / "deploy" / "space_card.md").read_text()
     readme = dest / "README.md"
