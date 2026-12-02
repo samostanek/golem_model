@@ -3,7 +3,7 @@
 Kinds (as in the KB): nominal (design value), measured, derived, fitted (by
 calibrate.py against the shots in data/), assumed (a guess the shots do not pin
 down; vary it before you trust a conclusion that depends on it).
-KB = /Users/samuelstanek/Downloads/temp_golem_KB/claude_knowledge.
+KB = the GOLEM knowledge base (claude_knowledge).
 """
 from dataclasses import dataclass, field, replace
 import json
