@@ -4,30 +4,30 @@ Kp* used for Phases 3-5: -1024 (the stabilizing sign under the fitted AE Techron
 
 | line | what | nominal length [ms] | nominal end | Ip max [kA] | q min | flux at end [V s] | DAC sat. [ms] | MC median [ms] | MC p90 [ms] | MC max [ms] | short (<10 ms) | most common end (MC) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| REF-55094 | #55094's recipe: position + open-loop current stabilization | 59.6 | position lost (column on the limiter) | 7.06 | 3.66 | 0.1946 | 0.0 | 59.5 | 59.7 | 59.7 | 0.13 | position lost (column on the limiter) |
-| REF-noCS | position only (what the PID lines start from) | 59.8 | position lost (column on the limiter) | 7.92 | 3.69 | 0.1973 | 0.0 | 59.8 | 59.9 | 59.9 | 0.08 | position lost (column on the limiter) |
-| P0 | PID loaded, gains 0 | 59.8 | position lost (column on the limiter) | 7.92 | 3.69 | 0.1973 | 0.0 | 59.8 | 59.9 | 59.9 | 0.08 | position lost (column on the limiter) |
-| P1 Kp=-256 | sign test | 59.8 | position lost (column on the limiter) | 7.86 | 3.79 | 0.1974 | 0.0 | 59.8 | 59.8 | 59.9 | 0.13 | position lost (column on the limiter) |
-| P1 Kp=+256 | sign test | 59.8 | position lost (column on the limiter) | 7.98 | 3.58 | 0.1972 | 0.0 | 59.8 | 59.9 | 59.9 | 0.15 | position lost (column on the limiter) |
-| P2 Kp=-512 | gain ladder | 59.8 | position lost (column on the limiter) | 7.8 | 3.9 | 0.1975 | 0.0 | 59.8 | 59.8 | 59.9 | 0.1 | position lost (column on the limiter) |
-| P2 Kp=+512 | gain ladder | 59.8 | position lost (column on the limiter) | 8.02 | 3.49 | 0.1971 | 0.0 | 59.8 | 59.9 | 59.9 | 0.13 | position lost (column on the limiter) |
-| P2 Kp=-1024 | gain ladder | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1976 | 0.0 | 59.8 | 59.8 | 59.9 | 0.18 | position lost (column on the limiter) |
-| P2 Kp=+1024 | gain ladder | 59.8 | position lost (column on the limiter) | 8.08 | 3.35 | 0.1966 | 0.0 | 59.8 | 59.9 | 59.9 | 0.13 | position lost (column on the limiter) |
-| P2 Kp=-2048 | gain ladder | 59.8 | position lost (column on the limiter) | 7.47 | 4.26 | 0.1977 | 0.0 | 59.7 | 59.8 | 59.8 | 0.12 | position lost (column on the limiter) |
-| P2 Kp=+2048 | gain ladder | 59.8 | position lost (column on the limiter) | 8.41 | 2.83 | 0.1961 | 9.4 | 59.8 | 59.9 | 59.9 | 0.1 | position lost (column on the limiter) |
-| P3 SP50 | flat-top level, Kp*=-1024 | 59.7 | position lost (column on the limiter) | 7.34 | 4.24 | 0.1967 | 4.5 | 59.6 | 59.7 | 59.8 | 0.15 | position lost (column on the limiter) |
-| P3 SP60 | flat-top level, Kp*=-1024 | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1976 | 0.0 | 59.8 | 59.8 | 59.9 | 0.18 | position lost (column on the limiter) |
-| P3 SP70 | flat-top level, Kp*=-1024 | 59.9 | position lost (column on the limiter) | 8.03 | 3.51 | 0.1983 | 0.0 | 59.9 | 59.9 | 60.0 | 0.17 | position lost (column on the limiter) |
-| P4 SP60d | late decline | 59.8 | position lost (column on the limiter) | 7.68 | 4.21 | 0.1975 | 0.0 | 59.8 | 59.8 | 59.9 | 0.12 | position lost (column on the limiter) |
-| P5a SP60 1.2.0 | 75 ms window, Phase-3 winner | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1995 | 0.0 | 59.6 | 59.8 | 59.8 | 0.18 | position lost (column on the limiter) |
-| P5 SP60x | 75 ms window | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1995 | 0.0 | 59.6 | 59.8 | 59.8 | 0.18 | position lost (column on the limiter) |
-| P5 SPq30 | 75 ms window | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1994 | 0.0 | 59.7 | 59.8 | 59.8 | 0.18 | position lost (column on the limiter) |
-| P5 SPq35 | 75 ms window | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1991 | 0.0 | 59.7 | 59.8 | 59.8 | 0.18 | position lost (column on the limiter) |
-| P5 SPq40 | 75 ms window | 59.8 | position lost (column on the limiter) | 7.68 | 4.11 | 0.1986 | 0.0 | 59.7 | 59.8 | 59.8 | 0.2 | position lost (column on the limiter) |
-| P5d SPq35+POSx | scaled, extended position waveforms | 54.7 | position lost (column on the limiter) | 7.68 | 2.92 | 0.1942 | 0.0 | 53.8 | 56.6 | 59.1 | 0.3 | position lost (column on the limiter) |
-| P5e 850/320 | bank scan | 71.4 | current decayed (flux or voltage exhausted) | 8.03 | 4.26 | 0.202 | 0.0 | 71.4 | 71.8 | 73.7 | 0.07 | current decayed (flux or voltage exhausted) |
-| P5e 900/320 | bank scan | 71.5 | current decayed (flux or voltage exhausted) | 8.23 | 4.27 | 0.1997 | 0.0 | 71.5 | 75.6 | 77.4 | 0.23 | current decayed (flux or voltage exhausted) |
-| P5e 775/300 | bank scan | 56.3 | position lost (column on the limiter) | 7.4 | 3.01 | 0.1928 | 0.0 | 56.1 | 59.0 | 71.4 | 0.22 | position lost (column on the limiter) |
-| P5e 775/340 | bank scan | 53.4 | position lost (column on the limiter) | 7.96 | 2.91 | 0.1959 | 0.0 | 53.2 | 55.7 | 56.5 | 0.1 | position lost (column on the limiter) |
-| W1 REF-55094+POSx | #55094 recipe with extended position waveforms | 56.8 | position lost (column on the limiter) | 7.06 | 2.93 | 0.1914 | 0.0 | 56.4 | 69.7 | 71.1 | 0.13 | position lost (column on the limiter) |
-| W2 open-loop CS to 85 ms | open-loop waveform held longer | 55.3 | position lost (column on the limiter) | 7.06 | 3.0 | 0.1884 | 0.0 | 55.1 | 56.4 | 59.8 | 0.12 | position lost (column on the limiter) |
+| REF-55094 | #55094's recipe: position + open-loop current stabilization | 53.4 | quench as the core saturates (flux exhausted) | 7.34 | 3.11 | 0.1788 | 0.0 | 49.8 | 56.6 | 61.1 | 0.18 | quench as the core saturates (flux exhausted) |
+| REF-noCS | position only (what the PID lines start from) | 50.2 | quench as the core saturates (flux exhausted) | 9.45 | 3.12 | 0.1808 | 0.0 | 47.3 | 55.2 | 61.2 | 0.2 | quench as the core saturates (flux exhausted) |
+| P0 | PID loaded, gains 0 | 50.2 | quench as the core saturates (flux exhausted) | 9.45 | 3.12 | 0.1805 | 0.0 | 47.3 | 55.2 | 61.2 | 0.2 | quench as the core saturates (flux exhausted) |
+| P1 Kp=-256 | sign test | 50.1 | quench as the core saturates (flux exhausted) | 9.33 | 3.15 | 0.1805 | 0.0 | 46.5 | 54.1 | 62.7 | 0.18 | quench as the core saturates (flux exhausted) |
+| P1 Kp=+256 | sign test | 50.3 | quench as the core saturates (flux exhausted) | 9.57 | 3.03 | 0.1805 | 0.0 | 49.9 | 57.9 | 60.6 | 0.2 | quench as the core saturates (flux exhausted) |
+| P2 Kp=-512 | gain ladder | 50.1 | quench as the core saturates (flux exhausted) | 9.22 | 3.12 | 0.1805 | 0.0 | 49.8 | 55.1 | 59.2 | 0.15 | quench as the core saturates (flux exhausted) |
+| P2 Kp=+512 | gain ladder | 50.4 | quench as the core saturates (flux exhausted) | 9.67 | 2.94 | 0.1805 | 0.0 | 47.1 | 54.7 | 59.2 | 0.18 | quench as the core saturates (flux exhausted) |
+| P2 Kp=-1024 | gain ladder | 50.0 | quench as the core saturates (flux exhausted) | 9.0 | 3.04 | 0.1805 | 0.0 | 46.6 | 55.1 | 58.5 | 0.25 | quench as the core saturates (flux exhausted) |
+| P2 Kp=+1024 | gain ladder | 50.8 | quench as the core saturates (flux exhausted) | 9.83 | 2.78 | 0.1805 | 0.0 | 48.4 | 55.1 | 61.4 | 0.18 | quench as the core saturates (flux exhausted) |
+| P2 Kp=-2048 | gain ladder | 50.1 | quench as the core saturates (flux exhausted) | 8.64 | 2.95 | 0.1806 | 8.9 | 48.2 | 54.9 | 62.8 | 0.18 | quench as the core saturates (flux exhausted) |
+| P2 Kp=+2048 | gain ladder | 51.0 | quench as the core saturates (flux exhausted) | 10.71 | 2.6 | 0.1804 | 17.6 | 49.3 | 54.3 | 57.8 | 0.15 | quench as the core saturates (flux exhausted) |
+| P3 SP50 | flat-top level, Kp*=-1024 | 50.6 | quench as the core saturates (flux exhausted) | 8.55 | 2.93 | 0.1806 | 9.5 | 47.9 | 54.7 | 58.8 | 0.18 | quench as the core saturates (flux exhausted) |
+| P3 SP60 | flat-top level, Kp*=-1024 | 50.0 | quench as the core saturates (flux exhausted) | 9.0 | 3.04 | 0.1805 | 0.0 | 46.6 | 55.1 | 58.5 | 0.25 | quench as the core saturates (flux exhausted) |
+| P3 SP70 | flat-top level, Kp*=-1024 | 49.5 | quench as the core saturates (flux exhausted) | 9.47 | 3.22 | 0.1805 | 0.0 | 49.5 | 56.2 | 60.0 | 0.15 | quench as the core saturates (flux exhausted) |
+| P4 SP60d | late decline | 50.1 | quench as the core saturates (flux exhausted) | 8.98 | 2.99 | 0.1806 | 0.8 | 47.5 | 56.5 | 61.1 | 0.23 | quench as the core saturates (flux exhausted) |
+| P5a SP60 1.2.0 | 75 ms window, Phase-3 winner | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.34 | 0.1798 | 0.0 | 50.0 | 57.2 | 60.1 | 0.18 | quench as the core saturates (flux exhausted) |
+| P5 SP60x | 75 ms window | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.34 | 0.1798 | 0.0 | 50.0 | 57.2 | 60.1 | 0.18 | quench as the core saturates (flux exhausted) |
+| P5 SPq30 | 75 ms window | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.34 | 0.1798 | 0.0 | 50.8 | 56.5 | 61.4 | 0.18 | quench as the core saturates (flux exhausted) |
+| P5 SPq35 | 75 ms window | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.34 | 0.1798 | 0.0 | 49.4 | 58.5 | 64.1 | 0.23 | quench as the core saturates (flux exhausted) |
+| P5 SPq40 | 75 ms window | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.34 | 0.1797 | 0.0 | 48.6 | 55.5 | 63.1 | 0.2 | quench as the core saturates (flux exhausted) |
+| P5d SPq35+POSx | scaled, extended position waveforms | 50.5 | quench as the core saturates (flux exhausted) | 9.0 | 3.09 | 0.1798 | 0.0 | 49.5 | 57.4 | 66.0 | 0.18 | quench as the core saturates (flux exhausted) |
+| P5e 850/320 | bank scan | 51.5 | quench as the core saturates (flux exhausted) | 9.1 | 3.28 | 0.1797 | 0.0 | 49.9 | 60.3 | 69.5 | 0.15 | quench as the core saturates (flux exhausted) |
+| P5e 900/320 | bank scan | 52.1 | quench as the core saturates (flux exhausted) | 9.16 | 3.42 | 0.1797 | 0.0 | 51.1 | 59.5 | 74.0 | 0.27 | quench as the core saturates (flux exhausted) |
+| P5e 775/300 | bank scan | 51.5 | quench as the core saturates (flux exhausted) | 8.53 | 2.84 | 0.1793 | 0.0 | 50.2 | 61.2 | 71.6 | 0.18 | quench as the core saturates (flux exhausted) |
+| P5e 775/340 | bank scan | 49.5 | quench as the core saturates (flux exhausted) | 9.48 | 3.14 | 0.1804 | 9.4 | 45.6 | 60.0 | 64.6 | 0.15 | quench as the core saturates (flux exhausted) |
+| W1 REF-55094+POSx | #55094 recipe with extended position waveforms | 53.4 | quench as the core saturates (flux exhausted) | 7.34 | 2.36 | 0.1788 | 0.0 | 51.7 | 60.2 | 65.4 | 0.15 | quench as the core saturates (flux exhausted) |
+| W2 open-loop CS to 85 ms | open-loop waveform held longer | 53.5 | quench as the core saturates (flux exhausted) | 7.34 | 2.38 | 0.1786 | 0.0 | 51.2 | 62.1 | 71.3 | 0.23 | quench as the core saturates (flux exhausted) |

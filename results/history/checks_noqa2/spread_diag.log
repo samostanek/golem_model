@@ -1,0 +1,66 @@
+{
+ "set": {},
+ "zero": [],
+ "model": {
+  "n": 240,
+  "fail_frac": 0.158,
+  "n_long": 202,
+  "ipmax_p10_50_90": [
+   6.37,
+   7.36,
+   8.66
+  ],
+  "ip20_p10_50_90": [
+   5.71,
+   6.29,
+   6.84
+  ],
+  "dur_long_p10_50_90": [
+   43.38,
+   52.22,
+   58.45
+  ],
+  "qa2_frac_long": 0.149,
+  "ends_long": {
+   "quench as the core saturates (flux exhausted)": 144,
+   "q(a) < 2.0": 30,
+   "position lost (column on the limiter)": 22,
+   "MHD disruption (random)": 6
+  }
+ },
+ "measured_long": {
+  "n": 10,
+  "ipmax_p10_50_90": [
+   6.82,
+   7.68,
+   8.61
+  ],
+  "ip20_p10_50_90": [
+   5.94,
+   6.49,
+   7.12
+  ]
+ },
+ "corr_with_ipmax_ip20": {
+  "zf": [
+   -0.69,
+   -0.64
+  ],
+  "zc": [
+   0.64,
+   0.61
+  ],
+  "bank": [
+   0.13,
+   0.31
+  ]
+ },
+ "ipmax_linear_coef_per_unit": {
+  "const": -6.11,
+  "zf": -1.25,
+  "zc": 4.95,
+  "bank": 13.54
+ },
+ "ipmax_resid_sd": 0.19,
+ "ipmax_sd": 0.9
+}

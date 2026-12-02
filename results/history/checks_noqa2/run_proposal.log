@@ -1,0 +1,27 @@
+REF-55094                  nominal  53.4 ms (quench as the core saturates (flux exhausted)); MC median 49.8 p90 56.6 max 61.1
+REF-noCS                   nominal  50.2 ms (quench as the core saturates (flux exhausted)); MC median 47.3 p90 55.2 max 61.2
+P0                         nominal  50.2 ms (quench as the core saturates (flux exhausted)); MC median 47.3 p90 55.2 max 61.2
+P1 Kp=-256                 nominal  50.1 ms (quench as the core saturates (flux exhausted)); MC median 46.5 p90 54.1 max 62.7
+P1 Kp=+256                 nominal  50.3 ms (quench as the core saturates (flux exhausted)); MC median 49.9 p90 57.9 max 60.6
+P2 Kp=-512                 nominal  50.1 ms (quench as the core saturates (flux exhausted)); MC median 49.8 p90 55.1 max 59.2
+P2 Kp=+512                 nominal  50.4 ms (quench as the core saturates (flux exhausted)); MC median 47.1 p90 54.7 max 59.2
+P2 Kp=-1024                nominal  50.0 ms (quench as the core saturates (flux exhausted)); MC median 46.6 p90 55.1 max 58.5
+P2 Kp=+1024                nominal  50.8 ms (quench as the core saturates (flux exhausted)); MC median 48.4 p90 55.1 max 61.4
+P2 Kp=-2048                nominal  50.1 ms (quench as the core saturates (flux exhausted)); MC median 48.2 p90 54.9 max 62.8
+P2 Kp=+2048                nominal  51.0 ms (quench as the core saturates (flux exhausted)); MC median 49.3 p90 54.3 max 57.8
+P3 SP50                    nominal  50.6 ms (quench as the core saturates (flux exhausted)); MC median 47.9 p90 54.7 max 58.8
+P3 SP60                    nominal  50.0 ms (quench as the core saturates (flux exhausted)); MC median 46.6 p90 55.1 max 58.5
+P3 SP70                    nominal  49.5 ms (quench as the core saturates (flux exhausted)); MC median 49.5 p90 56.2 max 60.0
+P4 SP60d                   nominal  50.1 ms (quench as the core saturates (flux exhausted)); MC median 47.5 p90 56.5 max 61.1
+P5a SP60 1.2.0             nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 50.0 p90 57.2 max 60.1
+P5 SP60x                   nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 50.0 p90 57.2 max 60.1
+P5 SPq30                   nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 50.8 p90 56.5 max 61.4
+P5 SPq35                   nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 49.4 p90 58.5 max 64.1
+P5 SPq40                   nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 48.6 p90 55.5 max 63.1
+P5d SPq35+POSx             nominal  50.5 ms (quench as the core saturates (flux exhausted)); MC median 49.5 p90 57.4 max 66.0
+P5e 850/320                nominal  51.5 ms (quench as the core saturates (flux exhausted)); MC median 49.9 p90 60.3 max 69.5
+P5e 900/320                nominal  52.1 ms (quench as the core saturates (flux exhausted)); MC median 51.1 p90 59.5 max 74.0
+P5e 775/300                nominal  51.5 ms (quench as the core saturates (flux exhausted)); MC median 50.2 p90 61.2 max 71.6
+P5e 775/340                nominal  49.5 ms (quench as the core saturates (flux exhausted)); MC median 45.6 p90 60.0 max 64.6
+W1 REF-55094+POSx          nominal  53.4 ms (quench as the core saturates (flux exhausted)); MC median 51.7 p90 60.2 max 65.4
+W2 open-loop CS to 85 ms   nominal  53.5 ms (quench as the core saturates (flux exhausted)); MC median 51.2 p90 62.1 max 71.3

@@ -1,0 +1,68 @@
+{
+ "measured_late_high": [
+  3,
+  11
+ ],
+ "model_late_high": [
+  69,
+  203
+ ],
+ "model_by_reason": {
+  "q(a) < 2.0": {
+   "n": 67,
+   "end_ms_p10_50_90": [
+    58.6,
+    60.0,
+    62.7
+   ],
+   "ip_before_kA_p50": 7.97,
+   "q_nom_p50": 3.09,
+   "late_high": 61
+  },
+  "position lost (column on the limiter)": {
+   "n": 42,
+   "end_ms_p10_50_90": [
+    43.8,
+    49.8,
+    52.8
+   ],
+   "ip_before_kA_p50": 3.98,
+   "q_nom_p50": 7.890000000000001,
+   "late_high": 0
+  },
+  "quench as the core saturates (flux exhausted)": {
+   "n": 87,
+   "end_ms_p10_50_90": [
+    50.0,
+    57.3,
+    63.1
+   ],
+   "ip_before_kA_p50": 4.33,
+   "q_nom_p50": 6.16,
+   "late_high": 8
+  },
+  "MHD disruption (random)": {
+   "n": 7,
+   "end_ms_p10_50_90": [
+    17.2,
+    21.6,
+    54.6
+   ],
+   "ip_before_kA_p50": 5.16,
+   "q_nom_p50": 5.76,
+   "late_high": 0
+  }
+ },
+ "note": "late, high-current end: >= 57.0 ms from >= 6.0 kA (1 ms before the end)"
+}
+   measured {'shot': 55105, 'end_ms': 56.1, 'ip_before_kA': 2.61, 'bt_T': 0.3, 'q_nom': 10.38}
+   measured {'shot': 55106, 'end_ms': 44.2, 'ip_before_kA': 4.27, 'bt_T': 0.414, 'q_nom': 8.76}
+   measured {'shot': 55107, 'end_ms': 62.4, 'ip_before_kA': 6.55, 'bt_T': 0.264, 'q_nom': 3.64}
+   measured {'shot': 55110, 'end_ms': 49.7, 'ip_before_kA': 4.5, 'bt_T': 0.357, 'q_nom': 7.17}
+   measured {'shot': 55111, 'end_ms': 59.9, 'ip_before_kA': 4.72, 'bt_T': 0.281, 'q_nom': 5.38}
+   measured {'shot': 55112, 'end_ms': 50.3, 'ip_before_kA': 4.07, 'bt_T': 0.341, 'q_nom': 7.57}
+   measured {'shot': 55113, 'end_ms': 49.8, 'ip_before_kA': 4.72, 'bt_T': 0.358, 'q_nom': 6.85}
+   measured {'shot': 55114, 'end_ms': 59.1, 'ip_before_kA': 6.98, 'bt_T': 0.292, 'q_nom': 3.78}
+   measured {'shot': 55115, 'end_ms': 33.8, 'ip_before_kA': 3.77, 'bt_T': 0.462, 'q_nom': 11.07}
+   measured {'shot': 55117, 'end_ms': 54.3, 'ip_before_kA': 2.55, 'bt_T': 0.317, 'q_nom': 11.22}
+   measured {'shot': 55118, 'end_ms': 62.6, 'ip_before_kA': 6.63, 'bt_T': 0.267, 'q_nom': 3.63}

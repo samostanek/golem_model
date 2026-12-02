@@ -114,6 +114,7 @@ class Plasma:
     f_imp_sigma: float = 0.35        # shot-to-shot lognormal spread of f_imp, fitted to #55105-#55118 (stage joint since round 3)
                                      # 0D 2026-12-02 (stage joint, spread objective): 1.23 -> 0.37; it set the within-Session
                                      # Ip spread and a third of the q(a) < 2 ends; the failures are now hazard_startup's
+                                     # 0D 2026-12-02 (later): 0.37 -> 0.50 (stage joint rerun without the q(a) < 2 penalty)
     f_imp_sigma_session: float = 0.0  # spread of the Session's f_imp factor (log), from the failure counts of 13 Sessions
                                      # (stage joint, round 3b); drawn when the Session is not known (run_many session_known=False)
                                      # 0D since 2026-12-02: 0 (the Session factors act on hazard_startup); the legacy 1D kept its own
@@ -144,11 +145,15 @@ class Plasma:
     g_vertical_mT: float = 0.05      # mT of B_r per volt of the vertical waveform, fitted on the camera z (stage camera; ~0)
     br_stray_rel: float = 0.15       # stray B_r as a share of (1-core) x required B_v, fitted on the camera z (stage camera; ~0)
     shift_limit: float = 0.5         # end when the column has lost this share of a
+    aeff_model: int = 0              # 1 (0D, 2026-12-02): the current channel is the limiter-bounded column a_eff =
+                                     # a (1 - shift), so the Spitzer resistance scales as (a / a_eff)^2 like q(a); 0: the
+                                     # resistance keeps the nominal radius (the model until 2026-12-02)
     # termination
     q_hard: float = 2.0              # q(a_eff) below this: disruption
     q_soft: float = 3.0              # hazard rises below this
     hazard_base: float = 3.0         # 1/s, MHD/other disruptions at q >= q_soft, fitted to the repeat set (stage joint)
                                      # 0D 2026-12-02: 3.23 -> 0.72 (stage joint, spread objective)
+                                     # 0D 2026-12-02 (later): 0.72 -> 0.64 (stage joint rerun without the q(a) < 2 penalty)
     hazard_lowq: float = 400.0       # 1/s at q = q_hard, falls linearly to 0 at q_soft
     hazard_startup: float = 0.0      # 1/s, 0D: fast-quench hazard in the first t_hazard_startup of the plasma (once Ip has
                                      # passed 1 kA), fitted to the repeat set's failures (stage joint, 2026-12-02); the

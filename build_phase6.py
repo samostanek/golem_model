@@ -115,5 +115,31 @@ def main():
         json.dump(out, f, default=float)
 
 
+def section_table(path="results/phase6.json", out="results/phase6_section_table.md"):
+    """The predictions table of the proposal's Phase 6 section, from results/phase6.json (2026-12-02: the section in
+    results/phase6_section.md was hand-copied and went stale twice). Paste it over the table in the proposal."""
+    d = json.load(open(path))
+    rows = ["| line | what | nominal [ms] | ends by | position held [ms] | MC median [ms] | start failures | "
+            "core flux start → end [V·s] | Ip max [kA] | q min | mean U_loop [V] |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in d["lines"]:
+        n, mc = r["nominal"], r["mc"]
+        rows.append(f"| {r['key']} | {r['what']} | {n['duration_ms']:.1f} | {n['end_reason']} | {r['flux_only']:.1f} | "
+                    f"{mc['duration_median_ms']} | {r['start_failures']}/40 | {n.get('phi_start_Vs', 0):+.3f} → "
+                    f"{n.get('phi_end_Vs', 0):.3f} | {n.get('Ip_max_kA')} | {n.get('q_min')} | {n.get('U_loop_mean_V')} |")
+    v = d["vacuum"]
+    rows += ["", f"B0 (vacuum, 800/400 V): **B0a** without bias swings the core {v['B0a']['swing']:.3f} V·s. **B0b** with the "
+             f"bias sits at {v['B0b']['phi_at_tcd']:+.3f} V·s when the bank fires and swings {v['B0b']['swing']:.3f} V·s; "
+             f"before t_cd the loop voltage reaches {v['B0b']['U_min_before']:.1f} V and the chamber current "
+             f"{v['B0b']['Ich_min_before']:.0f} A, with Bt off."]
+    open(out, "w").write("\n".join(rows) + "\n")
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--section" in sys.argv:
+        print("wrote", section_table())
+    else:
+        main()
+        print("wrote", section_table())

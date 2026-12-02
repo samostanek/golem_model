@@ -107,6 +107,22 @@ Fit `c_shift`, `g_radial_mT`, `g_vertical_mT`, `br_stray_rel` and `shell_tau`.
 
 **Done when.** The modelled r(t) and z(t) are within the measurement's systematic on at least five shots with position waveforms, and the unstabilized end times stay within 2.5 ms rms.
 
+**State 2026-12-02 (README "the position model and the q(a) < 2 ends").**
+- **No radial measurement exists to fit.** The legacy limiter Mirnov coils are healthy on 64 of 497 plasma shots;
+  197 have all four coils disconnected, including every unstabilized #54xxx shot. On the healthy ones the camera
+  agrees with them only in short blocks (`analysis/legacy_mirnov.py`, `results/legacy_mirnov_census.json`).
+- **The q(a) < 2 "problem" was not one.** The model's q(a) < 2 ends match the 3 of 11 measured repeats that ended
+  late from high current (59–63 ms, 6.6–7.0 kA, q_nom 3.6–3.8) as the radial waveform ramps down
+  (`analysis/late_ends.py`). The ≤ 5 % penalty is dropped.
+- **`aeff_model` 1 tested, not adopted.** The resistance follows the shifted column, which lets Ip/U_loop constrain
+  the shift. It gave no held-out gain and raised the current of position-controlled designs by ~0.9 kA on an
+  unmeasured shift.
+- **Unstabilized end rms is 2.54 ms** (≤ 2.5 wanted); every move of the radial constants made it or the electrical
+  fit worse.
+- **What would settle it:** shots with the limiter Mirnov coils (or the MHD ring) reconnected and checked against
+  the plasma current. Most useful: long shots with and without the radial waveform's late ramp-down, to show whether
+  the column moves out when the waveform ramps down.
+
 ### 9. Higher current
 
 **Why.** At 12–15 kA (#54785, #55039) the position model ends the shot far too early. The validity domain is Ip ≤ 9 kA.

@@ -363,7 +363,7 @@ def stage_circuit(x0=None, with_phi0=True):
         return P0.updated(**dict(zip(names, x[:nc]))), (np.asarray(x[nc:]) if with_phi0 else None)
 
     from multiprocessing import Pool
-    pool = Pool(8)
+    pool = Pool(min(8, os.cpu_count() or 8))
 
     def res(x):
         P, phi0 = split(x)
@@ -540,6 +540,12 @@ def stage_aux():
 PLASMA_SHOTS = (55094, 54785, 55039, 55064, 55099, 55074, 55118, 55105, 55107, 55111)
 PLASMA_NAMES = ["C_tau", "q_exp", "f_imp", "v_drift", "L_c", "li0", "tau_li"]
 NO_END = {"shift_limit": 1e9, "q_hard": 0.0, "greenwald_max": 1e9, "c_shift": 0.0, "phi_quench": 10.0}
+
+
+def no_end(P):
+    """NO_END for constants P: with aeff_model 1 (2026-12-02) the column's shift stays on, because it now sets the
+    resistance (the current channel inside the limiter), so the Ip and U_loop fits see the position model."""
+    return {k: v for k, v in NO_END.items() if k != "c_shift"} if P.plasma.aeff_model == 1 else NO_END
 Z_PRIOR = 0.3
 
 
@@ -557,7 +563,7 @@ def _plasma_one(args):
     P, n = args
     s = load(n)
     sc, _ = as_run(s, scenario_of(s))
-    res = run(sc, shot_params(P, n, confinement=False), h=H, overrides=NO_END)
+    res = run(sc, shot_params(P, n, confinement=False), h=H, overrides=no_end(P))
     t = res.t
     tp, ip = s.signal("Ip")
     tu, u = s.signal("U_loop")
@@ -634,7 +640,7 @@ def stage_plasma(with_z=True):
     gi = np.array([keys.index(g) for g in groups])
     ng, ns = len(names), len(keys)
     x0 = [getattr(P0.plasma, k) for k in names] + ([0.0] * ns if with_z else [])
-    pool = Pool(8)
+    pool = Pool(min(8, os.cpu_count() or 8))
 
     def split(x):
         return P0.updated(**dict(zip(names, x[:ng]))), (np.asarray(x[ng:])[gi] if with_z else None)
@@ -746,7 +752,7 @@ def stage_density():
     keys = sorted(ses)
     ng, nsess = len(DENS_NAMES), len(keys)
     col = {n: ng + keys.index(sn.get(n)) for n in shots}
-    pool = Pool(8)
+    pool = Pool(min(8, os.cpu_count() or 8))
     sizes = [len(x) for x in pool.map(_density_one, [(P0, n) for n in shots])]
 
     def split(x):
@@ -866,7 +872,7 @@ def stage_wall():
     from multiprocessing import Pool
     P = params()
     shots = wall_shots()
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         rows = pool.map(_wall_one, [(P, n) for n in shots], chunksize=1)
         idx = json.loads((Path(__file__).with_name("data") / "conductor_index.json").read_text())
         ses = {e["shot"]: e.get("session_number") for e in idx}
@@ -967,7 +973,7 @@ def stage_position():
     nu = len(UNSTABILIZED)
     grid = list(itertools.product((0.8, 1.0), (0.0, 0.1, 0.2, 0.3, 0.4, 0.5), np.round(np.arange(0.7, 1.31, 0.05), 2),
                                   (G_RADIAL,)))
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         flat = pool.map(_end_one, [(P0.updated(kappa_iron=k, kappa_sat=ks, c_shift=c, g_radial_mT=g), n)
                                    for k, ks, c, g in grid for n in shots])
     ends = np.array(flat).reshape(len(grid), len(shots))
@@ -1053,7 +1059,7 @@ def stage_camera():
     shots = camera_shots()
     pos = {n: bool((load(n).params.get("infrastructure.position_stabilization") or {}).get("vertical_waveform"))
            for n in shots}
-    pool = Pool(8)
+    pool = Pool(min(8, os.cpu_count() or 8))
 
     def evaluate(x):
         P = P0.updated(br_stray_rel=x[0], g_vertical_mT=x[1])
@@ -1142,7 +1148,7 @@ def stage_runaway():
     from multiprocessing import Pool
     P0 = params()
     shots = runaway_shots()
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         def rows_at(lf):
             return pool.map(_runaway_one, [(P0.updated(re_factor=10 ** lf), n) for n in shots])
 
@@ -1205,7 +1211,7 @@ def stage_breakdown(n=12):
     idx = [e for e in json.loads((Path(__file__).with_name("data") / "conductor_index.json").read_text())
            if bd_usable(e) and e["shot"] not in probe_shots()]
     P = params()
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         model = pool.map(_bd_one, [(P, e, n) for e in idx])
     U = np.array([e["U_CD_final"] for e in idx])
     p = np.array([e["parameters"]["infrastructure.working_gas"]["pressure_mpa"] for e in idx])
@@ -1296,7 +1302,7 @@ def stage_scatter(n=240):          # 240: the failure fraction is too noisy on 6
     c0 = float(np.std(list(zz.values()))) if zz else params().plasma.C_tau_sigma
     # C_tau_sigma is not refitted here: stage plasma measures it as the spread of the per-shot confinement factors
     grid = list(itertools.product((0.6e-31, 0.8e-31, 1.0e-31, 1.2e-31, 1.5e-31), (0.25, 0.35, 0.5), (0.5, 1.5, 3.0, 5.0), (c0,)))
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         out = pool.map(_scatter_job, [(*g, n) for g in grid])
     best = None
     for (lz, sigma, hz, cs), d, M, st in out:
@@ -1358,7 +1364,7 @@ def stage_termination(n=240):      # 240 copies, as stage scatter (the 0.1 quant
     em, ipm = measured_repeats()
     target, ip_target = np.quantile(em, qs), float(np.median(ipm)) / 1e3
     grid = list(itertools.product((0.165, 0.17, 0.175, 0.18, 0.185, 0.19), (0.002, 0.004, 0.007, 0.01)))
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         out = pool.map(_termination_job, [(a, b, n) for a, b in grid])
     best = None
     for phi_q, w, ends, ipb, reasons in out:
@@ -1401,10 +1407,22 @@ JOINT_LOG = [False, False, True, True, True, False, True, True]
 JOINT_STEP = [0.1, 0.1, 0.4, 0.3, 0.5, 0.004, 0.4, 0.4]
 JOINT_BOUNDS = [(0.0, 0.8), (0.4, 2.0), (1e-33, 1e-29), (0.05, 1.5), (0.05, 30.0), (0.15, 0.21), (5e-4, 0.03), (0.5, 300.0)]
 JOINT_START = {"hazard_startup": 30.0}
+# aeff_model 1 (2026-12-02): the radial constants join stage joint (the shift now acts on Ip through the resistance, and
+# #55094's column is held by the radial coil while Ip falls), and the Ip/U_loop misfit of stage plasma's shots is a
+# term (JOINT_ELEC_W x the change of stage plasma's chi^2), with C_tau profiled at every evaluation so the confinement
+# level cannot hide what the position does (it is refitted by stage plasma afterwards)
+JOINT_AEFF_NAMES = ["kappa_iron", "g_radial_mT"]
+JOINT_AEFF_STEP = [0.05, 0.05]
+JOINT_AEFF_BOUNDS = [(0.6, 1.2), (0.05, 0.6)]
+JOINT_ELEC_W = 1.0
 JOINT_FAIL_HAZ_W = np.linspace(-3.0, 3.0, 121)   # 0D: log factors of hazard_startup tried per Session (analytic in w)
 JOINT_SPREAD_LONG_MS = 10.0      # copies and repeats that burnt through (stage scatter's failure line)
 JOINT_SPREAD_TOL_KA = 0.4        # tolerance on each half-width (p50 - p10, p90 - p50) of Ip max and Ip(20 ms)
-JOINT_QA2_FREE, JOINT_QA2_TOL = 0.05, 0.05   # share of the burnt-through copies that may end on q(a) < 2 unpenalized
+JOINT_QA2_FREE, JOINT_QA2_TOL = 1.0, 0.05    # share of the burnt-through copies that may end on q(a) < 2 unpenalized.
+# 0.05 until 2026-12-02 ("no measured repeat ended that way"); dropped then: Ip cannot tell a q(a) < 2 end from a quench,
+# and the model's q(a) < 2 ends (59-64 ms, 6.8 kA, q_nom 3.5) are where 3 of the 11 burnt-through repeats ended (59-63 ms,
+# 6.6-7.0 kA, q_nom 3.6-3.8) as the radial waveform ramps down (analysis/late_ends.py). The end-time and Ip-before-end
+# terms score those ends from the measurements.
 JOINT_COPIES = 240
 JOINT_MIN_GAIN = 0.3
 # Failure term over all Sessions (round 3b). With the repeat set alone (round 3) f_imp_sigma came out 1.23 and every
@@ -1588,8 +1606,33 @@ def joint_spread_term(d, M, qa2, data):
     return float(J), mod, f_qa2
 
 
+def elec_profile(P, pool, el):
+    """aeff_model 1: stage plasma's chi^2 on its shots (Session confinement factors as stage plasma left them) with C_tau
+    profiled by a multiplier (three points and the parabola in log m, kept within 0.7-1.4). Returns (chi^2, C_tau)."""
+    def S(m):
+        r = plasma_residual(P.updated(C_tau=P.plasma.C_tau * m), el["shots"], z=el["z"], pool=pool)
+        return float(r @ r)
+    ms = [0.9, 1.0, 1.1]
+    v = [S(m) for m in ms]
+    x = np.log(ms)
+    a, b, _ = np.polyfit(x, v, 2)
+    m_star = float(np.exp(np.clip(-b / (2 * a), np.log(0.7), np.log(1.4)))) if a > 0 else ms[int(np.argmin(v))]
+    ms.append(m_star)
+    v.append(S(m_star))
+    i = int(np.argmin(v))
+    return v[i], P.plasma.C_tau * ms[i]
+
+
 def joint_terms(P, pool, data):
-    """Position, scatter and termination scores of constants P (repeat_params applied inside)."""
+    """Position, scatter and termination scores of constants P (repeat_params applied inside). aeff_model 1: plus the
+    electrical term, with C_tau profiled first (the returned "C_tau" is the one every other term used)."""
+    J_el = 0.0
+    if data.get("elec") is not None:
+        S, ct = elec_profile(P, pool, data["elec"])
+        P = P.updated(C_tau=ct)
+        if data["elec"].get("S_ref") is None:
+            data["elec"]["S_ref"] = S
+        J_el = JOINT_ELEC_W * (S - data["elec"]["S_ref"])
     pos, meas_pos, nu = data["pos_shots"], data["pos_meas"], data["nu"]
     e = np.array(pool.map(_end_one, [(shot_params(P, n, impurity=fail_knob() == "f_imp"), n) for n in pos], chunksize=1))
     d = (e - meas_pos) * 1e3
@@ -1620,6 +1663,8 @@ def joint_terms(P, pool, data):
         # position: no effect within 10 ms. Relative precision: before 2026-12-01 this rounded to 8 decimals, which maps
         # every Lz_peak (~1e-31) to 0, so Lz_peak moves reused a stale failure term (README round 4c)
         key = tuple(float("%.6g" % getattr(P.plasma, k)) for k in ("Lz_peak", "f_imp_sigma", "hazard_base", "tau_imp_shot"))
+        if P.plasma.aeff_model == 1:                    # the shift sets the resistance within 10 ms too
+            key += tuple(float("%.6g" % getattr(P.plasma, k)) for k in ("kappa_iron", "c_shift", "kappa_sat", "C_tau"))
         if fail_knob() == "hazard_startup":             # 0D: the simulations do not depend on hazard_startup
             if key not in data["fail_cache"]:
                 flat = [e for k in sorted(data["fail_by"]) for e in data["fail_by"][k]]
@@ -1629,7 +1674,7 @@ def joint_terms(P, pool, data):
             if key not in data["fail_cache"]:
                 data["fail_cache"][key] = joint_fail_term(P, pool, data["fail_by"])
             J_f, fail_rows, w_s, sig_s = data["fail_cache"][key]
-    return {"J": J_pos + J_sc + J_t + J_f + J_sp, "J_pos": J_pos, "J_scatter": J_sc, "J_termination": J_t, "J_fail_sessions": J_f,
+    return {"J": J_pos + J_sc + J_t + J_f + J_sp + J_el, "J_pos": J_pos, "J_elec": J_el, "C_tau": P.plasma.C_tau, "J_scatter": J_sc, "J_termination": J_t, "J_fail_sessions": J_f,
             "J_spread": J_sp, "spread_model": spread_mod, "spread_measured": data["spread_meas"], "qa2_end_fraction": f_qa2,
             "fail_by_session": fail_rows, "session_log_f_imp": ({str(k): v for k, v in w_s.items()} if data.get("fail_by") else {}),
             "f_imp_sigma_session": (sig_s if data.get("fail_by") else None), "fail_knob": fail_knob(),
@@ -1650,6 +1695,10 @@ def stage_joint(maxfev=240):
     LOG = [JOINT_LOG[i] for i in sel]
     STEP = [JOINT_STEP[i] for i in sel]
     BOUNDS = [JOINT_BOUNDS[i] for i in sel]
+    aeff = P0.plasma.aeff_model == 1 and JOINT_VARIANT["name"] != "round3b"
+    if aeff:
+        NAMES, LOG = NAMES + JOINT_AEFF_NAMES, LOG + [False] * len(JOINT_AEFF_NAMES)
+        STEP, BOUNDS = STEP + JOINT_AEFF_STEP, BOUNDS + JOINT_AEFF_BOUNDS
     pos = list(UNSTABILIZED) + [55094, *HIGH_CURRENT]
     t = np.arange(0, 0.070, 0.25e-3)
     Mm, ends_m = repeat_envelope(t)
@@ -1661,6 +1710,12 @@ def stage_joint(maxfev=240):
             "ends_m": ends_m, "t": t, "qs_t": qs_t, "target_t": np.quantile(em, qs_t), "ip_target": float(np.median(ipm)) / 1e3,
             "fail_by": joint_fail_entries(), "fail_cache": {},
             "spread_meas": spread_widths(np.array([load(k).duration_ms for k in REPEATS]), Mm, t)}
+    if aeff:
+        el_shots = [load(n) for n in plasma_fit_shots(P0)]
+        conf = session_confinement()
+        data["elec"] = {"shots": el_shots, "z": np.array([conf.get(session_map().get(s.number), 0.0) for s in el_shots]),
+                        "S_ref": None}
+        print("joint: electrical term over", len(el_shots), "shots (aeff_model 1)")
     print("joint: failure term over", len(data["fail_by"]), "Sessions,", sum(len(v) for v in data["fail_by"].values()), "shots")
 
     def to_x(vals):
@@ -1671,7 +1726,7 @@ def stage_joint(maxfev=240):
         return [min(max(a, lo), hi) for a, (lo, hi) in zip(v, BOUNDS)]
 
     log, cache = [], {}
-    with Pool(8) as pool:
+    with Pool(min(8, os.cpu_count() or 8)) as pool:
         def J(x):
             vals = from_x(x)
             key = tuple(np.round(to_x(vals), 6))
@@ -1680,7 +1735,9 @@ def stage_joint(maxfev=240):
                 cache[key] = r["J"]
                 log.append((r["J"], vals, r["J_pos"], r["J_scatter"], r["J_termination"]))
                 print(f"   J {r['J']:7.2f} (pos {r['J_pos']:.2f} scatter {r['J_scatter']:.2f} term {r['J_termination']:.2f} "
-                      f"fail {r['J_fail_sessions']:.2f} spread {r['J_spread']:.2f}; failures {r['failure_fraction']:.3f} "
+                      f"fail {r['J_fail_sessions']:.2f} spread {r['J_spread']:.2f} elec {r['J_elec']:.2f}; "
+                      f"unstab {r['unstabilized_rms_ms']:.2f} ms {r['end_minus_measured_55094_54785_55039_ms']} "
+                      f"C_tau {r['C_tau']:.3g}; failures {r['failure_fraction']:.3f} "
                       f"q<2 {r['qa2_end_fraction']:.3f} {r['spread_model']})",
                       dict(zip(NAMES, [float('%.4g' % v) for v in vals])), flush=True)
             return cache[key]
@@ -1718,7 +1775,7 @@ def stage_joint(maxfev=240):
     else:                            # 0D since 2026-12-02: the Session factors act on hazard_startup, none on f_imp
         extra = {"f_imp_sigma_session": 0.0, "hazard_startup_sigma_session": after["f_imp_sigma_session"]}
         sess = {"session_log_f_imp": {}, "session_log_hazard_startup": after["session_log_f_imp"]}
-    save(dict(zip(NAMES, vals)) | {"hazard_lowq": 0.0} | extra,
+    save(dict(zip(NAMES, vals)) | {"hazard_lowq": 0.0} | extra | ({"C_tau": after["C_tau"]} if aeff else {}),
          {"reference_session": session_map().get(55118),
           "joint": sess | {"fail_knob": fail_knob(), "fail_by_session_note":
                     f"Session, shots, measured failure fraction (< 10 ms), model at the Session's {fail_knob()} factor, "
@@ -1726,7 +1783,7 @@ def stage_joint(maxfev=240):
                     "names": NAMES, "values": vals, "before": before, "after": after, "measured": meas,
                     "evaluations": len(log), "copies": JOINT_COPIES, "converged": bool(r.success)}})
     print("joint", dict(zip(NAMES, [float('%.4g' % v) for v in vals])), f"J {before['J']:.2f} -> {after['J']:.2f}")
-    for k in ("J_pos", "J_scatter", "J_termination", "J_fail_sessions", "J_spread", "fail_by_session", "unstabilized_rms_ms",
+    for k in ("J_pos", "J_scatter", "J_termination", "J_fail_sessions", "J_spread", "J_elec", "C_tau", "fail_by_session", "unstabilized_rms_ms",
               "end_minus_measured_55094_54785_55039_ms", "duration_quantiles_ms", "failure_fraction", "inside_band_mean",
               "end_quantiles_ms", "Ip_before_end_kA", "spread_model", "spread_measured", "qa2_end_fraction"):
         print(f"   {k}: {before[k]} -> {after[k]}", f"(measured {meas[k]})" if k in meas else "")

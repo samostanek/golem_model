@@ -15,3 +15,7 @@ All scripts here run the 0D model. The 1D analyses (`fail_model.py`, `shot_trace
 | `fail_plot.py` | Ip, U_loop, ne traces of the 26 short shots (`results/history/fail_traces.png`) | design-takeaways §0b |
 | `fail_shape.py` | duration, Ip and U_loop of the model's failed repeat-set copies | README round 4c |
 | `circ_check.py`, `pick_check.py`, `pick_window.py` | the pickup-loop correction against the measured U_loop | README round 5 |
+| `spread_diag.py` | within-Session spread of the repeat recipe's Monte Carlo against the measured repeats | README 2026-12-01/02 |
+| `rank_mc.py` | paired Monte Carlo ranking of the flat-top variants | README 2026-12-01/02 |
+| `legacy_mirnov.py` | the legacy limiter Mirnov coils as a radial measurement: scan, fetch, coil-health census, camera vs Mirnov (`results/legacy_mirnov_census.json`) | README 2026-12-02 (later) §1 |
+| `late_ends.py` | how the repeat recipe's long shots end: measured repeats against Monte Carlo copies (end time, Ip before the end, q_nom, end reason) | README 2026-12-02 (later) §2 |

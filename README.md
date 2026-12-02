@@ -101,12 +101,12 @@ the uvicorn workers; both can be overridden as Space variables.
 | Current-drive circuit (`gm/circuit.py`) | Ecd bank (155 mF) → primary (N1, R1, leakage L_σ, thyristor, crowbar) → one iron core with flux φ per turn. The core couples the chamber (9.7 mΩ, 1 µH), the plasma and the 50-turn AE Techron winding. Saturation: Λ(φ) = Λ0 / (1 + (φ/φ_s)^k), φ_s and Λ0 held at the 2018 measured curve | U_loop of 10 plasma shots and 10 real_time_pid shots, with the measured Ip AND the AE Techron current imposed (2026-11-30) | 0.44 V rms per shot (mean). Vacuum shot #55009, not in the fit: 0.56 V rms |
 | AE Techron + aux winding | Current source: 68 A per volt of DAC A, measured; effective coupling −8.8 turns, fitted with the core; the open-loop (Rigol) path ≈ 0.33 V per waveform unit with a 1.9 ms lag, fitted; open-circuit when unpowered | AE Techron scope of 54969–54984; U_loop of the open-loop shots | Gain from 14 shots (68–71 A/V). Its effect on the flux falls with saturation (0.42× at 0.18 V·s), which the late ramp-down of five shots confirms within 3 % |
 | Breakdown (`gm/plasma.py`) | Townsend avalanche, α = A·p·exp(−B·p/E), against the connection length L_c | Plasma start time on 6 shots | ±0.3 ms. Threshold 285–300 V at 12 mPa (measured: 273 V fails, 293 V works) |
-| Burn-through and flat top | 0D energy balance: ohmic power (Spitzer, scaled from the KB Te0 formula), ionization, impurity line radiation, τ_E = C_tau·0.07·a·R²·n_ref·(n/n_ref)^0.48·(q/4)^0.28 (round 3) | Ip and U_loop of 47 shots from 18 Sessions, one confinement factor per Session | Held-out Ip 0.97 kA rms median (Session known), 1.67 kA (Session unknown) |
+| Burn-through and flat top | 0D energy balance: ohmic power (Spitzer, scaled from the KB Te0 formula), ionization, impurity line radiation, τ_E = C_tau·0.07·a·R²·n_ref·(n/n_ref)^0.48·(q/4)^0.28 (round 3) | Ip and U_loop of 47 shots from 18 Sessions, one confinement factor per Session | Held-out Ip 0.89 kA rms median (Session known, 2026-12-02) |
 | Density (round 3, `dens_model` 1) | Particle balance: electrons lost on τ_p = 1.5 ms, 80 % recycled as neutrals; ionization of the fill (20 % of the atoms); a wall inventory released at k_wall·(P_ohm/10 kW)^1.77, one inventory per Session | ne_lav of 154 shots (interferometry) | ne misfit 1.11 → 0.81 (unit 0.3e18 + 20 %). Early-November Sessions mostly 17–35e18 m⁻³ of wall gas (11–12 for 4773 and 4777), late-November 12.6–14 |
-| Equilibrium and position | Required B_v vs the core's share κ·(κ_sat + (1 − κ_sat)·unsaturated fraction) plus the coil field; the column shift relaxes through the shell. The edge q uses a − shift | End times: 11 shots without position control, #55094, #54785, #55039; vertical channel on the fast-camera z of 40 shots | Crude. See limits |
+| Equilibrium and position | Required B_v vs the core's share κ·(κ_sat + (1 − κ_sat)·unsaturated fraction) plus the coil field; the column shift relaxes through the shell. The edge q uses a − shift; the resistance keeps the nominal radius (`aeff_model` 1, the column's cross-section, tested and not adopted 2026-12-02) | End times: 11 shots without position control (2.54 ms rms), #55094, #54785, #55039; vertical channel on the fast-camera z of 40 shots. No radial measurement exists (legacy Mirnov census 2026-12-02) | Crude. See limits |
 | Runaway electrons (off) | A beam inside Ip (Connor–Hastie Dreicer × `re_factor`, avalanche, loss), kept by the circuit after the thermal quench | Stage `runaway` fits the post-quench tails, report only | Not adopted (`re_factor` 0): see 2026-11-30 (P2/P3) |
-| Termination | Quench as the core saturates (a hazard rising with the core flux: median 0.185 V·s, width 0.007 V·s), current decayed, radiative collapse, edge q < 2, column on the limiter, Greenwald, random MHD | End times and Ip before the end of #55105–#55118 | Ends of the shots that burnt through 46–62 ms (measured 44–62), Ip 1 ms before the end 4.3–4.7 kA (measured 4.5) |
-| Shot-to-shot scatter (`gm/montecarlo.py`) | Within a Session: f_imp lognormal (σ 1.23), C_tau lognormal (σ 0.12), bank voltage ±2 %, the quench flux, random disruptions (3.2 /s). Between Sessions: wall inventory (σ 0.34), C_tau (σ 0.20) and f_imp (σ 0.54) factors, fitted for known Sessions, drawn for a new one (`session_known=False`) | The 14 repeats #55105–#55118 (stage joint); per-shot factors of 154 shots (stage wall); failure counts of 262 shots in 13 Sessions (stage joint, round 3b) | 17.9 % fail burn-through (measured 21 %); duration median 50 ms (measured 46); the repeats lie inside the 10–90 % Ip band 98 % of the time |
+| Termination | Quench as the core saturates (a hazard rising with the core flux: median 0.175 V·s, width 0.0086 V·s), current decayed, radiative collapse, edge q < 2, column on the limiter, Greenwald, start-up fast quench, random MHD | End times and Ip before the end of #55105–#55118 | 2026-12-02: ends of the shots that burnt through p10–p90 43–61 ms (measured 44–62), Ip 1 ms before the end 5.0 kA (measured 4.5). The q(a) < 2 ends (59–63 ms from ≈ 7 kA) match the 3 of 11 repeats that ended late from high current |
+| Shot-to-shot scatter (`gm/montecarlo.py`) | Within a Session: f_imp lognormal (σ 0.50), C_tau lognormal (σ 0.11), bank voltage ±2 %, the quench flux, a fast-quench hazard in the first 8 ms (30 /s once Ip > 1 kA), random disruptions (0.64 /s). Between Sessions: wall inventory (σ 0.38), C_tau (σ 0.19) and a factor on the start-up hazard (σ 0.53), fitted for known Sessions, drawn for a new one (`session_known=False`) | The 14 repeats #55105–#55118 (stage joint, incl. their Ip spread); per-shot factors of 154 shots (stage wall); failure counts of 226 shots in 12 Sessions (stage joint) | 2026-12-02: 15.8 % fail burn-through (measured 21 %); Ip max p10–p90 of the long copies 6.4–8.7 kA (measured 6.8–8.6) |
 | FPGA PID (`gm/fpga.py`) | Bitstream behaviour: 14-bit error wrap (K2), P/I/D, output integrator (954 s⁻¹, from 1.1.0), feed-forward, K1 (fixed from 1.3.0), windows 50/75/130 ms, K19 step at the window end. Input: Ip + chamber current at 1.34 A per count, measured | The 1.3.0 RTL under Verilator (36 canned cases, `tools/rtl_1.3.0`); DAC A of the closed-loop shots 54969–54983 | DAC A within 0.52 % of full scale of the RTL in every case (`test_model.py`); within 0.06 V rms of the recorded DAC A |
 
 All constants, with source and kind, are in `gm/params.py`. Fitted values are in `gm/fitted.json`.
@@ -125,7 +125,7 @@ All constants, with source and kind, are in `gm/params.py`. Fitted values are in
 ## Limits: read before you trust a number
 
 - **Validity domain:** held-out validation (`validate.py`, round 3) covers 107 Conductor shots at U_cd 250–550 V, 8–15 mPa: Ip 0.97 kA rms median when the Session's wall is known, end times +3.7 ms median (late). **A Session's wall state matters as much as the request:** for an unknown Session the model's Ip is off by −2.5 kA on the long-pulse recipe. Burn-through failures: across 497 Conductor shots the model predicts 7–14 % in every bin where 12–30 % were measured, and 74 % below 300 V and 53 % below 9 mPa (stage `breakdown`): those are breakdown failures the avalanche model does not reproduce.
-- **The position model is crude.** The fast camera's radial centroid does not follow the limiter-Mirnov position (#53022), so r(t) has no usable measurement: κ, κ_sat and c_shift reproduce the ends of 11 unstabilized shots to 2.5 ms rms, and the radial-coil gain is held at 0.2 mT/V. The vertical constants fitted on the camera z are consistent with 0. Conclusions that turn on the position waveforms (POS vs POSx) are qualitative.
+- **The position model is crude.** No radial measurement exists: the Conductor era records none, and the legacy limiter Mirnov coils are healthy on only 64 of 497 plasma shots, with the camera agreeing with them only in short blocks (2026-12-02, `analysis/legacy_mirnov.py`). So r(t) has no usable measurement: κ, κ_sat and c_shift reproduce the ends of 11 unstabilized shots to 2.5 ms rms, and the radial-coil gain is held at 0.2 mT/V. The vertical constants fitted on the camera z are consistent with 0. Conclusions that turn on the position waveforms (POS vs POSx) are qualitative.
 - **The AE Techron's voltage compliance (300 V) and current limit (400 A since 2026-11-30) are assumed:** no model number or rating is in the KB or the Conductor tree. DAC A full scale commands only ±150 A; the open-loop shots imply ≈ 300 A if their coupling equals the DAC A path's, so 160 A cannot be the limit. In the model the flat-top lines reach the 300 V compliance at the quench. The effective coupling (−8.8 turns) is a lumped number for this one-core model, not the winding's turn count.
 - **Runaway electrons are implemented but off, hysteresis and eddy currents in the shell (beyond one time constant) are not modelled.** The post-quench runaway tail (1–3 kA on the shots that run to the flux limit) is therefore absent, and so is any current the runaways carry late in a long shot. Fitted to the tails, the beam starves burn-through in this 0D model (2026-11-30, P2/P3). A per-shot remanent flux was tried and does not explain the shot-to-shot differences.
 - **Shot-to-shot scatter is statistical.** The model cannot predict *which* shot fails, only how often.
@@ -137,17 +137,17 @@ The AE Techron's feed-forward acts from the FPGA trigger (t = 0), before the Ecd
 
 | What | Model result |
 |---|---|
-| Vacuum, 800/400 V (B0a/B0b) | swing 0.214 → 0.315 V·s; core at −0.101 V·s when the bank fires; U_loop ≥ −4.8 V and chamber current ≥ −494 A during the bias, with Bt off |
-| 775/320 V, delayed timing (t_cd 35 ms) | 61 ms without bias, 74.5 ms with bias, 77 ms with bias + feed-forward brake |
-| Burn-through failures (40 copies) | 9/40 without bias, 0–1/40 with bias (the release adds ≈ 2.4 V at breakdown) |
-| Lower U_cd, carried by the bias release | 775/280 V: 83 ms; 900/260 V: 93 ms |
-| More Bt | 1100/240 V: 103 ms; 1200/220 V: 108 ms (largest uncertainty) |
+| Vacuum, 800/400 V (B0a/B0b) | swing 0.209 → 0.293 V·s; core at −0.085 V·s when the bank fires; U_loop ≥ −4.0 V and chamber current ≥ −412 A during the bias, with Bt off (2026-12-02) |
+| 775/320 V, delayed timing (t_cd 35 ms) | 2026-12-02: 50 ms without bias (flux quench), 52 ms with bias, 56 ms with bias + brake, both on q(a) < 2 (65 / 84 ms with the column held). 2026-11-29: 61 / 74.5 / 77 ms |
+| Burn-through failures (40 copies) | 2026-12-02: 9/40 without bias, 6–11/40 with it: the model's start failures are now a ramp-up hazard the coil does not change. (2026-11-29: 0–1/40 with bias) |
+| Lower U_cd, carried by the bias release | 775/280 V: 61 ms; 900/260 V: 69 ms, on q(a) < 2 (87 / 93 ms held). 2026-11-29: 83 / 93 ms |
+| More Bt | 1100/240 V: 78 ms; 1200/220 V: 83 ms, on q(a) < 2 (100 / 103 ms held). 2026-11-29: 103 / 108 ms |
 | Late negative drive (spend the saved flux when the bank fades) | worse than steady braking in every variant (70–100 ms switch times) |
 | Sensitivity of the bias gain | +11 to +20 ms for coupling −8…−15 turns, wall ×0.7…×1.4, τ_E ∝ q^1.5…q^2.2 |
 
 This needs a PID window of ≈ 130 ms (bitstream 1.3.0: dirigent branch `pid-v1.3.0`, built clean 2026-11-30, not yet on the board; `gm/commandline.py` gives a 1.3.0 line the 130 ms window and the K1 fix). It fits the existing 24-bit counter. Lines mixing PID with feed-forward also need K1 fixed. The model does not cover the core's negative branch, hysteresis or remanence, and the proposal's Phase 6.0 vacuum pair measures them first. Full numbers: `results/phase6.json`, `results/bias_sensitivity.json`.
 
-## Results for the proposal (2026-11-29, measured AE Techron gain, 60 Monte Carlo copies per line)
+## Results for the proposal (2026-11-29; numbers rebuilt 2026-12-02 on the joint refit, 60 Monte Carlo copies per line)
 
 Full table: `results/proposal.md`. Traces: `results/proposal_traces.png`. Closed-loop PID check: `results/pid_validation.png`.
 
@@ -155,14 +155,22 @@ Two different things set the length, and the model keeps them apart:
 
 | line (nominal run) | with the position model [ms] | position ignored: flux and q only [ms] | mean U_loop [V] |
 |---|---|---|---|
-| 775/320 V, POS (#55094's waveforms), no current control | 59.8 | 66.5 | 2.81 |
-| 775/320 V, POS + open-loop waveform (#55094 recipe) | 59.6 | 68.2 | 2.73 |
-| 775/320 V, POS + PID SPq35, Kp −1024, 1.2.0 | 59.8 | 67.8 | 2.81 |
-| 775/320 V, POS + PID SP50, Kp −1024, 1.2.0 | 59.8 | **71.4** | 2.66 |
-| 900/320 V, POS, no current control | 58.8 | 70.6 | 2.64 |
-| 900/320 V, **POSx** + PID SPq35, Kp −1024, 1.2.0 | **71.5** (flux) | 71.5 | 2.61 |
-| 900/320 V, POSx + open-loop waveform | **71.9** (flux) | 71.9 | 2.58 |
-| 1000/320 V, POSx + PID SPq35 | 76.3 (flux) | 76.3 | 2.44 |
+| 775/320 V, POS (#55094's waveforms), no current control | 50.2 | 50.2 | 3.33 |
+| 775/320 V, POS + open-loop waveform (#55094 recipe) | 53.4 | 53.4 | 3.10 |
+| 775/320 V, POS + PID SPq35, Kp −1024 | 50.5 | 50.5 | 3.29 |
+| 775/320 V, POS + PID SP50, Kp −1024 | 51.1 | 51.1 | 3.25 |
+| 900/320 V, POS, no current control | 51.6 | 51.6 | 3.25 |
+| 900/320 V, POSx + PID SPq35, Kp −1024 | 52.1 | 52.1 | 3.19 |
+| 900/320 V, POSx + open-loop waveform | 54.8 | 54.8 | 3.03 |
+| 1000/320 V, POSx + PID SPq35 | 53.3 | 53.3 | 3.13 |
+
+**2026-12-02:** every line now ends on the flux quench (core ≈ 0.18 V·s) at 50–55 ms, the same with or without the
+position model. The model quenches #55094's own recipe at 53.4 ms against 59.4 ms measured. Points 1, 2 and 4 below are
+the 2026-11-29 reading (before the P1 quench and the refits) and no longer hold as numbers. Point 3 still holds:
+Kp < 0 trims Ip (9.45 → 8.6 kA at −2048) and Kp > 0 raises it. On SP50 and SP60 the model now reaches breakdown again
+after the quench (margin 1.00 at 55 ms) while the PID holds the coil current.
+
+*As of 2026-11-29:*
 
 1. **#55094's position waveforms cap the shot at about 60 ms.** They ramp to 0 V between 50 and 65 ms, and in the model the column then reaches the limiter. The measured records end at 62–63 ms, which fits. As long as the position waveforms end at 65 ms, neither the PID nor the 75 ms window can make a shot longer.
 2. **The transformer flux sets the next limit: about 0.20 V·s.** At 775/320 V that is ≈ 66 ms at U_loop ≈ 2.8 V. Everything that lowers U_loop lengthens the shot: a lower Ip (PID flat top SP50: ≈ 71 ms) or more Bt (900 V: ≈ 71 ms; 1000 V: ≈ 76 ms, but above the 760–970 V range that has worked).
@@ -185,7 +193,8 @@ Bt and Ecd stay at 1.0/1.2 ms, every line runs on bitstream 1.3.0, and length is
 |---|---|
 | Coil authority | ±146 A of DAC A moves Ip by about ±0.8 kA; the flat-top level must sit on the natural plateau |
 | Reachable trapezoids | 7–7.5 kA, ramp to 24 ms, flat top to 46 ms, 14–16 ms ramp down. Flat tops ending at 38 ms cannot be pulled down (12–18 ms late) |
-| T2, 1.3.0, fitted FF + Kp −4096 | Since 2026-11-30 (P1 constants): the shot quenches as the core saturates at 52 ms, in the ramp down. Ip within 5.7 % rms of the trapezoid, flat top 4.2 % rms, below 10 % at 52.1 ms; level 6.68–8.66 kA (p10–p90 of 40 copies). Before: 2.7 %, 0.9 %, 62.5 ms, 7.30–7.69 kA |
+| T6 / T2 (2026-12-02, joint refit, median wall) | T6 6.6 kA 23–32 ms, robust FF + Kp −4096: flat top 0.45 % p-p nominal, 1.1 % (1.6 % worst) under shot-to-shot changes, 2.3 % doubled; Monte Carlo 85 % complete the flat top, 5/40 start failures, flat-top p-p median 1.2 %. T2 6.3 kA 22–32 ms: 0.50 / 1.25 (1.95) / 3.5 %; 82 %, 6/40, 1.7 %. Both quench at 45 ms from 3.6 kA |
+| T2, 1.3.0, fitted FF + Kp −4096 (older) | Since 2026-11-30 (P1 constants): the shot quenches as the core saturates at 52 ms, in the ramp down. Ip within 5.7 % rms of the trapezoid, flat top 4.2 % rms, below 10 % at 52.1 ms; level 6.68–8.66 kA (p10–p90 of 40 copies). Before: 2.7 %, 0.9 %, 62.5 ms, 7.30–7.69 kA |
 | T3, same FF, gains 0 | 9.2 % rms, quench at 49 ms; level 6.66–8.80 kA shot to shot (before: as T2, 7.09–8.10 kA) |
 | T5, as T2 with Ki −1 (FF refitted) | flat top 0.69 % rms, level spread 0.20 kA, but the coil sits at 150 A for 18 ms of a median shot and the ramp down is less straight (3.2 % against 2.4 %). Without feed-forward Ki makes the loop oscillate. Ki −1 is the smallest step the register has |
 | Burn-through | a −3000-count pulse at 4.6 ms (−55 A, back to 0 at 6 ms): failures 0–1/40, against 7/40 for #55094's recipe; braking there instead gives 22/60 |
@@ -784,3 +793,165 @@ peak-to-peak, paired against A0 (Ki 0):
   - `t_hazard_startup` (8 ms) is assumed.
 - **Not verified.** Agent B's `calibrate.py wallgas`, started 21:30:46, read run 2's 0D constants, not the final ones
   (`results/agent_A_status.txt`).
+
+## 2026-12-02 (later): the position model and the q(a) < 2 ends
+
+0D only. Nothing touched the machine (data: read-only GETs of `shotdir/<N>/` for 714 legacy shots). Backups and logs
+in `results/history/`: `fitted_0d_before_aeff_2026-12-02.json` (before), `fitted_0d_aeff_after_plasma1.json`,
+`plasma_0d_aeff_2026-12-02.log`, `joint_0d_aeff_2026-12-02.log`, `joint_0d_aeff_qa2penalty_aborted_2026-12-02.log`.
+
+### 1. A radial measurement from the legacy limiter Mirnov coils? No (`analysis/legacy_mirnov.py`)
+
+The Conductor era records no radial position, and the camera's radial centroid did not follow the Mirnov r on #53022.
+The legacy shots #50000–#54648 often ran the four limiter Mirnov coils (b = 93 mm) next to the cameras, so the test
+was repeated on all of them: 1286 shots ran the coils; 714 were fetched (plasma ≥ 15 ms, unstabilized ≥ 8 ms, and
+127 vacuum shots). The coils are integrated to B, with each coil's toroidal-field pickup fitted before breakdown.
+
+- **Coil health.** On a healthy coil, B / (μ0 Ip / 2π b) is about 1 for any shift a column can have; the pair mean is
+  insensitive to the shift. Of 497 plasma shots with all four coils, **64 are healthy**. On **197**, all four coils
+  read about 1 % of the expected field (disconnected; whole blocks, e.g. every shot from #53960 on, including all the
+  unstabilized #54xxx shots). The rest have one or more coils at 20–60 % (gain faults, not shift).
+- **Camera vs Mirnov on the 64 healthy shots.** Radial correlation median 0.10 (33 % of shots above 0.5), vertical
+  −0.01. The two agree within short blocks (#53942–#53958: r and z correlation ≈ 0.9) and disagree or flip sign
+  elsewhere. So neither is a radial measurement across shots.
+- **What the healthy shots do say (a scale only).** With the radial stabilization on, |r| ≤ 10–15 mm through the shot
+  (#533xx–#535xx). In the #502xx block (stabilization not recorded, 9–10 kA), +20–30 mm early and +10–20 mm at the peak.
+  The model's nominal repeat recipe has 16–19 mm at 9–17 ms: the same size.
+- The legacy shots cannot be replayed reliably either: a year older than the calibration, with the stabilization
+  state unrecorded in the healthy #502xx block.
+
+`results/legacy_mirnov_census.json` holds the per-shot coil ratios and the healthy shots' correlations. The fetched
+data (120 MB) go to `data/legacy_mirnov/`, which is not under git.
+
+### 2. The model's q(a) < 2 ends are the measured late ends (`analysis/late_ends.py`)
+
+The goal "≤ 5 % of the burnt-through copies end on q(a) < 2" rested on "no measured repeat ended that way". Ip
+cannot tell a q(a) < 2 end from a flux quench: both are a fast drop. On what is measured (constants before this
+entry, 240 copies of the repeat recipe):
+
+| | measured (11 repeats that burnt through) | model |
+|---|---|---|
+| late, high-current ends (≥ 57 ms from ≥ 6 kA) | 3 of 11 (27 %): #55107, #55114, #55118 | 37 of 199 (19 %) |
+| their end time | 59.1–62.6 ms | q(a) < 2 ends: 59.3–63.5 ms (p10–p90) |
+| Ip 1 ms before the end | 6.6–7.0 kA | 6.8 kA (median) |
+| q_nom there (nominal radius) | 3.6–3.8 | 3.5 (median) |
+
+At q_nom 3.6, q(a_eff) < 2 takes a 22 mm outward shift. In the model these copies lose the radial coil's support as the
+recipe's radial waveform ramps 16 → 0 V over 50–65 ms, with Bt down to 0.25–0.29 T. The column moves 15–20 mm outward
+in the last 5 ms. Their core flux at the end (0.156–0.172 V·s) is just below the median quench flux, so a quench would
+follow within a few ms anyway. The long-discharge report of 29 Nov said the same ("the column then reaches the
+limiter, just where the measured records end").
+
+So the model has, if anything, slightly too few of these ends, not too many. The q(a) < 2 penalty of stage joint is
+dropped (`JOINT_QA2_FREE` 0.05 → 1.0). The end-time and Ip-before-end terms score these ends from the measurements.
+
+### 3. Should the resistance follow the column? Tested, not adopted (`aeff_model`, default 0)
+
+The model shrinks the column to a_eff = a (1 − shift) for q(a) but kept the nominal radius for the resistance
+(`gm/plasma.py`: "a displaced column keeps its current channel"). Geometrically the current flows inside the
+limiter-bounded surface, so `aeff_model` 1 scales the Spitzer resistance by (a / a_eff)². Then the measured Ip and U_loop
+of every fitted shot see the shift: a constraint from data already in hand. Stage plasma now keeps the shift on with it
+(`calibrate.no_end`; before, its `NO_END` also set `c_shift` 0, so the plasma fit never saw the position model). Stage
+joint then also fits `kappa_iron` and `g_radial_mT`, with stage plasma's χ² as a term and C_tau profiled at every
+evaluation.
+
+- **Profile** (constants before this entry, one common confinement factor re-optimised): stage plasma's χ² 194 at
+  `c_shift` 0, 197 at 0.5, 203 at 0.8, 210 at 1.15, 219 at 1.5. The data prefer a smaller shift, but confinement
+  absorbs most of it.
+- **Refit** (stage plasma → stage joint, 175 evaluations, 62 min → stage plasma): the radial constants did not move.
+  Every step in `kappa_iron` (±0.05) or `g_radial_mT` (±0.05) was worse on both the end times and the electrical term.
+  `c_shift` 1.15 → 1.19, `kappa_sat` 0.65 → 0.66; unstabilized end rms 2.60 ms. C_tau rose 4.8 → 8.0 to make up for the
+  shift's resistance, and `q_exp` went 0.28 → −0.07.
+- **Held-out validation** (107 shots, 24 copies), before → `aeff_model` 1: Ip rms 0.89 → 0.92 kA (42 shots better, 59
+  worse, p 0.11), U_loop 1.49 → 1.41 V (59/42), end +5.2 → +6.1 ms (39/52). Calibration shots: Ip 0.95 → 0.80 kA. Probe
+  group (34 shots, not fitted): Ip rms 2.37 → 1.63 kA, bias −1.87 → −0.99 kA.
+- **Why not adopted.** The raised C_tau moves the uncertain position model into the current of every design: on the
+  fixed T2 command the flat top runs at 8.95 kA instead of 8.08 (coil saturated 29 ms), because shaped position
+  waveforms keep its column centred, while the fitted shots' model columns were shifted. That ~0.9 kA rests on a shift
+  that has never been measured. On the repeat recipe, after the re-level, Ip max p90 is 8.97 kA (measured 8.61), and 31 %
+  of the long copies end on q(a) < 2. With no held-out gain to set against it, the switch stays at 0. Its constants
+  are kept in `results/history/fitted_0d_aeff_final_not_adopted_2026-12-02.json`, with logs and checks in
+  `checks_aeff/`.
+
+### 4. Stage joint without the q(a) < 2 penalty (original model)
+
+Rerun of stage joint on the constants before this entry, `aeff_model` 0 (85 evaluations, 15 min,
+`joint_0d_noqa2_2026-12-02.log`). It moved only Monte Carlo constants: `f_imp_sigma` 0.370 → 0.500 and `hazard_base`
+0.720 → 0.636 /s. J 36.9 → 35.3, from the scatter and Session-failure terms. The position constants stay
+(`kappa_sat` 0.65, `c_shift` 1.15): the end times hold them, not the penalty. Adopted
+(`fitted_0d_after_joint_noqa2_2026-12-02.json`).
+
+| goal (repeat recipe, 240 independent copies unless noted) | measured | before | now |
+|---|---|---|---|
+| Ip max p10/50/90 of the copies that burnt through [kA] | 6.82/7.68/8.61 | 6.44/7.36/8.50 | 6.37/7.36/8.66 |
+| Ip(20 ms) p10/50/90 [kA] | 5.94/6.49/7.12 | 5.77/6.29/6.81 | 5.71/6.29/6.84 |
+| failures (< 10 ms) | 21 % | 15.8 % | 15.8 % |
+| long copies ending on q(a) < 2 | 3/11 end late from high Ip (§2) | 12.9 % | 14.9 % (no longer a goal) |
+| late, high-current ends (≥ 57 ms from ≥ 6 kA) | 3/11 (27 %) | 19 % | 21 % |
+| unstabilized end rms (stage joint) | ≤ 2.5 ms wanted | 2.54 ms | 2.54 ms: still just over |
+| ends p10/25/50/75/90 [ms] (stage joint's seeds) | 44.2/49.8/54.3/59.5/62.4 | 43.3/50.8/55.5/59.5/61.8 | 43.3/50.4/55.9/59.4/61.4 |
+| Ip 1 ms before the end, median (stage joint) | 4.50 kA | 5.04 kA | 4.98 kA |
+
+### 5. Checks (`results/history/checks_noqa2/`)
+
+- `test_model.py`: 19/19 pass (the T2 regression unchanged: it is a nominal run, and only Monte Carlo constants moved).
+- `validate.py --mc 24`: every nominal number identical to the previous entry (held-out Ip rms 0.893 kA, U_loop
+  1.49 V, end +5.2 ms). Model failures 10.6 → 11.0 % (measured 4.7 %), PIT mean 0.325 → 0.303.
+- Stage breakdown (report): unchanged, 3 of 10 bins within the binomial error (model 15–32 % per bin, measured
+  21–81 %; IMPROVEMENTS item 10 stays open).
+
+### 6. The probe group's low Ip is mostly Session 4815's wall (IMPROVEMENTS item 18)
+
+Of the 34 probe shots, Session 4814's 16 have a model Ip max 18 % ABOVE the measured, which a probe acting as a second
+limiter would explain. Session 4815's 18 (16 of them "Techrons-OFF") have half the measured Ip max: 4.45 kA against
+8.3–9.5 kA. Their ends are right (29 ms against 27–28.5 ms). Session 4815's wall inventory, 44.3e18 m⁻³ against the
+17.5e18 median, comes from only 2 density shots, because the probe shots were left out of stage density. With the median
+inventory, #55160 and #55170 reach 6.9 kA (measured 8.6–8.9) and #55156 reaches 5.8 kA instead of 4.3 kA (measured 6.2).
+So most of the group's −1.87 kA bias is that Session's wall state, not the probe. Item 18's plan should start by
+letting the probe shots' interferometry back into Session 4815's wall inventory.
+
+### Items 5 and 6 of the next-steps list
+
+Both were already done on 2026-11-30 (README P1 table). `gm/fpga.py` uses 1.34 ± 0.05 A per count of Ip + Ich,
+measured from the DAC A of 15 closed-loop shots and checked against DAC B. `test_model.py`
+`test_fpga_model_matches_the_1_3_0_rtl` replays 36 stored 1.3.0 RTL traces (`data/rtl/`, harness in
+`tools/rtl_1.3.0/`): within 0.52 % of full scale.
+
+### 7. Outputs rebuilt (item 2 of the next steps)
+
+On the adopted constants: `build_flattop.py --design --grid --ki --whatif --range` (every flat-top study),
+`build_phase6.py` (now also writes `results/phase6_section_table.md`; `--section` alone rewrites it from
+`results/phase6.json`), `run_proposal.py --n 60`, `build_report_data.py`. `report/flattop-data.json`, `report/data.json`,
+`results/proposal.{json,md}`, `results/flattop*.json` and `results/phase6.json` are rebuilt. The text of
+`report/golem-flat-top.html` and `report/golem-long-discharge.html` was edited to match (copies of the previous pages in
+`results/history/`); both render with no script errors and every table fills. `results/phase6_section.md` has the new
+predictions table and corrected effects: paste it over the Phase 6 section of `pid-long-discharge-proposal.md` (not in
+this folder). Not rerun: `results/bias_sensitivity.json` (29 Nov, no generator in this folder), labelled as such on the
+page. Publishing the pages again is the user's call.
+
+| report number | was on the page | now | why |
+|---|---|---|---|
+| flat top, T6 nominal / shot-to-shot mean (worst) / doubled | 0.6 / 1.8 (2.1) / 3.8 % | 0.45 / 1.1 (1.6) / 2.3 % | the pages were from the round-3 model (1 Dec); the joint refit of 2 Dec changed the reference plasma (`kappa_sat`, `c_shift`, `Lz_peak`, `phi_quench`) |
+| flat top, T2 | 0.56 / 1.8 (2.5) / 5.0 % | 0.50 / 1.25 (1.95) / 3.5 % | as T6 |
+| second AE Techron + Ki −1 | 0.8 (1.1) / 1.8 % | 0.5 (0.8) / 1.8 % | as T6 |
+| Ki −1 at 150 A (mean bend) | 8.0 % | 4.5 % | as T6 |
+| R0 on Session 4812's wall vs #55118 | 0.8–0.9 kA low, quench 4.5 ms early | same plateau (7.34 / 7.33 kA), quench 5.5 ms early | as T6 |
+| T2 Monte Carlo level p10–p90 | (spread "twice the machine's") | 6.04–7.01 kA, 82 % complete the flat top | the spread objective (2 Dec) and `f_imp_sigma` 0.50 |
+| re-breakdown margin after the quench | 0.36–0.59 | 0.69–0.89 (two proposal lines reach 1.00) | the refitted circuit and plasma |
+| today's limit (long-discharge page) | ≈ 60 ms, the position waveforms | ≈ 50 ms, the flux quench | the quench of P1 item 2 and the refits since 29 Nov |
+| Phase 6 B1ref / B1 / B2 | 61 / 74.5 / 77 ms | 50 / 52 / 56 ms, B1 and B2 on q(a) < 2 | as above; the biased lines now end on the column 13–28 ms before their flux runs out |
+| Phase 6 B5 / B6 / B7 | 103 / 108 / 98 ms | 78 / 83 / 66 ms (q(a) < 2) | as above |
+| Phase 6 burn-through failures with bias | 0–1/40 | 6–11/40 (9/40 without) | start failures are now the ramp-up hazard, which the coil does not change |
+| vacuum B0b swing / core at t_cd | 0.315 / −0.101 V·s | 0.293 / −0.085 V·s | circuit refit of P1 item 1 |
+
+### Open
+
+- **Radial position.** Nothing in the archive measures it. Shots with the limiter Mirnov coils reconnected (all four
+  reading about μ0 Ip / 2π b) would settle `c_shift` and the q(a) < 2 ends. Most useful: long shots with and without
+  the radial waveform's late ramp-down. Until then the unstabilized end rms stays at 2.54 ms (≤ 2.5 wanted), and the
+  Phase 6 lengths after the bias are set by an uncalibrated column.
+- **The model quenches #55094's recipe 6 ms early** (53.4 against 59.4 ms) and runs #55075 15 ms long; held-out ends are
+  +5.2 ms late in the median. The quench flux is fitted on one Session.
+- **Burn-through failures** (item 10): 3 of 10 bins; model 15–32 % per bin, measured 21–81 %. Held-out: 11 % model
+  against 5 % measured.
+- **Probe shots** (item 18): start with Session 4815's wall inventory (§6).

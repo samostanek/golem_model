@@ -127,14 +127,14 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <header class="col">
     <div class="eyebrow">GOLEM tokamak · real_time_pid · discharge model</div>
     <h1>GOLEM Flat-Top Simulations</h1>
-    <p class="lede">How close can GOLEM's plasma current come to a trapezoid, with a straight ramp up, a flat top and a straight ramp down, while the Bt and Ecd banks fire at the usual 1.0 and 1.2 ms? Every line runs on bitstream 1.3.0. <b>The aim is the straightest possible flat top</b>; the ramps come second and length was not a goal. The model is the refit of 1 December, in which the day's wall state and the flux quench decide most of the answer.</p>
-    <div class="meta"><span>1 Dec 2026</span><span>bitstream 1.3.0</span><span>model: 0D, round-3 constants (golem_model/build_flattop.py)</span><span>775/320 V · 12 mPa H₂</span></div>
+    <p class="lede">How close can GOLEM's plasma current come to a trapezoid, with a straight ramp up, a flat top and a straight ramp down, while the Bt and Ecd banks fire at the usual 1.0 and 1.2 ms? Every line runs on bitstream 1.3.0. <b>The aim is the straightest possible flat top</b>; the ramps come second and length was not a goal. The model is the joint refit of 2 December, in which the day's wall state and the flux quench decide most of the answer.</p>
+    <div class="meta"><span>2 Dec 2026</span><span>bitstream 1.3.0</span><span>model: 0D, joint refit of 2 Dec (golem_model/build_flattop.py)</span><span>775/320 V · 12 mPa H₂</span></div>
   </header>
 
   <section class="findings" aria-label="Main findings">
-    <div class="finding"><div class="k">6.6 kA</div><div class="t">T6: higher than T2, and as straight</div><p>6.6 kA from 23 to 32 ms on a median wall, with a robust feed-forward and Kp −4096: 0.6 % p-p as designed. Shot-to-shot changes bend it by 1.8 % on average and 2.1 % at worst, doubled changes by 3.8 %. T2 (6.3 kA, 22–32 ms) gives 1.8 %, 2.5 % and 5.0 %.</p></div>
+    <div class="finding"><div class="k">6.6 kA</div><div class="t">T6: higher than T2, and as straight</div><p>6.6 kA from 23 to 32 ms on a median wall, with a robust feed-forward and Kp −4096: 0.45 % p-p as designed. Shot-to-shot changes bend it by 1.1 % on average and 1.6 % at worst, doubled changes by 2.3 %. T2 (6.3 kA, 22–32 ms) gives 1.25 %, 1.95 % and 3.5 %.</p></div>
     <div class="finding"><div class="k">Keep the margin</div><div class="t">The coil's spare range belongs to the PID</div><p>In the nominal run the coil reaches 150 A only in the ramp down, but a shot-to-shot change uses that range. Spent on a longer flat top, each extra millisecond after 32 ms adds about half a point of bend. Spent on height, with the ramp ending a millisecond later, it gives T6.</p></div>
-    <div class="finding"><div class="k">0.8 %</div><div class="t">With a second AE Techron and Ki −1</div><p>With 300 A and Ki −1, shot-to-shot changes bend the flat top by 0.8 % on average (1.1 % at worst); doubled changes by 1.8 %. Ki only helps with the extra range. At 150 A it makes the flat top worse, and a finer Ki step changes nothing.</p></div>
+    <div class="finding"><div class="k">0.5 %</div><div class="t">With a second AE Techron and Ki −1</div><p>With 300 A and Ki −1, shot-to-shot changes bend the flat top by 0.5 % on average (0.8 % at worst); doubled changes by 1.8 %. Ki only helps with the extra range. At 150 A it makes the flat top worse, and a finer Ki step changes nothing.</p></div>
     <div class="finding"><div class="k">7.2 / 9.5 kA</div><div class="t">The day's wall sets the level</div><p>The same request plateaus at 7.2 kA on a median wall and at 9.5 kA on Session 4812's wall. Fire N0 first and refit the trapezoid to it. The setpoint must include the chamber current, 0.4 kA in the flat top.</p></div>
   </section>
 
@@ -145,7 +145,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <figure>
     <div class="panel"><h4>Plasma current, measured</h4><div class="sub">kA · dashed: the model's run of the same recipe on Session 4812's wall</div><svg id="meas" class="chart" role="img" aria-label="Measured plasma current of four reference shots with the model run"></svg></div>
     <div class="legend" id="meas-legend"></div>
-    <figcaption>On the wall of the repeat set, the model runs 0.8–0.9 kA below #55118 on the plateau and quenches at 58 ms, 4.5 ms before it.</figcaption>
+    <figcaption>On the wall of the repeat set, the model's plateau matches #55118's (7.34 against 7.33 kA), and it quenches at 57 ms, 5.5 ms before it.</figcaption>
   </figure>
   <div class="tablewrap"><table id="meas-table"><thead><tr><th>Shot</th><th class="r">Banks reached</th><th class="r">Best trapezoid: level</th><th class="r">ramp ends</th><th class="r">flat top ends</th><th class="r">rms from it</th><th class="r">Plasma end</th><th class="r">Ip 1 ms before</th></tr></thead><tbody></tbody></table></div>
 
@@ -169,9 +169,9 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
     <div class="legend" id="auth-legend"></div>
     <figcaption>Each run against the one without coil current:
       <ul class="tight">
-        <li><b>Brake, 4–30 ms:</b> 0.8 kA less at 30 ms, and the quench 2 ms later (47 against 45 ms).</li>
-        <li><b>Drive, 4–20 ms:</b> 1.1 kA more at 20 ms, and the quench 2 ms earlier.</li>
-        <li><b>Brake, 40–50 ms:</b> only 0.4 kA less, because the core is already close to saturation and couples the coil weakly.</li>
+        <li><b>Brake, 4–30 ms:</b> 0.8 kA less at 30 ms, and the quench 2 ms later (46 against 44 ms).</li>
+        <li><b>Drive, 4–20 ms:</b> 0.9 kA more at 20 ms, and the quench 2 ms earlier.</li>
+        <li><b>Brake, 40–50 ms:</b> almost nothing: the core is already close to saturation and couples the coil weakly, and the shot quenches at 44 ms anyway (0.2 ms later).</li>
       </ul>
     </figcaption>
   </figure>
@@ -188,9 +188,9 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
     </div>
     <figcaption>Rows: flat-top level. Columns: when the flat top ends (the ramp up ends at 22 or 26 ms and the ramp down lasts 14 ms). Hover a cell for its nominal and worst-case numbers.
       <ul class="tight">
-        <li><b>The earlier the flat top ends, the straighter it stays.</b> At 6.3 kA on a median wall, the mean is 1.2 % for a flat top ending at 30 ms, 2.0 % at 32, 3.4 % at 34 and 4.4 % at 36. Near the end of the natural plateau a weaker shot runs short of flux and sags, and the coil cannot fill in by driving.</li>
-        <li><b>The level needs margin below the plateau,</b> but not too much. At 6.3–6.6 kA (0.87–0.9 × the 7.2 kA plateau) it is best. At 7.0 kA a weaker shot cannot reach the level; at 6.0 kA the coil saturates holding the current down.</li>
-        <li><b>On Session 4812's wall,</b> 8.5 kA (0.9 × its 9.5 kA plateau) is straightest. 8.0 kA leaves the coil at its limit, which makes the nominal flat top itself bend by 4 %.</li>
+        <li><b>The earlier the flat top ends, the straighter it stays.</b> At 6.3 kA on a median wall, the mean is 0.8 % for a flat top ending at 30 ms, 1.25 % at 32, 2.3 % at 34 and 3.2 % at 36. Near the end of the natural plateau a weaker shot runs short of flux and sags, and the coil cannot fill in by driving.</li>
+        <li><b>The level needs margin below the plateau,</b> but not too much. At 6.3–6.6 kA (0.87–0.9 × the 7.2 kA plateau) it is best; 7.0 kA is only a little worse (1.4 % at 32 ms). At 6.0 kA the coil saturates holding the current down (3.6 %).</li>
+        <li><b>On Session 4812's wall,</b> 8.5–9.0 kA (0.9–0.95 × its 9.5 kA plateau) are straightest (1.5–1.7 % for a flat top ending at 38 ms). 8.0 kA leaves the coil at its limit, which makes the nominal flat top itself bend by 5 %.</li>
       </ul>
     </figcaption>
   </figure>
@@ -210,7 +210,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="grid2" id="in-grid"></div>
 
   <h3 id="spread">Level from shot to shot</h3>
-  <div class="col"><p>The model's shot-to-shot spread within one Session is about twice what the repeat set shows. For #55094's recipe on Session 4812's wall, the maximum Ip of the copies spans 4.1–10.0 kA from the 10th to the 90th percentile; the ten measured long repeats span 6.8–8.6 kA. A quarter of the copies end on q(a) &lt; 2, which no measured repeat did. The bars below are therefore wider than the machine is likely to be. The PID still narrows them: with feed-forward alone (T3) the level spreads over 3.6 kA, with the PID (T2) over 2.4 kA. The deterministic changes in the lines table are the better guide to straightness.</p></div>
+  <div class="col"><p>Since the joint refit of 2 December the model's shot-to-shot spread within one Session is close to what the repeat set shows. For #55094's recipe on Session 4812's wall, the maximum Ip of the copies spans 6.4–8.7 kA from the 10th to the 90th percentile; the ten measured long repeats span 6.8–8.6 kA. About 15 % of the long copies end on q(a) &lt; 2 at 59–63 ms from about 7 kA; that is where three of the eleven measured repeats ended too (59–63 ms, 6.6–7.0 kA), so it is no longer counted as a fault. The PID narrows the level: with feed-forward alone (T3) it spreads over 1.8 kA (p10–p90), with the PID (T2) over 1.0 kA. The deterministic changes in the lines table are the better guide to straightness.</p></div>
   <figure>
     <div class="panel"><svg id="range" class="chart range" role="img" aria-label="Flat-top level, 10th to 90th percentile of the Monte Carlo copies that completed the flat top"></svg></div>
     <figcaption>Mean Ip over each copy's flat top, copies that completed it. Bar: 10th–90th percentile. Dashed: the 6.3 and 8.5 kA targets.</figcaption>
@@ -224,10 +224,10 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <p class="kv">Peak-to-peak of the flat top in % of the level: nominal, then mean and worst over the changes (position held). All variants use T2's target and position waveforms.</p>
   <div class="col">
     <ul class="tight">
-      <li><b>Nominally every variant with feed-forward is straight</b> to 0.5–0.6 %.</li>
-      <li><b>Ki makes the flat top worse when the plasma differs:</b> 8 % on average with Ki −1 and 9 % with Ki −2, against 1.8 % for T2. With the coil already near its 150 A limit, the double integral winds up and overshoots.</li>
-      <li><b>More Kp does not help either:</b> Kp −8191 gives 2.5 %. Feed-forward alone (T3) gives 2.7 %, so the PID's gain over it is modest.</li>
-      <li><b>Without feed-forward the PID cannot make a straight flat top</b> (7–10 %).</li>
+      <li><b>Nominally every variant with feed-forward is straight</b> to 0.4–0.5 %.</li>
+      <li><b>Ki makes the flat top worse when the plasma differs:</b> 4.5 % on average with Ki −1 and 2.4 % with Ki −2, against 1.25 % for T2. With the coil already near its 150 A limit, the double integral winds up and overshoots.</li>
+      <li><b>More Kp does not help either:</b> Kp −8191 gives 1.6 %. Feed-forward alone (T3) gives 2.9 %, so the PID more than halves the bend.</li>
+      <li><b>Without feed-forward the PID cannot make a straight flat top</b> (8–12 %).</li>
       <li><b>Kd was not tried.</b> Through the output integrator its term is at most about 1 count of DAC A.</li>
     </ul>
     <p>The recommended line keeps Ki = 0. Ki becomes useful only with more coil range; see <a href="#amp2">a second AE Techron</a>.</p>
@@ -239,26 +239,26 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   </div>
   <div class="legend" id="wf-legend"></div>
   <div class="grid2" id="wf-grid"></div>
-  <p class="kv">Counts on one axis. Setpoint: 1 count = 1.34 A of Ip + I<sub>ch</sub>, measured on shots 54969–54983. T2's 5011 counts in the flat top are 6.3 kA of plasma plus 0.4 kA in the chamber. DAC A: 8192 counts = 2.2 V = 150 A at the measured 68 A/V. The 130 ms window ends beyond the plots.</p>
+  <p class="kv">Counts on one axis. Setpoint: 1 count = 1.34 A of Ip + I<sub>ch</sub>, measured on shots 54969–54983. T2's 5021 counts in the flat top are 6.3 kA of plasma plus 0.4 kA in the chamber. DAC A: 8192 counts = 2.2 V = 150 A at the measured 68 A/V. The 130 ms window ends beyond the plots.</p>
   <div class="tablewrap"><table id="wf-table"><thead><tr><th>Line</th><th>Bitstream · gains</th><th>FPGA_waveform (setpoint)</th><th>waveform_FF (feed-forward)</th></tr></thead><tbody></tbody></table></div>
   <div class="col">
     <h3>T2's waveforms, in order</h3>
     <ul class="tight">
       <li><b>Setpoint from 1.2 ms:</b> it follows the chamber current the bank drives before there is any plasma (0.5–0.8 kA), so the PID does not brake the breakdown.</li>
-      <li><b>4.6 ms, −3000 counts:</b> a short drive pulse during burn-through. In the refitted model it lowers burn-through failures only a little, from about 13 % to 9 % of copies.</li>
+      <li><b>4.6 ms, −3000 counts:</b> a short drive pulse during burn-through. In the model of 2 December it no longer lowers burn-through failures: every start failure is the fast quench of the ramp-up, which the coil does not change (17.0 % with the pulse, 17.5 % without). It is kept because it does no harm.</li>
       <li><b>6 and 8 ms, pinned at 0:</b> no braking during burn-through. Left free, the fit brakes there to straighten the ramp, and with a stronger coil coupling that kills the plasma.</li>
       <li><b>11–21 ms, down to −7200:</b> drive, so that the ramp turns cleanly into the flat top at 22 ms.</li>
-      <li><b>25–33 ms, −2100 rising to +2800:</b> from drive to a growing brake across the flat top, as the natural current keeps rising toward its 7.2 kA plateau. The coil goes from −53 A at 22 ms to +101 A at 32 ms.</li>
-      <li><b>37–46 ms, +4400 to +7200:</b> brake, the ramp down; the coil reaches its 150 A limit at 36 ms.</li>
+      <li><b>25–33 ms, −2300 rising to +2800:</b> from drive to a growing brake across the flat top, as the natural current keeps rising toward its 7.2 kA plateau. The coil goes from −42 A at 22 ms to +111 A at 32 ms.</li>
+      <li><b>37–46 ms, +4500 to +7200:</b> brake, the ramp down; the coil reaches its 150 A limit at 35 ms.</li>
       <li><b>56 ms, back to 0.</b></li>
     </ul>
-    <p><b>T6 follows the same pattern, with two differences.</b> At 11 ms it brakes (+2764 counts) to slow the early ramp, so that the ramp stays straight up to 23 ms, then drives to −7200 by 21 ms. Across the flat top it brakes less, +1932 counts at 33 ms against T2's +2830, because 6.6 kA sits closer to the natural current. That leaves more room for a stronger plasma.</p>
+    <p><b>T6 follows the same pattern, with two differences.</b> At 11 ms it brakes (+4172 counts) to slow the early ramp, so that the ramp stays straight up to 23 ms, then drives to −7200 by 21 ms. Across the flat top it brakes less, +2110 counts at 33 ms against T2's +2813, because 6.6 kA sits closer to the natural current. That leaves more room for a stronger plasma.</p>
   </div>
-  <div class="note"><b>After the quench.</b> With the PID on, the output integrator holds the coil at whatever current it reached until the 130 ms window closes: +150 A for T2, T4, T5 and T2r (1.3.0 saturates, it does not jump). In the model, the gas does not break down again on any line, before or when that current drops: the avalanche reaches 0.36–0.59 of what breakdown needs. Check it on the bench test anyway.</div>
+  <div class="note"><b>After the quench.</b> With the PID on, the output integrator holds the coil at whatever current it reached until the 130 ms window closes: +150 A for T2, T4, T5 and T2r (1.3.0 saturates, it does not jump). In the model, the gas does not break down again on any line, before or when that current drops, but the margin is smaller than before: the avalanche reaches 0.69–0.89 of what breakdown needs. Check it on the bench test anyway.</div>
 
   <h2 id="headroom">Is there more in the coil?</h2>
   <div class="col">
-    <p>In T2's nominal run the AE Techron current goes from −101 A in the ramp up to +150 A at 35 ms. It reaches its limit only in the ramp down, so it looks as if range is left over. It is not spare. It is the margin the PID uses when the plasma differs from the design, and a shot-to-shot change uses all of it.</p>
+    <p>In T2's nominal run the AE Techron current goes from −64 A in the ramp up to +150 A at 35 ms. It reaches its limit only in the ramp down, so it looks as if range is left over. It is not spare. It is the margin the PID uses when the plasma differs from the design, and a shot-to-shot change uses all of it.</p>
   </div>
   <figure>
     <div class="grid2">
@@ -271,10 +271,10 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <p class="kv">When the coil first comes within 2 A of its limit, and its current where T2's flat top starts and ends. Position held, as in the straightness test. T6's flat top runs from 23 to 32 ms.</p>
   <div class="col">
     <ul class="tight">
-      <li><b>A stronger plasma needs more braking.</b> With confinement +10 % or impurities ×0.8, T2's coil reaches +150 A at 32–33 ms, just as the flat top ends. With doubled changes it gets there at 29–31 ms, inside the flat top, and Ip rises from then on.</li>
-      <li><b>A weaker plasma needs more drive.</b> With impurities ×1.25 the coil sits at −150 A in the ramp up from 16 ms, and with ×1.4 from 14 ms. In the flat top a weaker plasma sags even with range left, because Kp −4096 only corrects in proportion to the error.</li>
-      <li><b>The feed-forward cannot move this margin far.</b> Each 100 A of coil current holds Ip about 0.7–0.9 kA away from the natural shot N0. So the coil current at each moment follows from how far the target sits from N0's current; the feed-forward only chooses how the coil gets there. T2 is 0.94 kA below N0 at 32 ms, and that costs +101 A.</li>
-      <li><b>T6 keeps more of the margin for its flat top.</b> At 6.6 kA it sits closer to N0, and its coil is at +62 A at 32 ms. A stronger plasma reaches +150 A only at 34–35 ms, after T6's flat top, and a doubled change at 32–34 ms. A weaker one reaches −150 A later in the ramp up (from 17–19 ms).</li>
+      <li><b>A stronger plasma needs more braking.</b> With confinement +10 % or impurities ×0.8, T2's coil reaches +150 A at 31.5–33 ms, as the flat top ends. With doubled changes it gets there at 29–31.5 ms, inside the flat top, and Ip rises from then on.</li>
+      <li><b>A weaker plasma needs more drive, but no longer hits the limit.</b> With impurities ×1.25 the coil reaches −54 A in the ramp up, with ×1.4 −61 A, and with confinement −20 % −94 A. In the flat top a weaker plasma still sags with range left, because Kp −4096 only corrects in proportion to the error (confinement −20 %: 5.2 %).</li>
+      <li><b>The feed-forward cannot move this margin far.</b> Each 100 A of coil current holds Ip about 0.7–0.9 kA away from the natural shot N0. So the coil current at each moment follows from how far the target sits from N0's current; the feed-forward only chooses how the coil gets there. T2 is 0.9 kA below N0 at 32 ms, and that costs +111 A.</li>
+      <li><b>T6 keeps more of the margin for its flat top.</b> At 6.6 kA it sits closer to N0, and its coil is at +74 A at 32 ms. A stronger plasma reaches +150 A only at 34–35 ms, after T6's flat top, and a doubled change at 32–34 ms.</li>
     </ul>
   </div>
 
@@ -293,13 +293,13 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   </figure>
   <div class="col">
     <ul class="tight">
-      <li><b>A wider flat top costs straightness.</b> At 6.3 kA, ending at 34 ms instead of 32 raises the mean bend under shot-to-shot changes from 1.8 % to 3.0 %, and ending at 36 ms raises it to 4.6 %. Starting the flat top at 20 ms instead of 22 raises it to 2.4 %. The end is set by N0, which peaks at 32 ms and falls 3 % by 36 ms as the core flux runs short. The coil cannot fill that in.</li>
-      <li><b>A higher flat top is possible if the ramp ends a little later.</b> T6 holds 6.6 kA from 23 to 32 ms: 1.8 % on average and 2.1 % at worst under shot-to-shot changes, 3.8 % under doubled ones. T2 gives 1.8 %, 2.5 % and 5.0 %. Even 7.0 kA from 24 to 32 ms bends no more than T2 (1.9 % and 3.9 %), but its flat top lasts 8 ms instead of 10.</li>
-      <li><b>The later ramp end does most of the work.</b> At 6.3 kA, a ramp ending at 23 ms also gives 1.8 % (2.0 % at worst). The higher level helps under the doubled changes, 3.8 % against 4.9 %, because less braking leaves the PID more room for a stronger plasma.</li>
-      <li><b>More feed-forward or more gain does not help.</b> With the feed-forward allowed up to full scale (R3) the flat top bends 1.9 % (2.2 % at worst), no better than the robust fit alone (R2: 1.8 %, 2.0 %). Doubling Kp to −8191 (R4) gives 2.4 % (4.1 %): with more gain a stronger plasma reaches +150 A sooner.</li>
+      <li><b>A wider flat top costs straightness.</b> At 6.3 kA, ending at 34 ms instead of 32 raises the mean bend under shot-to-shot changes from 1.25 % to 2.3 %, and ending at 36 ms raises it to 3.1 %. Starting the flat top at 20 ms instead of 22 raises it to 1.8 %. The end is set by N0, which peaks at 32 ms and falls 3 % by 36 ms as the core flux runs short. The coil cannot fill that in.</li>
+      <li><b>A higher flat top is possible if the ramp ends a little later.</b> T6 holds 6.6 kA from 23 to 32 ms: 1.1 % on average and 1.6 % at worst under shot-to-shot changes, 2.3 % under doubled ones. T2 gives 1.25 %, 1.95 % and 3.5 %. Even 7.0 kA from 24 to 32 ms bends no more than T6 (1.2 % and 2.2 %), but its flat top lasts 8 ms instead of 9.</li>
+      <li><b>The higher level does most of the work.</b> At 6.3 kA, a ramp ending at 23 ms gives 1.3 % (2.05 % at worst), no better than T2. The higher level helps most under the doubled changes, 2.3 % against 3.5 %, because less braking leaves the PID more room for a stronger plasma.</li>
+      <li><b>More feed-forward or more gain does not help.</b> With the feed-forward allowed up to full scale (R3) the flat top bends 1.2 % (1.7 % at worst), no better than the robust fit alone (R2: 1.2 %, 1.6 %). Doubling Kp to −8191 (R4) gives 1.4 % (2.9 %): with more gain a stronger plasma reaches +150 A sooner.</li>
     </ul>
   </div>
-  <div class="note"><b>For a wider flat top, the coil needs more range.</b> With a second AE Techron (300 A) and Ki −1, T2's 10 ms flat top bends 0.8 % under shot-to-shot changes: see <a href="#amp2">What would help</a>. Those variants were fitted on T2's target, not T6's.</div>
+  <div class="note"><b>For a wider flat top, the coil needs more range.</b> With a second AE Techron (300 A) and Ki −1, T2's 10 ms flat top bends 0.5 % under shot-to-shot changes: see <a href="#amp2">What would help</a>. Those variants were fitted on T2's target, not T6's.</div>
 
   <h2 id="whatif">What would help</h2>
   <div class="col">
@@ -322,8 +322,8 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="tablewrap"><table id="wi-ki-table"><thead></thead><tbody></tbody></table></div>
   <div class="col">
     <ul class="tight">
-      <li><b>Nominally nothing changes:</b> every step gives a flat top straight to 0.5–0.6 %.</li>
-      <li><b>When the plasma differs, small steps do nothing and larger ones hurt.</b> Ki −1/64 and −1/16 stay at T2's 1.8 % mean, −1/4 rises to 4.1 % and −1 to 8.0 %. With the coil already near 150 A, any real integral action winds up.</li>
+      <li><b>Nominally nothing changes:</b> every step gives a flat top straight to 0.4–0.5 %.</li>
+      <li><b>When the plasma differs, small steps do nothing and larger ones hurt.</b> Ki −1/64 and −1/16 stay at T2's 1.2 % mean, −1/4 rises to 2.4 % and −1 to 4.5 %. With the coil already near 150 A, any real integral action winds up.</li>
       <li><b>Verdict:</b> for straightness on today's single amplifier, a finer Ki buys nothing.</li>
     </ul>
   </div>
@@ -340,11 +340,11 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="tablewrap"><table id="wi-amp-table"><thead></thead><tbody></tbody></table></div>
   <div class="col">
     <ul class="tight">
-      <li><b>With Ki −1 (B1), the straightest flat top in this study:</b> shot-to-shot changes bend it by 0.8 % on average (1.1 % at worst), doubled changes by 1.8 % (3.2 %). Today's T2 gives 1.8 % and 5.0 %. The extra range lets the integral act without winding up.</li>
-      <li><b>Kp alone at 300 A (B0)</b> is no straighter than T2 under shot-to-shot changes (1.8 %). It is better under doubled ones (3.4 % against 5.0 %).</li>
-      <li><b>Ki −1/4 at 300 A (B2) is worse</b> (6.1 %) in this fit: the variants are close to the edge of what the coil can hold, and the result depends on the fit.</li>
-      <li><b>On Session 4812's wall,</b> Kp alone (B4) is straighter under doubled changes (2.9 % against 5.9 % with Ki −1). Shot-to-shot both stay at 1.3–1.5 %.</li>
-      <li><b>A shorter ramp down as a bonus:</b> the current falls to 1.2–1.3 kA before the quench on a median wall, against 2.3 kA today.</li>
+      <li><b>With Ki −1 (B1), the straightest flat top in this study:</b> shot-to-shot changes bend it by 0.5 % on average (0.8 % at worst), doubled changes by 1.8 % (4.0 %). Today's T2 gives 1.25 % and 3.5 %. The extra range lets the integral act without winding up.</li>
+      <li><b>Kp alone at 300 A (B0)</b> is a little straighter than T2 under shot-to-shot changes (1.0 % against 1.25 %), and much better under doubled ones (1.9 % against 3.5 %).</li>
+      <li><b>Ki −1/4 at 300 A (B2) is worse</b> (2.2 %) in this fit: the variants are close to the edge of what the coil can hold, and the result depends on the fit.</li>
+      <li><b>On Session 4812's wall,</b> Ki −1 (B3) is the straighter one now: 0.7 % shot-to-shot and 1.0 % under doubled changes, against 1.0 % and 1.7 % for Kp alone (B4).</li>
+      <li><b>A shorter ramp down as a bonus:</b> the current falls to 2.5–2.6 kA before the quench on a median wall, against 3.6 kA today.</li>
     </ul>
     <p>To check before building it: the AE Techron's pulse rating at 150 A for 40–60 ms, whether two units can drive one winding or each needs its own, and the winding's rating at 300 A (item 4 of <code>IMPROVEMENTS.md</code>).</p>
   </div>
@@ -356,7 +356,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <h2 id="series">Recommended series</h2>
   <div class="note"><b>Operator only.</b> These are text proposals. The operator checks each line with <code>./Dirigent.sh --dry-run</code> and fires it. Agents never run <code>Dirigent.sh</code>, <code>Cn</code> or <code>Conductor.sh</code>. Every line needs bitstream 1.3.0, which is built (clean, timing met) but not yet on the board, and Conductor's per-build checks on <code>real-time-pid-kp-kd</code>. The bench test with no plasma comes first. Scope records must reach at least 70 ms.</div>
   <div class="steps">
-    <div class="step"><div class="tag">0</div><div><h3>N0: the wall of the day</h3><p>Gains 0, only the burn-through pulse. Read the plateau, when it starts to fall, and when the shot quenches. The model gives 7.2 kA, 36 ms and 46 ms on a median wall, and 9.5 kA, 44 ms and 47 ms (on q(a) &lt; 2) on Session 4812's. For the flat top, the plateau and the start of the fall matter most.</p></div></div>
+    <div class="step"><div class="tag">0</div><div><h3>N0: the wall of the day</h3><p>Gains 0, only the burn-through pulse. Read the plateau, when it starts to fall, and when the shot quenches. The model gives 7.2 kA, 36 ms and 44 ms on a median wall, and 9.5 kA, 44 ms and 49 ms (on q(a) &lt; 2) on Session 4812's. For the flat top, the plateau and the start of the fall matter most.</p></div></div>
     <div class="step"><div class="tag">1</div><div><h3>Fit the day's wall, then the feed-forward</h3><p>Give the model N0's Session: fit its confinement factor and wall inventory to N0's Ip, U_loop and ne_lav, as <code>calibrate.py</code>'s stages plasma and density do per Session. Set the target by the rule both walls follow for a straight flat top: level about 0.9 × the plateau, ramp up ending 9–13 ms before the plateau's peak, flat top ending 4 ms before N0 starts to fall, and a ramp down of 14 ms. A longer flat top is possible but bends more when the shot differs (see <a href="#reach">the grid</a> and <a href="#spend">Spending the margin</a>). Then refit with <code>build_flattop.py --design</code>, a few minutes with the robust fit.</p></div></div>
     <div class="step"><div class="tag">2</div><div><h3>T3: the feed-forward alone, gains 0</h3><p>Compare Ip with the trapezoid and the AE Techron scope with the plot above. If the plateau ran high or low, correct the level before adding gains.</p></div></div>
     <div class="step"><div class="tag">3</div><div><h3>T6: add the PID</h3><p>First at Kp −2048, the top of the proposal's sign-checked gain ladder, then at −4096. T6 is T2 raised to 6.6 kA, with the ramp ending at 23 ms and the feed-forward fitted on changed plasmas too. If N0's plateau comes out below 7.2 kA, use T2 at 6.3 kA, or refit. The setpoint must carry the chamber current; T4, the PID alone, shows how much of T2's result comes from the feed-forward.</p></div></div>
@@ -371,12 +371,12 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="tablewrap"><table id="sens-table"><thead><tr id="sens-head"><th>Line</th></tr></thead><tbody></tbody></table></div>
   <div class="col">
     <ul class="tight">
-      <li><b>The wall decides.</b> T2 run on Session 4812's wall bends by 16 %, T6 by 11 %, and T2r on a median wall by 25 %. This is why step 1 exists.</li>
-      <li><b>T6 holds up at least as well as T2.</b> It bends less under the doubled changes, with a coupling of −15 turns and on the other wall. With the other changes to the coupling, the coil gain, the Rogowski scale or the bank it stays within 0.3 points of T2.</li>
-      <li><b>Weaker shots bend the flat top, stronger ones barely do.</b> For T2, confinement −10 % gives 2.5 % and impurities ×1.25 give 2.4 %, while confinement +10 % gives 1.4 % and impurities ×0.8 give 1.0 %. The coil can brake but not drive.</li>
-      <li><b>Robust to the coil and the circuit.</b> A quench flux ±5 mV·s and a bank 2 % low leave T2 unchanged. A coupling of −8 turns and a 60 A/V gain add under 0.7 points. A coupling of −15 turns gives 3.7 %, and a Rogowski scale 10 % off 1.4 %.</li>
-      <li><b>The model's spread is too wide</b> (see <a href="#spread">Level from shot to shot</a>), and its held-out shots end 4 ms late in the median. The quench flux was fitted on one Session.</li>
-      <li><b>Not modelled:</b> the fast quenches at 1–3 kA that end most short GOLEM shots, and runaway electrons (implemented, but not adopted).</li>
+      <li><b>The wall decides.</b> T2 run on Session 4812's wall bends by 15 %, T6 by 10 %, and T2r on a median wall by 18 %. This is why step 1 exists.</li>
+      <li><b>T6 holds up at least as well as T2.</b> It bends less under the doubled changes (confinement −20 %: 4.7 % against 5.2 %; +20 %: 2.0 % against 6.2 %), with a coupling of −15 turns (3.9 % against 4.5 %) and on the other wall. With the other changes to the coupling, the coil gain, the Rogowski scale or the bank it stays within 0.2 points of T2.</li>
+      <li><b>Weaker shots bend the flat top more than stronger ones.</b> For T2, confinement −10 % gives 1.95 % and impurities ×1.25 give 1.0 %, while confinement +10 % gives 1.3 % and impurities ×0.8 give 0.7 %.</li>
+      <li><b>Robust to the coil and the circuit.</b> A quench flux ±5 mV·s and a bank 2 % low leave T2 unchanged. A coupling of −8 turns and a 60 A/V gain add under 0.8 points. A coupling of −15 turns gives 4.5 %, and a Rogowski scale 10 % off 1.7 %.</li>
+      <li><b>The model's spread is now close to the repeat set's</b> (see <a href="#spread">Level from shot to shot</a>), but its held-out shots end 5 ms late in the median and it predicts more burn-through failures than seen on held-out shots (11 % against 5 %). The quench flux was fitted on one Session. The radial position of the column has never been measured (README 2026-12-02).</li>
+      <li><b>Statistical only:</b> the fast quenches at 1–3 kA that end most short GOLEM shots are a random hazard in the first 8 ms, with no mechanism; runaway electrons are implemented but not adopted.</li>
       <li><b>Left out on purpose:</b> pre-biasing the core. It needs Bt off while the bias builds, and this study keeps the banks at 1.0/1.2 ms.</li>
     </ul>
   </div>

@@ -1,0 +1,1762 @@
+{
+ "measured": [
+  {
+   "shot": 55105,
+   "end_ms": 56.1,
+   "ip_before_kA": 2.61,
+   "bt_T": 0.3,
+   "q_nom": 10.38
+  },
+  {
+   "shot": 55106,
+   "end_ms": 44.2,
+   "ip_before_kA": 4.27,
+   "bt_T": 0.414,
+   "q_nom": 8.76
+  },
+  {
+   "shot": 55107,
+   "end_ms": 62.4,
+   "ip_before_kA": 6.55,
+   "bt_T": 0.264,
+   "q_nom": 3.64
+  },
+  {
+   "shot": 55110,
+   "end_ms": 49.7,
+   "ip_before_kA": 4.5,
+   "bt_T": 0.357,
+   "q_nom": 7.17
+  },
+  {
+   "shot": 55111,
+   "end_ms": 59.9,
+   "ip_before_kA": 4.72,
+   "bt_T": 0.281,
+   "q_nom": 5.38
+  },
+  {
+   "shot": 55112,
+   "end_ms": 50.3,
+   "ip_before_kA": 4.07,
+   "bt_T": 0.341,
+   "q_nom": 7.57
+  },
+  {
+   "shot": 55113,
+   "end_ms": 49.8,
+   "ip_before_kA": 4.72,
+   "bt_T": 0.358,
+   "q_nom": 6.85
+  },
+  {
+   "shot": 55114,
+   "end_ms": 59.1,
+   "ip_before_kA": 6.98,
+   "bt_T": 0.292,
+   "q_nom": 3.78
+  },
+  {
+   "shot": 55115,
+   "end_ms": 33.8,
+   "ip_before_kA": 3.77,
+   "bt_T": 0.462,
+   "q_nom": 11.07
+  },
+  {
+   "shot": 55117,
+   "end_ms": 54.3,
+   "ip_before_kA": 2.55,
+   "bt_T": 0.317,
+   "q_nom": 11.22
+  },
+  {
+   "shot": 55118,
+   "end_ms": 62.6,
+   "ip_before_kA": 6.63,
+   "bt_T": 0.267,
+   "q_nom": 3.63
+  }
+ ],
+ "measured_late_high": [
+  3,
+  11
+ ],
+ "model_late_high": [
+  69,
+  203
+ ],
+ "model_by_reason": {
+  "q(a) < 2.0": {
+   "n": 67,
+   "end_ms_p10_50_90": [
+    58.6,
+    60.0,
+    62.7
+   ],
+   "ip_before_kA_p50": 7.97,
+   "q_nom_p50": 3.09,
+   "late_high": 61
+  },
+  "position lost (column on the limiter)": {
+   "n": 42,
+   "end_ms_p10_50_90": [
+    43.8,
+    49.8,
+    52.8
+   ],
+   "ip_before_kA_p50": 3.98,
+   "q_nom_p50": 7.890000000000001,
+   "late_high": 0
+  },
+  "quench as the core saturates (flux exhausted)": {
+   "n": 87,
+   "end_ms_p10_50_90": [
+    50.0,
+    57.3,
+    63.1
+   ],
+   "ip_before_kA_p50": 4.33,
+   "q_nom_p50": 6.16,
+   "late_high": 8
+  },
+  "MHD disruption (random)": {
+   "n": 7,
+   "end_ms_p10_50_90": [
+    17.2,
+    21.6,
+    54.6
+   ],
+   "ip_before_kA_p50": 5.16,
+   "q_nom_p50": 5.76,
+   "late_high": 0
+  }
+ },
+ "note": "late, high-current end: >= 57.0 ms from >= 6.0 kA (1 ms before the end)",
+ "model_rows": [
+  {
+   "end_ms": 61.3,
+   "ip_before_kA": 7.15,
+   "bt_T": 0.268,
+   "q_nom": 3.39,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 14.0
+  },
+  {
+   "end_ms": 61.6,
+   "ip_before_kA": 7.02,
+   "bt_T": 0.272,
+   "q_nom": 3.49,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 15.4
+  },
+  {
+   "end_ms": 51.8,
+   "ip_before_kA": 3.89,
+   "bt_T": 0.328,
+   "q_nom": 7.62,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.1
+  },
+  {
+   "end_ms": 49.9,
+   "ip_before_kA": 7.32,
+   "bt_T": 0.342,
+   "q_nom": 4.22,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -16.4
+  },
+  {
+   "end_ms": 60.6,
+   "ip_before_kA": 6.37,
+   "bt_T": 0.27,
+   "q_nom": 3.83,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 8.1
+  },
+  {
+   "end_ms": 55.7,
+   "ip_before_kA": 3.65,
+   "bt_T": 0.309,
+   "q_nom": 7.65,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -25.4
+  },
+  {
+   "end_ms": 58.6,
+   "ip_before_kA": 9.17,
+   "bt_T": 0.275,
+   "q_nom": 2.71,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 5.1
+  },
+  {
+   "end_ms": 52.6,
+   "ip_before_kA": 3.51,
+   "bt_T": 0.332,
+   "q_nom": 8.54,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 59.2,
+   "ip_before_kA": 8.51,
+   "bt_T": 0.281,
+   "q_nom": 2.98,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.9
+  },
+  {
+   "end_ms": 60.7,
+   "ip_before_kA": 7.58,
+   "bt_T": 0.267,
+   "q_nom": 3.19,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 11.3
+  },
+  {
+   "end_ms": 58.6,
+   "ip_before_kA": 3.84,
+   "bt_T": 0.275,
+   "q_nom": 6.47,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -14.4
+  },
+  {
+   "end_ms": 59.0,
+   "ip_before_kA": 8.74,
+   "bt_T": 0.283,
+   "q_nom": 2.92,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.1
+  },
+  {
+   "end_ms": 60.6,
+   "ip_before_kA": 7.55,
+   "bt_T": 0.268,
+   "q_nom": 3.2,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 11.6
+  },
+  {
+   "end_ms": 43.8,
+   "ip_before_kA": 4.06,
+   "bt_T": 0.389,
+   "q_nom": 8.67,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.1
+  },
+  {
+   "end_ms": 63.7,
+   "ip_before_kA": 5.52,
+   "bt_T": 0.244,
+   "q_nom": 3.99,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 19.7
+  },
+  {
+   "end_ms": 58.9,
+   "ip_before_kA": 8.82,
+   "bt_T": 0.28,
+   "q_nom": 2.87,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.3
+  },
+  {
+   "end_ms": 54.5,
+   "ip_before_kA": 3.13,
+   "bt_T": 0.295,
+   "q_nom": 8.51,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -37.1
+  },
+  {
+   "end_ms": 60.5,
+   "ip_before_kA": 7.6,
+   "bt_T": 0.265,
+   "q_nom": 3.15,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.8
+  },
+  {
+   "end_ms": 49.4,
+   "ip_before_kA": 4.02,
+   "bt_T": 0.352,
+   "q_nom": 7.92,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.5
+  },
+  {
+   "end_ms": 47.2,
+   "ip_before_kA": 4.02,
+   "bt_T": 0.362,
+   "q_nom": 8.12,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.6
+  },
+  {
+   "end_ms": 49.7,
+   "ip_before_kA": 4.07,
+   "bt_T": 0.338,
+   "q_nom": 7.51,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.5
+  },
+  {
+   "end_ms": 49.8,
+   "ip_before_kA": 3.98,
+   "bt_T": 0.354,
+   "q_nom": 8.04,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -33.9
+  },
+  {
+   "end_ms": 60.0,
+   "ip_before_kA": 6.82,
+   "bt_T": 0.277,
+   "q_nom": 3.67,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 7.7
+  },
+  {
+   "end_ms": 46.0,
+   "ip_before_kA": 3.95,
+   "bt_T": 0.38,
+   "q_nom": 8.68,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.0
+  },
+  {
+   "end_ms": 62.0,
+   "ip_before_kA": 6.62,
+   "bt_T": 0.255,
+   "q_nom": 3.48,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 14.6
+  },
+  {
+   "end_ms": 58.0,
+   "ip_before_kA": 4.82,
+   "bt_T": 0.282,
+   "q_nom": 5.28,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": -10.0
+  },
+  {
+   "end_ms": 59.7,
+   "ip_before_kA": 8.12,
+   "bt_T": 0.268,
+   "q_nom": 2.98,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.5
+  },
+  {
+   "end_ms": 46.9,
+   "ip_before_kA": 4.23,
+   "bt_T": 0.349,
+   "q_nom": 7.46,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -37.2
+  },
+  {
+   "end_ms": 65.1,
+   "ip_before_kA": 2.7,
+   "bt_T": 0.232,
+   "q_nom": 7.76,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 18.3
+  },
+  {
+   "end_ms": 50.8,
+   "ip_before_kA": 4.07,
+   "bt_T": 0.333,
+   "q_nom": 7.38,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.6
+  },
+  {
+   "end_ms": 61.4,
+   "ip_before_kA": 6.01,
+   "bt_T": 0.264,
+   "q_nom": 3.97,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 10.3
+  },
+  {
+   "end_ms": 63.6,
+   "ip_before_kA": 5.64,
+   "bt_T": 0.247,
+   "q_nom": 3.96,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 19.6
+  },
+  {
+   "end_ms": 56.2,
+   "ip_before_kA": 7.56,
+   "bt_T": 0.301,
+   "q_nom": 3.6,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -2.9
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 8.27,
+   "bt_T": 0.27,
+   "q_nom": 2.95,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.1
+  },
+  {
+   "end_ms": 55.4,
+   "ip_before_kA": 5.87,
+   "bt_T": 0.303,
+   "q_nom": 4.66,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -13.2
+  },
+  {
+   "end_ms": 54.8,
+   "ip_before_kA": 3.82,
+   "bt_T": 0.309,
+   "q_nom": 7.29,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -28.2
+  },
+  {
+   "end_ms": 62.5,
+   "ip_before_kA": 4.93,
+   "bt_T": 0.259,
+   "q_nom": 4.75,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 12.1
+  },
+  {
+   "end_ms": 45.2,
+   "ip_before_kA": 3.96,
+   "bt_T": 0.385,
+   "q_nom": 8.78,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.2
+  },
+  {
+   "end_ms": 59.9,
+   "ip_before_kA": 7.97,
+   "bt_T": 0.265,
+   "q_nom": 3.0,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.8
+  },
+  {
+   "end_ms": 60.6,
+   "ip_before_kA": 4.66,
+   "bt_T": 0.265,
+   "q_nom": 5.13,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 0.3
+  },
+  {
+   "end_ms": 57.6,
+   "ip_before_kA": 5.82,
+   "bt_T": 0.293,
+   "q_nom": 4.55,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -5.0
+  },
+  {
+   "end_ms": 51.7,
+   "ip_before_kA": 3.86,
+   "bt_T": 0.333,
+   "q_nom": 7.79,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.7
+  },
+  {
+   "end_ms": 51.2,
+   "ip_before_kA": 7.26,
+   "bt_T": 0.332,
+   "q_nom": 4.13,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -16.4
+  },
+  {
+   "end_ms": 62.0,
+   "ip_before_kA": 6.01,
+   "bt_T": 0.258,
+   "q_nom": 3.87,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 12.8
+  },
+  {
+   "end_ms": 52.3,
+   "ip_before_kA": 3.8,
+   "bt_T": 0.317,
+   "q_nom": 7.52,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -37.1
+  },
+  {
+   "end_ms": 49.4,
+   "ip_before_kA": 4.04,
+   "bt_T": 0.348,
+   "q_nom": 7.77,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.9
+  },
+  {
+   "end_ms": 45.3,
+   "ip_before_kA": 5.94,
+   "bt_T": 0.37,
+   "q_nom": 5.62,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -25.2
+  },
+  {
+   "end_ms": 57.7,
+   "ip_before_kA": 3.38,
+   "bt_T": 0.281,
+   "q_nom": 7.49,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -21.8
+  },
+  {
+   "end_ms": 49.0,
+   "ip_before_kA": 4.06,
+   "bt_T": 0.352,
+   "q_nom": 7.83,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.8
+  },
+  {
+   "end_ms": 60.9,
+   "ip_before_kA": 7.39,
+   "bt_T": 0.271,
+   "q_nom": 3.32,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 13.1
+  },
+  {
+   "end_ms": 58.1,
+   "ip_before_kA": 7.71,
+   "bt_T": 0.283,
+   "q_nom": 3.32,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 2.5
+  },
+  {
+   "end_ms": 58.0,
+   "ip_before_kA": 2.47,
+   "bt_T": 0.29,
+   "q_nom": 10.59,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -27.2
+  },
+  {
+   "end_ms": 56.8,
+   "ip_before_kA": 2.81,
+   "bt_T": 0.304,
+   "q_nom": 9.79,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -27.8
+  },
+  {
+   "end_ms": 63.6,
+   "ip_before_kA": 5.61,
+   "bt_T": 0.247,
+   "q_nom": 3.98,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 19.7
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 2.34,
+   "bt_T": 0.285,
+   "q_nom": 11.0,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -20.9
+  },
+  {
+   "end_ms": 47.4,
+   "ip_before_kA": 3.95,
+   "bt_T": 0.369,
+   "q_nom": 8.42,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.6
+  },
+  {
+   "end_ms": 58.2,
+   "ip_before_kA": 9.6,
+   "bt_T": 0.281,
+   "q_nom": 2.64,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 4.3
+  },
+  {
+   "end_ms": 58.9,
+   "ip_before_kA": 8.86,
+   "bt_T": 0.277,
+   "q_nom": 2.82,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 6.5
+  },
+  {
+   "end_ms": 63.9,
+   "ip_before_kA": 4.33,
+   "bt_T": 0.243,
+   "q_nom": 5.07,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 16.5
+  },
+  {
+   "end_ms": 56.6,
+   "ip_before_kA": 5.88,
+   "bt_T": 0.296,
+   "q_nom": 4.54,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -8.6
+  },
+  {
+   "end_ms": 58.7,
+   "ip_before_kA": 4.84,
+   "bt_T": 0.282,
+   "q_nom": 5.27,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -6.5
+  },
+  {
+   "end_ms": 45.4,
+   "ip_before_kA": 3.95,
+   "bt_T": 0.387,
+   "q_nom": 8.84,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.9
+  },
+  {
+   "end_ms": 61.3,
+   "ip_before_kA": 7.16,
+   "bt_T": 0.269,
+   "q_nom": 3.39,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 14.0
+  },
+  {
+   "end_ms": 60.0,
+   "ip_before_kA": 8.02,
+   "bt_T": 0.272,
+   "q_nom": 3.06,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 9.8
+  },
+  {
+   "end_ms": 61.9,
+   "ip_before_kA": 6.5,
+   "bt_T": 0.262,
+   "q_nom": 3.64,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 14.7
+  },
+  {
+   "end_ms": 61.9,
+   "ip_before_kA": 3.0,
+   "bt_T": 0.262,
+   "q_nom": 7.88,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -3.0
+  },
+  {
+   "end_ms": 47.4,
+   "ip_before_kA": 4.0,
+   "bt_T": 0.366,
+   "q_nom": 8.26,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.0
+  },
+  {
+   "end_ms": 51.2,
+   "ip_before_kA": 3.99,
+   "bt_T": 0.334,
+   "q_nom": 7.55,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.6
+  },
+  {
+   "end_ms": 42.1,
+   "ip_before_kA": 4.11,
+   "bt_T": 0.388,
+   "q_nom": 8.53,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -37.3
+  },
+  {
+   "end_ms": 57.3,
+   "ip_before_kA": 4.94,
+   "bt_T": 0.291,
+   "q_nom": 5.31,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -11.1
+  },
+  {
+   "end_ms": 56.3,
+   "ip_before_kA": 2.7,
+   "bt_T": 0.299,
+   "q_nom": 10.01,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -32.2
+  },
+  {
+   "end_ms": 64.2,
+   "ip_before_kA": 4.37,
+   "bt_T": 0.246,
+   "q_nom": 5.09,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 20.0
+  },
+  {
+   "end_ms": 61.8,
+   "ip_before_kA": 6.89,
+   "bt_T": 0.265,
+   "q_nom": 3.48,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 15.0
+  },
+  {
+   "end_ms": 56.9,
+   "ip_before_kA": 4.26,
+   "bt_T": 0.298,
+   "q_nom": 6.32,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -17.2
+  },
+  {
+   "end_ms": 61.8,
+   "ip_before_kA": 6.76,
+   "bt_T": 0.258,
+   "q_nom": 3.44,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 14.3
+  },
+  {
+   "end_ms": 58.0,
+   "ip_before_kA": 3.58,
+   "bt_T": 0.285,
+   "q_nom": 7.2,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -18.8
+  },
+  {
+   "end_ms": 47.6,
+   "ip_before_kA": 4.5,
+   "bt_T": 0.36,
+   "q_nom": 7.22,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -32.7
+  },
+  {
+   "end_ms": 58.9,
+   "ip_before_kA": 8.75,
+   "bt_T": 0.284,
+   "q_nom": 2.93,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.3
+  },
+  {
+   "end_ms": 48.8,
+   "ip_before_kA": 4.06,
+   "bt_T": 0.353,
+   "q_nom": 7.86,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.0
+  },
+  {
+   "end_ms": 57.7,
+   "ip_before_kA": 10.06,
+   "bt_T": 0.293,
+   "q_nom": 2.63,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 4.4
+  },
+  {
+   "end_ms": 58.5,
+   "ip_before_kA": 9.21,
+   "bt_T": 0.284,
+   "q_nom": 2.78,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 6.2
+  },
+  {
+   "end_ms": 54.0,
+   "ip_before_kA": 4.11,
+   "bt_T": 0.306,
+   "q_nom": 6.72,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -29.6
+  },
+  {
+   "end_ms": 53.0,
+   "ip_before_kA": 4.29,
+   "bt_T": 0.314,
+   "q_nom": 6.62,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -30.6
+  },
+  {
+   "end_ms": 53.0,
+   "ip_before_kA": 3.96,
+   "bt_T": 0.312,
+   "q_nom": 7.11,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -33.9
+  },
+  {
+   "end_ms": 59.0,
+   "ip_before_kA": 8.77,
+   "bt_T": 0.276,
+   "q_nom": 2.84,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 6.9
+  },
+  {
+   "end_ms": 51.8,
+   "ip_before_kA": 4.03,
+   "bt_T": 0.329,
+   "q_nom": 7.36,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -34.9
+  },
+  {
+   "end_ms": 49.9,
+   "ip_before_kA": 4.2,
+   "bt_T": 0.338,
+   "q_nom": 7.28,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 58.6,
+   "ip_before_kA": 9.0,
+   "bt_T": 0.287,
+   "q_nom": 2.87,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.6
+  },
+  {
+   "end_ms": 61.0,
+   "ip_before_kA": 7.31,
+   "bt_T": 0.265,
+   "q_nom": 3.27,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 12.3
+  },
+  {
+   "end_ms": 56.0,
+   "ip_before_kA": 6.52,
+   "bt_T": 0.296,
+   "q_nom": 4.11,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -8.5
+  },
+  {
+   "end_ms": 59.5,
+   "ip_before_kA": 4.1,
+   "bt_T": 0.273,
+   "q_nom": 6.01,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -8.1
+  },
+  {
+   "end_ms": 58.5,
+   "ip_before_kA": 9.15,
+   "bt_T": 0.284,
+   "q_nom": 2.8,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 6.5
+  },
+  {
+   "end_ms": 57.8,
+   "ip_before_kA": 5.03,
+   "bt_T": 0.284,
+   "q_nom": 5.11,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -9.4
+  },
+  {
+   "end_ms": 59.4,
+   "ip_before_kA": 8.45,
+   "bt_T": 0.285,
+   "q_nom": 3.04,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 9.9
+  },
+  {
+   "end_ms": 56.0,
+   "ip_before_kA": 3.23,
+   "bt_T": 0.296,
+   "q_nom": 8.27,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -29.1
+  },
+  {
+   "end_ms": 64.0,
+   "ip_before_kA": 5.37,
+   "bt_T": 0.248,
+   "q_nom": 4.17,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 21.6
+  },
+  {
+   "end_ms": 47.4,
+   "ip_before_kA": 4.05,
+   "bt_T": 0.365,
+   "q_nom": 8.15,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 59.8,
+   "ip_before_kA": 8.18,
+   "bt_T": 0.28,
+   "q_nom": 3.09,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.4
+  },
+  {
+   "end_ms": 43.6,
+   "ip_before_kA": 3.92,
+   "bt_T": 0.398,
+   "q_nom": 9.15,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.4
+  },
+  {
+   "end_ms": 62.5,
+   "ip_before_kA": 6.51,
+   "bt_T": 0.271,
+   "q_nom": 3.75,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 18.4
+  },
+  {
+   "end_ms": 59.9,
+   "ip_before_kA": 3.96,
+   "bt_T": 0.285,
+   "q_nom": 6.49,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -5.0
+  },
+  {
+   "end_ms": 57.9,
+   "ip_before_kA": 3.88,
+   "bt_T": 0.283,
+   "q_nom": 6.58,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -16.9
+  },
+  {
+   "end_ms": 50.5,
+   "ip_before_kA": 4.07,
+   "bt_T": 0.338,
+   "q_nom": 7.49,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 51.3,
+   "ip_before_kA": 3.94,
+   "bt_T": 0.34,
+   "q_nom": 7.78,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 54.0,
+   "ip_before_kA": 3.3,
+   "bt_T": 0.314,
+   "q_nom": 8.59,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.8
+  },
+  {
+   "end_ms": 40.7,
+   "ip_before_kA": 8.28,
+   "bt_T": 0.436,
+   "q_nom": 4.76,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": -12.1
+  },
+  {
+   "end_ms": 62.2,
+   "ip_before_kA": 6.62,
+   "bt_T": 0.269,
+   "q_nom": 3.67,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 17.4
+  },
+  {
+   "end_ms": 51.5,
+   "ip_before_kA": 3.97,
+   "bt_T": 0.327,
+   "q_nom": 7.43,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.3
+  },
+  {
+   "end_ms": 51.0,
+   "ip_before_kA": 3.98,
+   "bt_T": 0.339,
+   "q_nom": 7.69,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.1
+  },
+  {
+   "end_ms": 18.4,
+   "ip_before_kA": 5.16,
+   "bt_T": 0.366,
+   "q_nom": 6.4,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": 18.2
+  },
+  {
+   "end_ms": 52.4,
+   "ip_before_kA": 5.69,
+   "bt_T": 0.33,
+   "q_nom": 5.23,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": -21.3
+  },
+  {
+   "end_ms": 60.4,
+   "ip_before_kA": 7.72,
+   "bt_T": 0.262,
+   "q_nom": 3.06,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 9.6
+  },
+  {
+   "end_ms": 54.1,
+   "ip_before_kA": 5.73,
+   "bt_T": 0.309,
+   "q_nom": 4.86,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -17.7
+  },
+  {
+   "end_ms": 56.6,
+   "ip_before_kA": 2.38,
+   "bt_T": 0.296,
+   "q_nom": 11.2,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -33.5
+  },
+  {
+   "end_ms": 64.2,
+   "ip_before_kA": 4.27,
+   "bt_T": 0.242,
+   "q_nom": 5.12,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 18.9
+  },
+  {
+   "end_ms": 64.3,
+   "ip_before_kA": 3.88,
+   "bt_T": 0.246,
+   "q_nom": 5.73,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 18.3
+  },
+  {
+   "end_ms": 64.1,
+   "ip_before_kA": 3.85,
+   "bt_T": 0.248,
+   "q_nom": 5.83,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 17.0
+  },
+  {
+   "end_ms": 59.0,
+   "ip_before_kA": 4.49,
+   "bt_T": 0.273,
+   "q_nom": 5.48,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -8.6
+  },
+  {
+   "end_ms": 58.1,
+   "ip_before_kA": 9.58,
+   "bt_T": 0.288,
+   "q_nom": 2.72,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 5.4
+  },
+  {
+   "end_ms": 44.1,
+   "ip_before_kA": 4.07,
+   "bt_T": 0.387,
+   "q_nom": 8.59,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.2
+  },
+  {
+   "end_ms": 52.8,
+   "ip_before_kA": 3.63,
+   "bt_T": 0.312,
+   "q_nom": 7.77,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -36.6
+  },
+  {
+   "end_ms": 58.9,
+   "ip_before_kA": 8.75,
+   "bt_T": 0.281,
+   "q_nom": 2.9,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.8
+  },
+  {
+   "end_ms": 59.8,
+   "ip_before_kA": 8.12,
+   "bt_T": 0.262,
+   "q_nom": 2.92,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.6
+  },
+  {
+   "end_ms": 52.5,
+   "ip_before_kA": 3.81,
+   "bt_T": 0.313,
+   "q_nom": 7.41,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -37.5
+  },
+  {
+   "end_ms": 54.8,
+   "ip_before_kA": 3.78,
+   "bt_T": 0.311,
+   "q_nom": 7.44,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -28.8
+  },
+  {
+   "end_ms": 60.7,
+   "ip_before_kA": 7.51,
+   "bt_T": 0.265,
+   "q_nom": 3.19,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 11.4
+  },
+  {
+   "end_ms": 64.8,
+   "ip_before_kA": 4.88,
+   "bt_T": 0.25,
+   "q_nom": 4.63,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 25.7
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 3.29,
+   "bt_T": 0.275,
+   "q_nom": 7.55,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -13.3
+  },
+  {
+   "end_ms": 59.8,
+   "ip_before_kA": 8.12,
+   "bt_T": 0.27,
+   "q_nom": 3.0,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.9
+  },
+  {
+   "end_ms": 49.0,
+   "ip_before_kA": 4.23,
+   "bt_T": 0.345,
+   "q_nom": 7.35,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -33.8
+  },
+  {
+   "end_ms": 56.0,
+   "ip_before_kA": 3.08,
+   "bt_T": 0.29,
+   "q_nom": 8.5,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -31.3
+  },
+  {
+   "end_ms": 52.9,
+   "ip_before_kA": 4.34,
+   "bt_T": 0.329,
+   "q_nom": 6.85,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -29.0
+  },
+  {
+   "end_ms": 59.7,
+   "ip_before_kA": 8.15,
+   "bt_T": 0.27,
+   "q_nom": 3.0,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.9
+  },
+  {
+   "end_ms": 50.8,
+   "ip_before_kA": 4.01,
+   "bt_T": 0.338,
+   "q_nom": 7.61,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.0
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 8.26,
+   "bt_T": 0.275,
+   "q_nom": 3.0,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 9.0
+  },
+  {
+   "end_ms": 57.6,
+   "ip_before_kA": 5.36,
+   "bt_T": 0.283,
+   "q_nom": 4.77,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -8.2
+  },
+  {
+   "end_ms": 60.1,
+   "ip_before_kA": 2.76,
+   "bt_T": 0.262,
+   "q_nom": 8.59,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -15.9
+  },
+  {
+   "end_ms": 61.1,
+   "ip_before_kA": 7.27,
+   "bt_T": 0.265,
+   "q_nom": 3.3,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 12.7
+  },
+  {
+   "end_ms": 43.7,
+   "ip_before_kA": 3.98,
+   "bt_T": 0.407,
+   "q_nom": 9.24,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -34.5
+  },
+  {
+   "end_ms": 60.1,
+   "ip_before_kA": 5.43,
+   "bt_T": 0.266,
+   "q_nom": 4.43,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 1.5
+  },
+  {
+   "end_ms": 58.6,
+   "ip_before_kA": 9.02,
+   "bt_T": 0.284,
+   "q_nom": 2.85,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.2
+  },
+  {
+   "end_ms": 59.5,
+   "ip_before_kA": 8.31,
+   "bt_T": 0.274,
+   "q_nom": 2.98,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.8
+  },
+  {
+   "end_ms": 63.4,
+   "ip_before_kA": 4.78,
+   "bt_T": 0.246,
+   "q_nom": 4.64,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 15.5
+  },
+  {
+   "end_ms": 59.9,
+   "ip_before_kA": 8.03,
+   "bt_T": 0.275,
+   "q_nom": 3.09,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.3
+  },
+  {
+   "end_ms": 59.4,
+   "ip_before_kA": 8.36,
+   "bt_T": 0.274,
+   "q_nom": 2.96,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.5
+  },
+  {
+   "end_ms": 48.5,
+   "ip_before_kA": 4.96,
+   "bt_T": 0.355,
+   "q_nom": 6.47,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -28.3
+  },
+  {
+   "end_ms": 64.6,
+   "ip_before_kA": 4.69,
+   "bt_T": 0.244,
+   "q_nom": 4.7,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 22.9
+  },
+  {
+   "end_ms": 58.7,
+   "ip_before_kA": 4.74,
+   "bt_T": 0.281,
+   "q_nom": 5.36,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -6.5
+  },
+  {
+   "end_ms": 62.9,
+   "ip_before_kA": 3.34,
+   "bt_T": 0.245,
+   "q_nom": 6.62,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 4.5
+  },
+  {
+   "end_ms": 60.1,
+   "ip_before_kA": 6.57,
+   "bt_T": 0.27,
+   "q_nom": 3.71,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 6.8
+  },
+  {
+   "end_ms": 47.1,
+   "ip_before_kA": 4.14,
+   "bt_T": 0.358,
+   "q_nom": 7.82,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.1
+  },
+  {
+   "end_ms": 57.3,
+   "ip_before_kA": 2.77,
+   "bt_T": 0.284,
+   "q_nom": 9.25,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -29.7
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 8.31,
+   "bt_T": 0.288,
+   "q_nom": 3.13,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 11.1
+  },
+  {
+   "end_ms": 58.7,
+   "ip_before_kA": 8.91,
+   "bt_T": 0.286,
+   "q_nom": 2.89,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 7.8
+  },
+  {
+   "end_ms": 48.4,
+   "ip_before_kA": 4.1,
+   "bt_T": 0.342,
+   "q_nom": 7.53,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -36.5
+  },
+  {
+   "end_ms": 63.3,
+   "ip_before_kA": 5.78,
+   "bt_T": 0.245,
+   "q_nom": 3.83,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 18.1
+  },
+  {
+   "end_ms": 56.3,
+   "ip_before_kA": 2.81,
+   "bt_T": 0.294,
+   "q_nom": 9.43,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -32.4
+  },
+  {
+   "end_ms": 62.7,
+   "ip_before_kA": 5.18,
+   "bt_T": 0.245,
+   "q_nom": 4.27,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 12.5
+  },
+  {
+   "end_ms": 59.1,
+   "ip_before_kA": 8.79,
+   "bt_T": 0.269,
+   "q_nom": 2.76,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 5.6
+  },
+  {
+   "end_ms": 15.3,
+   "ip_before_kA": 4.65,
+   "bt_T": 0.318,
+   "q_nom": 6.17,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": 19.6
+  },
+  {
+   "end_ms": 57.6,
+   "ip_before_kA": 9.86,
+   "bt_T": 0.301,
+   "q_nom": 2.76,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 6.3
+  },
+  {
+   "end_ms": 59.6,
+   "ip_before_kA": 4.33,
+   "bt_T": 0.276,
+   "q_nom": 5.76,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -5.9
+  },
+  {
+   "end_ms": 51.0,
+   "ip_before_kA": 4.18,
+   "bt_T": 0.338,
+   "q_nom": 7.29,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -33.0
+  },
+  {
+   "end_ms": 61.0,
+   "ip_before_kA": 7.37,
+   "bt_T": 0.274,
+   "q_nom": 3.35,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 13.7
+  },
+  {
+   "end_ms": 62.4,
+   "ip_before_kA": 4.32,
+   "bt_T": 0.255,
+   "q_nom": 5.34,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 8.4
+  },
+  {
+   "end_ms": 53.5,
+   "ip_before_kA": 4.57,
+   "bt_T": 0.311,
+   "q_nom": 6.16,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -27.1
+  },
+  {
+   "end_ms": 51.0,
+   "ip_before_kA": 4.66,
+   "bt_T": 0.332,
+   "q_nom": 6.45,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -30.7
+  },
+  {
+   "end_ms": 48.6,
+   "ip_before_kA": 4.27,
+   "bt_T": 0.356,
+   "q_nom": 7.54,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -33.0
+  },
+  {
+   "end_ms": 59.3,
+   "ip_before_kA": 8.51,
+   "bt_T": 0.281,
+   "q_nom": 2.98,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 8.9
+  },
+  {
+   "end_ms": 61.4,
+   "ip_before_kA": 7.04,
+   "bt_T": 0.256,
+   "q_nom": 3.28,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 12.2
+  },
+  {
+   "end_ms": 60.0,
+   "ip_before_kA": 7.95,
+   "bt_T": 0.272,
+   "q_nom": 3.09,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.2
+  },
+  {
+   "end_ms": 43.2,
+   "ip_before_kA": 3.95,
+   "bt_T": 0.397,
+   "q_nom": 9.08,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.8
+  },
+  {
+   "end_ms": 54.8,
+   "ip_before_kA": 8.12,
+   "bt_T": 0.306,
+   "q_nom": 3.41,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -6.7
+  },
+  {
+   "end_ms": 56.0,
+   "ip_before_kA": 3.55,
+   "bt_T": 0.294,
+   "q_nom": 7.47,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -26.7
+  },
+  {
+   "end_ms": 60.4,
+   "ip_before_kA": 7.72,
+   "bt_T": 0.268,
+   "q_nom": 3.14,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.8
+  },
+  {
+   "end_ms": 50.8,
+   "ip_before_kA": 4.4,
+   "bt_T": 0.346,
+   "q_nom": 7.11,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -31.5
+  },
+  {
+   "end_ms": 60.4,
+   "ip_before_kA": 7.68,
+   "bt_T": 0.263,
+   "q_nom": 3.1,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.0
+  },
+  {
+   "end_ms": 51.1,
+   "ip_before_kA": 3.94,
+   "bt_T": 0.336,
+   "q_nom": 7.69,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.3
+  },
+  {
+   "end_ms": 53.4,
+   "ip_before_kA": 6.19,
+   "bt_T": 0.327,
+   "q_nom": 4.77,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -15.9
+  },
+  {
+   "end_ms": 21.6,
+   "ip_before_kA": 6.24,
+   "bt_T": 0.398,
+   "q_nom": 5.76,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": 13.1
+  },
+  {
+   "end_ms": 59.4,
+   "ip_before_kA": 8.39,
+   "bt_T": 0.279,
+   "q_nom": 3.0,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 9.1
+  },
+  {
+   "end_ms": 57.2,
+   "ip_before_kA": 3.17,
+   "bt_T": 0.285,
+   "q_nom": 8.11,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -24.5
+  },
+  {
+   "end_ms": 21.4,
+   "ip_before_kA": 5.08,
+   "bt_T": 0.396,
+   "q_nom": 7.05,
+   "reason": "MHD disruption (random)",
+   "r_mm_before": 12.5
+  },
+  {
+   "end_ms": 61.2,
+   "ip_before_kA": 5.5,
+   "bt_T": 0.266,
+   "q_nom": 4.37,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 7.7
+  },
+  {
+   "end_ms": 58.8,
+   "ip_before_kA": 1.9,
+   "bt_T": 0.286,
+   "q_nom": 13.6,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -30.7
+  },
+  {
+   "end_ms": 49.9,
+   "ip_before_kA": 4.05,
+   "bt_T": 0.34,
+   "q_nom": 7.58,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.2
+  },
+  {
+   "end_ms": 55.5,
+   "ip_before_kA": 3.89,
+   "bt_T": 0.298,
+   "q_nom": 6.92,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -25.6
+  },
+  {
+   "end_ms": 62.4,
+   "ip_before_kA": 6.37,
+   "bt_T": 0.253,
+   "q_nom": 3.58,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 15.7
+  },
+  {
+   "end_ms": 62.2,
+   "ip_before_kA": 6.56,
+   "bt_T": 0.262,
+   "q_nom": 3.61,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 16.5
+  },
+  {
+   "end_ms": 57.9,
+   "ip_before_kA": 2.1,
+   "bt_T": 0.283,
+   "q_nom": 12.18,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -33.3
+  },
+  {
+   "end_ms": 61.0,
+   "ip_before_kA": 7.36,
+   "bt_T": 0.268,
+   "q_nom": 3.29,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 12.7
+  },
+  {
+   "end_ms": 62.9,
+   "ip_before_kA": 6.12,
+   "bt_T": 0.254,
+   "q_nom": 3.75,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 17.7
+  },
+  {
+   "end_ms": 51.1,
+   "ip_before_kA": 3.95,
+   "bt_T": 0.338,
+   "q_nom": 7.72,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.2
+  },
+  {
+   "end_ms": 63.6,
+   "ip_before_kA": 5.11,
+   "bt_T": 0.252,
+   "q_nom": 4.46,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": 19.1
+  },
+  {
+   "end_ms": 62.6,
+   "ip_before_kA": 6.19,
+   "bt_T": 0.247,
+   "q_nom": 3.6,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 15.7
+  },
+  {
+   "end_ms": 60.0,
+   "ip_before_kA": 7.96,
+   "bt_T": 0.272,
+   "q_nom": 3.09,
+   "reason": "q(a) < 2.0",
+   "r_mm_before": 10.2
+  },
+  {
+   "end_ms": 50.0,
+   "ip_before_kA": 4.57,
+   "bt_T": 0.344,
+   "q_nom": 6.79,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -30.7
+  },
+  {
+   "end_ms": 59.2,
+   "ip_before_kA": 3.89,
+   "bt_T": 0.274,
+   "q_nom": 6.37,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -11.6
+  },
+  {
+   "end_ms": 57.1,
+   "ip_before_kA": 6.75,
+   "bt_T": 0.282,
+   "q_nom": 3.77,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -4.9
+  },
+  {
+   "end_ms": 52.8,
+   "ip_before_kA": 3.57,
+   "bt_T": 0.325,
+   "q_nom": 8.22,
+   "reason": "position lost (column on the limiter)",
+   "r_mm_before": -35.8
+  },
+  {
+   "end_ms": 53.0,
+   "ip_before_kA": 4.8,
+   "bt_T": 0.324,
+   "q_nom": 6.1,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -25.8
+  },
+  {
+   "end_ms": 46.1,
+   "ip_before_kA": 4.21,
+   "bt_T": 0.374,
+   "q_nom": 8.02,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -34.2
+  },
+  {
+   "end_ms": 46.6,
+   "ip_before_kA": 6.2,
+   "bt_T": 0.37,
+   "q_nom": 5.39,
+   "reason": "quench as the core saturates (flux exhausted)",
+   "r_mm_before": -21.3
+  }
+ ]
+}

@@ -1,0 +1,724 @@
+<meta charset="utf-8">
+<title>GOLEM Flat-Top Simulations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with full-width figure bands; small multiples on a two-column grid. Same system as "GOLEM Long-Discharge Simulations". */
+:root {
+  --bg: #f7f8f9;
+  --surface: #fcfcfb;
+  --ink: #12161b;
+  --ink-2: #4a525c;
+  --ink-3: #6f7782;
+  --rule: #d9dee4;
+  --grid: #e7eaee;
+  --accent: #1f5fae;
+  --accent-soft: #e3edf9;
+  --measured: #3a4048;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #7b5cc9;
+  --warn: #9a5b00; --warn-soft: #fbf0dc;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121519; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8d959f;
+    --rule: #2f353c; --grid: #252a30; --accent: #7fb1ee; --accent-soft: #1d2b3c; --measured: #d6dadf;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #a28be6;
+    --warn: #e9b35c; --warn-soft: #2f2617; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121519; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8d959f;
+  --rule: #2f353c; --grid: #252a30; --accent: #7fb1ee; --accent-soft: #1d2b3c; --measured: #d6dadf;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #a28be6;
+  --warn: #e9b35c; --warn-soft: #2f2617; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; margin-top: 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.12rem; margin-top: 1.8rem; }
+p { margin: 0.7rem 0; }
+.eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.08rem; color: var(--ink-2); margin-top: 0.9rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1rem; font: 0.82rem/1.4 var(--f-mono); color: var(--ink-3); }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+a { color: var(--accent); }
+
+.findings { display: grid; gap: 0.9rem; margin-top: 1.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; min-width: 0; }
+.finding .k { font: 600 1.6rem/1.1 var(--f-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.finding .t { font-weight: 600; margin-top: 0.35rem; }
+.finding p { color: var(--ink-2); font-size: 0.92rem; margin: 0.35rem 0 0; }
+
+.note { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; margin: 1.2rem 0; max-width: 72ch; }
+.note b { color: var(--warn); }
+
+.tablewrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font: 500 0.72rem/1.3 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); background: var(--bg); white-space: nowrap; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr.hl td { background: var(--accent-soft); }
+#lines-table td:nth-child(2) { min-width: 16rem; }
+#ki-table td:first-child { white-space: nowrap; }
+#wi-ki-table td:first-child, #wi-amp-table td:first-child { min-width: 16rem; }
+.wi-h { font: 600 0.95rem/1.3 var(--f-body); margin: 1.6rem 0 0.2rem; }
+#wf-table td { font: 0.76rem/1.45 var(--f-mono); color: var(--ink-2); word-break: break-all; min-width: 9rem; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+.pill { display: inline-block; font: 500 0.72rem/1.5 var(--f-mono); padding: 0 0.45rem; border-radius: 99px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
+.sub2 { display: block; color: var(--ink-3); font-size: 0.78rem; }
+
+figure { margin: 1.4rem 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); margin-top: 0.5rem; max-width: 80ch; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+@media (max-width: 960px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+.panel { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.8rem 0.4rem; position: relative; }
+.panel h4 { margin: 0 0 0.2rem; font: 600 0.86rem/1.3 var(--f-body); }
+.panel .sub { font: 0.74rem/1.3 var(--f-mono); color: var(--ink-3); }
+.chart { width: 100%; display: block; }
+.chart text { fill: var(--ink-3); font: 11px var(--f-mono); }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .xh { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .vmark { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: 0.6rem 0 0.2rem; font-size: 0.84rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend i { width: 18px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; }
+.legend i.dash { border-top-style: dashed; }
+.legend i.band { height: 10px; border: 0; background: currentColor; opacity: 0.25; border-radius: 2px; }
+.legend i.dot { width: 9px; height: 9px; border: 0; border-radius: 50%; background: currentColor; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.6rem; font: 0.75rem/1.45 var(--f-mono); color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,0.12); z-index: 5; white-space: nowrap; }
+.tip .sw { width: 9px; height: 9px; margin-right: 6px; vertical-align: -1px; }
+
+.heat text { font: 11px var(--f-mono); }
+.heat .lab { fill: var(--ink-2); }
+.range text { fill: var(--ink-2); font: 13px var(--f-body); }
+.range .tick { fill: var(--ink-3); font: 11px var(--f-mono); }
+
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmd { position: relative; margin: 0.5rem 0 1rem; }
+.cmd pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.8rem; padding-right: 4.5rem; overflow-x: auto; font: 0.76rem/1.5 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; word-break: break-all; }
+.cmd button { position: absolute; top: 6px; right: 6px; font: 500 0.72rem var(--f-mono); background: var(--bg); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 4px; padding: 0.15rem 0.5rem; cursor: pointer; }
+.steps { display: grid; gap: 1rem; margin-top: 1rem; }
+.step { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.step .tag { font: 600 0.95rem/1 var(--f-display); color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.45rem 0; text-align: center; }
+.step h3 { margin: 0; font-size: 1.02rem; }
+.step p { margin: 0.3rem 0; color: var(--ink-2); font-size: 0.93rem; }
+.kv { font: 0.8rem/1.4 var(--f-mono); color: var(--ink-3); }
+ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25rem 0; }
+.loading { color: var(--ink-3); font: 0.85rem var(--f-mono); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="page">
+  <header class="col">
+    <div class="eyebrow">GOLEM tokamak · real_time_pid · discharge model</div>
+    <h1>GOLEM Flat-Top Simulations</h1>
+    <p class="lede">How close can GOLEM's plasma current come to a trapezoid, with a straight ramp up, a flat top and a straight ramp down, while the Bt and Ecd banks fire at the usual 1.0 and 1.2 ms? Every line runs on bitstream 1.3.0. <b>The aim is the straightest possible flat top</b>; the ramps come second and length was not a goal. The model is the refit of 1 December, in which the day's wall state and the flux quench decide most of the answer.</p>
+    <div class="meta"><span>1 Dec 2026</span><span>bitstream 1.3.0</span><span>model: 0D, round-3 constants (golem_model/build_flattop.py)</span><span>775/320 V · 12 mPa H₂</span></div>
+  </header>
+
+  <section class="findings" aria-label="Main findings">
+    <div class="finding"><div class="k">6.6 kA</div><div class="t">T6: higher than T2, and as straight</div><p>6.6 kA from 23 to 32 ms on a median wall, with a robust feed-forward and Kp −4096: 0.6 % p-p as designed. Shot-to-shot changes bend it by 1.8 % on average and 2.1 % at worst, doubled changes by 3.8 %. T2 (6.3 kA, 22–32 ms) gives 1.8 %, 2.5 % and 5.0 %.</p></div>
+    <div class="finding"><div class="k">Keep the margin</div><div class="t">The coil's spare range belongs to the PID</div><p>In the nominal run the coil reaches 150 A only in the ramp down, but a shot-to-shot change uses that range. Spent on a longer flat top, each extra millisecond after 32 ms adds about half a point of bend. Spent on height, with the ramp ending a millisecond later, it gives T6.</p></div>
+    <div class="finding"><div class="k">0.8 %</div><div class="t">With a second AE Techron and Ki −1</div><p>With 300 A and Ki −1, shot-to-shot changes bend the flat top by 0.8 % on average (1.1 % at worst); doubled changes by 1.8 %. Ki only helps with the extra range. At 150 A it makes the flat top worse, and a finer Ki step changes nothing.</p></div>
+    <div class="finding"><div class="k">7.2 / 9.5 kA</div><div class="t">The day's wall sets the level</div><p>The same request plateaus at 7.2 kA on a median wall and at 9.5 kA on Session 4812's wall. Fire N0 first and refit the trapezoid to it. The setpoint must include the chamber current, 0.4 kA in the flat top.</p></div>
+  </section>
+
+  <h2 id="natural">The shape GOLEM makes on its own</h2>
+  <div class="col">
+    <p>#55094 and #55118 already come close. Both ran the November recipe: #55094's position waveforms plus an open-loop Rigol waveform, which in the refitted model drives the AE Techron to about 300 A of braking. The current rises almost linearly to about 21 ms and stays within ±2 % from 25 to 45 ms. Then it sags to 6.4 kA, and the shot ends abruptly at 59 ms from 6.6 kA. #55105, the same recipe in the same Session, comes down by itself from about 40 ms instead.</p>
+  </div>
+  <figure>
+    <div class="panel"><h4>Plasma current, measured</h4><div class="sub">kA · dashed: the model's run of the same recipe on Session 4812's wall</div><svg id="meas" class="chart" role="img" aria-label="Measured plasma current of four reference shots with the model run"></svg></div>
+    <div class="legend" id="meas-legend"></div>
+    <figcaption>On the wall of the repeat set, the model runs 0.8–0.9 kA below #55118 on the plateau and quenches at 58 ms, 4.5 ms before it.</figcaption>
+  </figure>
+  <div class="tablewrap"><table id="meas-table"><thead><tr><th>Shot</th><th class="r">Banks reached</th><th class="r">Best trapezoid: level</th><th class="r">ramp ends</th><th class="r">flat top ends</th><th class="r">rms from it</th><th class="r">Plasma end</th><th class="r">Ip 1 ms before</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>One request, two walls</h3>
+  <div class="col"><p>Since its third refit the model gives every Session its own wall state: gas stored in the wall, confinement and impurities. These are fitted to that Session's shots. A future Session starts from the median. The difference between Sessions is larger than anything the coil can correct.</p></div>
+  <figure>
+    <div class="panel"><h4>Natural shot N0 on two walls</h4><div class="sub">kA · gains 0, only the burn-through pulse</div><svg id="walls" class="chart" role="img" aria-label="Plasma current of the natural shot on a median wall and on Session 4812's wall"></svg></div>
+    <div class="legend" id="walls-legend"></div>
+    <div class="tablewrap"><table id="walls-table"><thead><tr><th>Run</th><th class="r">Plateau</th><th class="r">at</th><th class="r">falls 3 %</th><th class="r">ends</th><th>by</th><th class="r">q min</th></tr></thead><tbody></tbody></table></div>
+  </figure>
+
+  <h2 id="authority">How much the coil can move Ip</h2>
+  <div class="col">
+    <p>The AE Techron changes the loop voltage while its current <i>changes</i>: a rising current brakes the plasma and a falling one drives it. Since the refit, the coil also moves the quench. Braking saves core flux and delays it; driving spends flux and brings it forward. Over a shot, the ±150 A of DAC A is a budget of about ±1 kA of trim.</p>
+  </div>
+  <figure>
+    <div class="grid2">
+      <div class="panel"><h4>Plasma current</h4><div class="sub">kA · 775/320 V, median wall, position held</div><svg id="auth-ip" class="chart" role="img" aria-label="Plasma current under four open-loop coil programs"></svg></div>
+      <div class="panel"><h4>AE Techron current</h4><div class="sub">A · open-loop feed-forward, gains 0</div><svg id="auth-ia" class="chart" role="img" aria-label="AE Techron current under four open-loop coil programs"></svg></div>
+    </div>
+    <div class="legend" id="auth-legend"></div>
+    <figcaption>Each run against the one without coil current:
+      <ul class="tight">
+        <li><b>Brake, 4–30 ms:</b> 0.8 kA less at 30 ms, and the quench 2 ms later (47 against 45 ms).</li>
+        <li><b>Drive, 4–20 ms:</b> 1.1 kA more at 20 ms, and the quench 2 ms earlier.</li>
+        <li><b>Brake, 40–50 ms:</b> only 0.4 kA less, because the core is already close to saturation and couples the coil weakly.</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <h2 id="reach">Which flat tops stay straight</h2>
+  <div class="col">
+    <p>For 16 targets on a median wall and 12 on Session 4812's, the feed-forward was fitted with Kp −4096 in the loop and the flat top weighted 25× the ramps. Every target ramps from breakdown (3.6 ms). In the nominal run every flat top comes out straight to about 1 % peak-to-peak; what separates them is how straight it stays when the plasma differs.</p>
+    <p>Each cell is the flat top's peak-to-peak, as a percentage of the level, averaged over four shot-to-shot-sized changes: confinement ±10 % and impurities ×0.8 / ×1.25.</p>
+  </div>
+  <figure>
+    <div class="grid2">
+      <div class="panel" style="overflow-x:auto"><h4>Median wall</h4><div class="sub">peak-to-peak % under shot-to-shot changes · darker = straighter</div><svg id="heat-median" class="chart heat" style="min-width:420px" role="img" aria-label="Heatmap of rms distance, median wall"></svg></div>
+      <div class="panel" style="overflow-x:auto"><h4>Session 4812's wall</h4><div class="sub">peak-to-peak % under shot-to-shot changes · darker = straighter</div><svg id="heat-reference" class="chart heat" style="min-width:420px" role="img" aria-label="Heatmap of rms distance, Session 4812's wall"></svg></div>
+    </div>
+    <figcaption>Rows: flat-top level. Columns: when the flat top ends (the ramp up ends at 22 or 26 ms and the ramp down lasts 14 ms). Hover a cell for its nominal and worst-case numbers.
+      <ul class="tight">
+        <li><b>The earlier the flat top ends, the straighter it stays.</b> At 6.3 kA on a median wall, the mean is 1.2 % for a flat top ending at 30 ms, 2.0 % at 32, 3.4 % at 34 and 4.4 % at 36. Near the end of the natural plateau a weaker shot runs short of flux and sags, and the coil cannot fill in by driving.</li>
+        <li><b>The level needs margin below the plateau,</b> but not too much. At 6.3–6.6 kA (0.87–0.9 × the 7.2 kA plateau) it is best. At 7.0 kA a weaker shot cannot reach the level; at 6.0 kA the coil saturates holding the current down.</li>
+        <li><b>On Session 4812's wall,</b> 8.5 kA (0.9 × its 9.5 kA plateau) is straightest. 8.0 kA leaves the coil at its limit, which makes the nominal flat top itself bend by 4 %.</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <h2 id="lines">The lines</h2>
+  <div class="col">
+    <p>T6 holds 6.6 kA from 23 to 32 ms on a median wall, the best guess for a day whose wall is not yet known. It is T2 with its spare coil range spent on height (see <a href="#headroom">Is there more in the coil?</a>). T2–T5 hold 6.3 kA from 22 to 32 ms. T2r holds 8.5 kA from 26 to 40 ms on a wall like Session 4812's. All lines use the banks and timing of #55094 (775/320 V, Bt at 1.0 ms, Ecd at 1.2 ms) and position waveforms shaped by the model to the line's own current. After the flat top the current ramps down until the flux quench ends the shot; with the flat top first, the ramps are allowed to be less exact.</p>
+    <p>The band shows the 10th to 90th percentile of 40 Monte Carlo copies. Only copies that completed the flat top count; <a href="#spread">Level from shot to shot</a> says why the band is wide.</p>
+  </div>
+  <div class="legend"><span style="color:var(--ink-3)"><i class="dash"></i><span style="color:var(--ink-2)">target trapezoid</span></span><span style="color:var(--ink-3)"><i class="band"></i><span style="color:var(--ink-2)">Monte Carlo p10–p90</span></span></div>
+  <div class="grid3" id="ip-grid"></div>
+  <div class="tablewrap"><table id="lines-table"><thead><tr><th>Line</th><th>What</th><th class="r">Flat top, nominal</th><th class="r">Shot-to-shot changes</th><th class="r">Doubled changes</th><th class="r">Ramp up</th><th class="r">Ramp down</th><th class="r">Quench</th><th class="r">Coil peak</th><th class="r">q min</th><th class="r">Burn-through failures</th><th class="r">Completed flat top</th></tr></thead><tbody></tbody></table></div>
+  <p class="kv">Flat top: peak-to-peak over tr + 1 ms … tf, as a percentage of the level (below it, the rms about its own mean). Shot-to-shot changes: confinement ±10 % and impurities ×0.8 / ×1.25. Doubled changes: ±20 % and ×0.7 / ×1.4. Both give the mean and the worst peak-to-peak, with the column held in place. Ramps: rms distance from the best straight line between 10 % and 90 % of the level. Quench: when Ip falls below 10 %, and the current just before. The last two columns come from the Monte Carlo. N0 and R0 are scored against their own best-fit trapezoids.</p>
+
+  <h3>Inside the lines</h3>
+  <div class="legend" id="in-legend"></div>
+  <div class="grid2" id="in-grid"></div>
+
+  <h3 id="spread">Level from shot to shot</h3>
+  <div class="col"><p>The model's shot-to-shot spread within one Session is about twice what the repeat set shows. For #55094's recipe on Session 4812's wall, the maximum Ip of the copies spans 4.1–10.0 kA from the 10th to the 90th percentile; the ten measured long repeats span 6.8–8.6 kA. A quarter of the copies end on q(a) &lt; 2, which no measured repeat did. The bars below are therefore wider than the machine is likely to be. The PID still narrows them: with feed-forward alone (T3) the level spreads over 3.6 kA, with the PID (T2) over 2.4 kA. The deterministic changes in the lines table are the better guide to straightness.</p></div>
+  <figure>
+    <div class="panel"><svg id="range" class="chart range" role="img" aria-label="Flat-top level, 10th to 90th percentile of the Monte Carlo copies that completed the flat top"></svg></div>
+    <figcaption>Mean Ip over each copy's flat top, copies that completed it. Bar: 10th–90th percentile. Dashed: the 6.3 and 8.5 kA targets.</figcaption>
+  </figure>
+
+  <h3 id="ki">Does Ki help?</h3>
+  <div class="col">
+    <p>The feed-forward was refitted with each gain set in the loop, then scored on the flat top's straightness under the same plasma changes as the lines. Behind DAC A sits the output integrator, so Kp already acts as an integral gain on the coil current and Ki as a double integral. Even Ki −1, the smallest step the register has, adds about 480 counts per second per count of error before the second integration.</p>
+  </div>
+  <div class="tablewrap"><table id="ki-table"><thead><tr><th>Gains</th><th>Feed-forward</th><th class="r">Flat top, nominal</th><th class="r">Shot-to-shot changes</th><th class="r">Doubled changes</th><th class="r">Coil peak</th></tr></thead><tbody></tbody></table></div>
+  <p class="kv">Peak-to-peak of the flat top in % of the level: nominal, then mean and worst over the changes (position held). All variants use T2's target and position waveforms.</p>
+  <div class="col">
+    <ul class="tight">
+      <li><b>Nominally every variant with feed-forward is straight</b> to 0.5–0.6 %.</li>
+      <li><b>Ki makes the flat top worse when the plasma differs:</b> 8 % on average with Ki −1 and 9 % with Ki −2, against 1.8 % for T2. With the coil already near its 150 A limit, the double integral winds up and overshoots.</li>
+      <li><b>More Kp does not help either:</b> Kp −8191 gives 2.5 %. Feed-forward alone (T3) gives 2.7 %, so the PID's gain over it is modest.</li>
+      <li><b>Without feed-forward the PID cannot make a straight flat top</b> (7–10 %).</li>
+      <li><b>Kd was not tried.</b> Through the output integrator its term is at most about 1 count of DAC A.</li>
+    </ul>
+    <p>The recommended line keeps Ki = 0. Ki becomes useful only with more coil range; see <a href="#amp2">a second AE Techron</a>.</p>
+  </div>
+
+  <h2 id="fpga">FPGA waveforms</h2>
+  <div class="col">
+    <p>What each line loads into the SignalLab, and what DAC A then puts out in the nominal run. <code>FPGA_waveform</code> is the PID setpoint, in Rogowski counts of Ip plus the chamber current. <code>waveform_FF</code> is the feed-forward, in DAC counts, added after the PID. DAC A is their sum, which drives the AE Techron.</p>
+  </div>
+  <div class="legend" id="wf-legend"></div>
+  <div class="grid2" id="wf-grid"></div>
+  <p class="kv">Counts on one axis. Setpoint: 1 count = 1.34 A of Ip + I<sub>ch</sub>, measured on shots 54969–54983. T2's 5011 counts in the flat top are 6.3 kA of plasma plus 0.4 kA in the chamber. DAC A: 8192 counts = 2.2 V = 150 A at the measured 68 A/V. The 130 ms window ends beyond the plots.</p>
+  <div class="tablewrap"><table id="wf-table"><thead><tr><th>Line</th><th>Bitstream · gains</th><th>FPGA_waveform (setpoint)</th><th>waveform_FF (feed-forward)</th></tr></thead><tbody></tbody></table></div>
+  <div class="col">
+    <h3>T2's waveforms, in order</h3>
+    <ul class="tight">
+      <li><b>Setpoint from 1.2 ms:</b> it follows the chamber current the bank drives before there is any plasma (0.5–0.8 kA), so the PID does not brake the breakdown.</li>
+      <li><b>4.6 ms, −3000 counts:</b> a short drive pulse during burn-through. In the refitted model it lowers burn-through failures only a little, from about 13 % to 9 % of copies.</li>
+      <li><b>6 and 8 ms, pinned at 0:</b> no braking during burn-through. Left free, the fit brakes there to straighten the ramp, and with a stronger coil coupling that kills the plasma.</li>
+      <li><b>11–21 ms, down to −7200:</b> drive, so that the ramp turns cleanly into the flat top at 22 ms.</li>
+      <li><b>25–33 ms, −2100 rising to +2800:</b> from drive to a growing brake across the flat top, as the natural current keeps rising toward its 7.2 kA plateau. The coil goes from −53 A at 22 ms to +101 A at 32 ms.</li>
+      <li><b>37–46 ms, +4400 to +7200:</b> brake, the ramp down; the coil reaches its 150 A limit at 36 ms.</li>
+      <li><b>56 ms, back to 0.</b></li>
+    </ul>
+    <p><b>T6 follows the same pattern, with two differences.</b> At 11 ms it brakes (+2764 counts) to slow the early ramp, so that the ramp stays straight up to 23 ms, then drives to −7200 by 21 ms. Across the flat top it brakes less, +1932 counts at 33 ms against T2's +2830, because 6.6 kA sits closer to the natural current. That leaves more room for a stronger plasma.</p>
+  </div>
+  <div class="note"><b>After the quench.</b> With the PID on, the output integrator holds the coil at whatever current it reached until the 130 ms window closes: +150 A for T2, T4, T5 and T2r (1.3.0 saturates, it does not jump). In the model, the gas does not break down again on any line, before or when that current drops: the avalanche reaches 0.36–0.59 of what breakdown needs. Check it on the bench test anyway.</div>
+
+  <h2 id="headroom">Is there more in the coil?</h2>
+  <div class="col">
+    <p>In T2's nominal run the AE Techron current goes from −101 A in the ramp up to +150 A at 35 ms. It reaches its limit only in the ramp down, so it looks as if range is left over. It is not spare. It is the margin the PID uses when the plasma differs from the design, and a shot-to-shot change uses all of it.</p>
+  </div>
+  <figure>
+    <div class="grid2">
+      <div class="panel"><h4>AE Techron current, T2</h4><div class="sub">A · nominal and the four shot-to-shot changes · dotted: the ±150 A limit</div><svg id="hr-ia" class="chart" role="img" aria-label="AE Techron current of T2, nominal and under four plasma changes"></svg></div>
+      <div class="panel"><h4>Plasma current, T2</h4><div class="sub">kA · the same runs · dashed: the target</div><svg id="hr-ip" class="chart" role="img" aria-label="Plasma current of T2, nominal and under four plasma changes"></svg></div>
+    </div>
+    <div class="legend" id="hr-legend"></div>
+  </figure>
+  <div class="tablewrap"><table id="hr-table"><thead><tr><th>Plasma</th><th class="r">T2: coil at 22 ms</th><th class="r">at 32 ms</th><th class="r">reaches +150 A</th><th class="r">reaches −150 A</th><th class="r">flat top p-p</th><th class="r">T6: reaches +150 A</th><th class="r">reaches −150 A</th><th class="r">flat top p-p</th></tr></thead><tbody></tbody></table></div>
+  <p class="kv">When the coil first comes within 2 A of its limit, and its current where T2's flat top starts and ends. Position held, as in the straightness test. T6's flat top runs from 23 to 32 ms.</p>
+  <div class="col">
+    <ul class="tight">
+      <li><b>A stronger plasma needs more braking.</b> With confinement +10 % or impurities ×0.8, T2's coil reaches +150 A at 32–33 ms, just as the flat top ends. With doubled changes it gets there at 29–31 ms, inside the flat top, and Ip rises from then on.</li>
+      <li><b>A weaker plasma needs more drive.</b> With impurities ×1.25 the coil sits at −150 A in the ramp up from 16 ms, and with ×1.4 from 14 ms. In the flat top a weaker plasma sags even with range left, because Kp −4096 only corrects in proportion to the error.</li>
+      <li><b>The feed-forward cannot move this margin far.</b> Each 100 A of coil current holds Ip about 0.7–0.9 kA away from the natural shot N0. So the coil current at each moment follows from how far the target sits from N0's current; the feed-forward only chooses how the coil gets there. T2 is 0.94 kA below N0 at 32 ms, and that costs +101 A.</li>
+      <li><b>T6 keeps more of the margin for its flat top.</b> At 6.6 kA it sits closer to N0, and its coil is at +62 A at 32 ms. A stronger plasma reaches +150 A only at 34–35 ms, after T6's flat top, and a doubled change at 32–34 ms. A weaker one reaches −150 A later in the ramp up (from 17–19 ms).</li>
+    </ul>
+  </div>
+
+  <h3 id="spend">Spending the margin</h3>
+  <div class="col">
+    <p>Each option was refitted, with Kp −4096 unless stated, and scored as the lines are. A <b>robust</b> fit also flattens the flat tops of four changed plasmas, each on its own straightness, not on its level: confinement −8 % with impurities ×1.15, confinement +8 % with impurities ×0.87, confinement −7 %, and impurities ×0.85. None of these is in the scoring sets. Every fit starts from T2's feed-forward.</p>
+  </div>
+  <div class="tablewrap"><table id="hr-opt-table"><thead><tr><th>Option</th><th class="r">Flat top</th><th class="r">Nominal</th><th class="r">Shot-to-shot changes</th><th class="r">Doubled changes</th><th class="r">Coil peak</th></tr></thead><tbody></tbody></table></div>
+  <p class="kv">Peak-to-peak of the flat top in % of the level: nominal, then mean and worst over the changes. Median wall, position held. The ramp down lasts 14 ms in every option.</p>
+  <figure>
+    <div class="grid2">
+      <div class="panel" style="overflow-x:auto"><h4>Wider: a later end or an earlier start</h4><div class="sub">robust fits · peak-to-peak % under shot-to-shot changes · darker = straighter</div><svg id="hr-heat-wide" class="chart heat" style="min-width:420px" role="img" aria-label="Heatmap: straightness of wider flat tops"></svg></div>
+      <div class="panel" style="overflow-x:auto"><h4>Higher: a later ramp end</h4><div class="sub">robust fits · same scale · flat top to 32 or 33 ms</div><svg id="hr-heat-high" class="chart heat" style="min-width:420px" role="img" aria-label="Heatmap: straightness of higher flat tops"></svg></div>
+    </div>
+    <figcaption>Rows: level. Columns: when the flat top ends, then when the ramp up ends; the ramp down lasts 14 ms. An empty cell was not run. Hover a cell for its nominal, worst-case and doubled numbers.</figcaption>
+  </figure>
+  <div class="col">
+    <ul class="tight">
+      <li><b>A wider flat top costs straightness.</b> At 6.3 kA, ending at 34 ms instead of 32 raises the mean bend under shot-to-shot changes from 1.8 % to 3.0 %, and ending at 36 ms raises it to 4.6 %. Starting the flat top at 20 ms instead of 22 raises it to 2.4 %. The end is set by N0, which peaks at 32 ms and falls 3 % by 36 ms as the core flux runs short. The coil cannot fill that in.</li>
+      <li><b>A higher flat top is possible if the ramp ends a little later.</b> T6 holds 6.6 kA from 23 to 32 ms: 1.8 % on average and 2.1 % at worst under shot-to-shot changes, 3.8 % under doubled ones. T2 gives 1.8 %, 2.5 % and 5.0 %. Even 7.0 kA from 24 to 32 ms bends no more than T2 (1.9 % and 3.9 %), but its flat top lasts 8 ms instead of 10.</li>
+      <li><b>The later ramp end does most of the work.</b> At 6.3 kA, a ramp ending at 23 ms also gives 1.8 % (2.0 % at worst). The higher level helps under the doubled changes, 3.8 % against 4.9 %, because less braking leaves the PID more room for a stronger plasma.</li>
+      <li><b>More feed-forward or more gain does not help.</b> With the feed-forward allowed up to full scale (R3) the flat top bends 1.9 % (2.2 % at worst), no better than the robust fit alone (R2: 1.8 %, 2.0 %). Doubling Kp to −8191 (R4) gives 2.4 % (4.1 %): with more gain a stronger plasma reaches +150 A sooner.</li>
+    </ul>
+  </div>
+  <div class="note"><b>For a wider flat top, the coil needs more range.</b> With a second AE Techron (300 A) and Ki −1, T2's 10 ms flat top bends 0.8 % under shot-to-shot changes: see <a href="#amp2">What would help</a>. Those variants were fitted on T2's target, not T6's.</div>
+
+  <h2 id="whatif">What would help</h2>
+  <div class="col">
+    <p>Two changes outside the shot request, each simulated by refitting T2's feed-forward with the change in place. Each is then scored, as the lines are, on how straight the flat top stays under fixed changes of the plasma, with the column held in place. Each variant has its own fit, so differences of a point or two between neighbouring variants partly reflect the fit itself.</p>
+  </div>
+  <figure>
+    <div class="grid2">
+      <div class="panel"><h4>Plasma current, nominal</h4><div class="sub">kA · median wall · dashed: targets</div><svg id="wi-nom" class="chart" role="img" aria-label="Plasma current of the what-if variants, nominal"></svg></div>
+      <div class="panel"><h4>Plasma current, confinement −10 %</h4><div class="sub">kA · same commands, a shot-to-shot weaker plasma</div><svg id="wi-conf" class="chart" role="img" aria-label="Plasma current of the what-if variants with 10 % less confinement"></svg></div>
+      <div class="panel"><h4>AE Techron current, nominal</h4><div class="sub">A</div><svg id="wi-ia" class="chart" role="img" aria-label="AE Techron current of the what-if variants"></svg></div>
+      <div class="panel"><h4>AE Techron current, confinement −10 %</h4><div class="sub">A</div><svg id="wi-ia-conf" class="chart" role="img" aria-label="AE Techron current of the what-if variants with 10 % less confinement"></svg></div>
+    </div>
+    <div class="legend" id="wi-legend"></div>
+  </figure>
+
+  <h3 id="ki-fine">1. A finer Ki step in the bitstream</h3>
+  <div class="col">
+    <p>Modelled as Ki scaled by 2<sup>−k</sup>, as if the integral term had k more fractional bits. Ki −1/16 is Ki −1 with four more bits. Kp stays −4096, and each variant gets its own feed-forward.</p>
+  </div>
+  <div class="tablewrap"><table id="wi-ki-table"><thead></thead><tbody></tbody></table></div>
+  <div class="col">
+    <ul class="tight">
+      <li><b>Nominally nothing changes:</b> every step gives a flat top straight to 0.5–0.6 %.</li>
+      <li><b>When the plasma differs, small steps do nothing and larger ones hurt.</b> Ki −1/64 and −1/16 stay at T2's 1.8 % mean, −1/4 rises to 4.1 % and −1 to 8.0 %. With the coil already near 150 A, any real integral action winds up.</li>
+      <li><b>Verdict:</b> for straightness on today's single amplifier, a finer Ki buys nothing.</li>
+    </ul>
+  </div>
+
+  <h4 class="wi-h">Ip and FPGA waveforms, variant by variant</h4>
+  <div class="legend" id="wi-ki-legend"></div>
+  <div class="grid2" id="wi-ki-grid"></div>
+  <p class="kv">Left: Ip against its trapezoid, nominal and with 10 % less confinement (same command). Right: what the line loads and what DAC A puts out, in counts (8192 = 150 A). Position held, as in the tables.</p>
+
+  <h3 id="amp2">2. A second AE Techron: ±300 A</h3>
+  <div class="col">
+    <p>Modelled as twice the current per volt of DAC A into the same winding, 300 A at full scale, with each amplifier keeping its 300 V compliance. The burn-through pulse is halved in counts so that it stays at −55 A. On #55094 the Rigol already drove one AE Techron to about 300 A (fitted; the current was not recorded).</p>
+  </div>
+  <div class="tablewrap"><table id="wi-amp-table"><thead></thead><tbody></tbody></table></div>
+  <div class="col">
+    <ul class="tight">
+      <li><b>With Ki −1 (B1), the straightest flat top in this study:</b> shot-to-shot changes bend it by 0.8 % on average (1.1 % at worst), doubled changes by 1.8 % (3.2 %). Today's T2 gives 1.8 % and 5.0 %. The extra range lets the integral act without winding up.</li>
+      <li><b>Kp alone at 300 A (B0)</b> is no straighter than T2 under shot-to-shot changes (1.8 %). It is better under doubled ones (3.4 % against 5.0 %).</li>
+      <li><b>Ki −1/4 at 300 A (B2) is worse</b> (6.1 %) in this fit: the variants are close to the edge of what the coil can hold, and the result depends on the fit.</li>
+      <li><b>On Session 4812's wall,</b> Kp alone (B4) is straighter under doubled changes (2.9 % against 5.9 % with Ki −1). Shot-to-shot both stay at 1.3–1.5 %.</li>
+      <li><b>A shorter ramp down as a bonus:</b> the current falls to 1.2–1.3 kA before the quench on a median wall, against 2.3 kA today.</li>
+    </ul>
+    <p>To check before building it: the AE Techron's pulse rating at 150 A for 40–60 ms, whether two units can drive one winding or each needs its own, and the winding's rating at 300 A (item 4 of <code>IMPROVEMENTS.md</code>).</p>
+  </div>
+  <h4 class="wi-h">Ip and FPGA waveforms, variant by variant</h4>
+  <div class="legend" id="wi-amp-legend"></div>
+  <div class="grid2" id="wi-amp-grid"></div>
+  <p class="kv">As above, but the DAC A counts now drive two amplifiers: 8192 counts = 300 A. B0–B2 use the same breakpoint times as T2; each count is now worth twice the current. B3 and B4 are on Session 4812's wall.</p>
+
+  <h2 id="series">Recommended series</h2>
+  <div class="note"><b>Operator only.</b> These are text proposals. The operator checks each line with <code>./Dirigent.sh --dry-run</code> and fires it. Agents never run <code>Dirigent.sh</code>, <code>Cn</code> or <code>Conductor.sh</code>. Every line needs bitstream 1.3.0, which is built (clean, timing met) but not yet on the board, and Conductor's per-build checks on <code>real-time-pid-kp-kd</code>. The bench test with no plasma comes first. Scope records must reach at least 70 ms.</div>
+  <div class="steps">
+    <div class="step"><div class="tag">0</div><div><h3>N0: the wall of the day</h3><p>Gains 0, only the burn-through pulse. Read the plateau, when it starts to fall, and when the shot quenches. The model gives 7.2 kA, 36 ms and 46 ms on a median wall, and 9.5 kA, 44 ms and 47 ms (on q(a) &lt; 2) on Session 4812's. For the flat top, the plateau and the start of the fall matter most.</p></div></div>
+    <div class="step"><div class="tag">1</div><div><h3>Fit the day's wall, then the feed-forward</h3><p>Give the model N0's Session: fit its confinement factor and wall inventory to N0's Ip, U_loop and ne_lav, as <code>calibrate.py</code>'s stages plasma and density do per Session. Set the target by the rule both walls follow for a straight flat top: level about 0.9 × the plateau, ramp up ending 9–13 ms before the plateau's peak, flat top ending 4 ms before N0 starts to fall, and a ramp down of 14 ms. A longer flat top is possible but bends more when the shot differs (see <a href="#reach">the grid</a> and <a href="#spend">Spending the margin</a>). Then refit with <code>build_flattop.py --design</code>, a few minutes with the robust fit.</p></div></div>
+    <div class="step"><div class="tag">2</div><div><h3>T3: the feed-forward alone, gains 0</h3><p>Compare Ip with the trapezoid and the AE Techron scope with the plot above. If the plateau ran high or low, correct the level before adding gains.</p></div></div>
+    <div class="step"><div class="tag">3</div><div><h3>T6: add the PID</h3><p>First at Kp −2048, the top of the proposal's sign-checked gain ladder, then at −4096. T6 is T2 raised to 6.6 kA, with the ramp ending at 23 ms and the feed-forward fitted on changed plasmas too. If N0's plateau comes out below 7.2 kA, use T2 at 6.3 kA, or refit. The setpoint must carry the chamber current; T4, the PID alone, shows how much of T2's result comes from the feed-forward.</p></div></div>
+    <div class="step"><div class="tag">4</div><div><h3>More hardware, not more gain</h3><p>T5 (Ki −1) is in the list only to confirm on the machine that Ki hurts the flat top at 150 A. The straight flat top that survives shot-to-shot changes needs a second AE Techron with Ki −1: see <a href="#whatif">What would help</a>.</p></div></div>
+  </div>
+  <h3>Command lines</h3>
+  <p class="kv">T2–T6 are for a median wall and T2r for a wall like Session 4812's; refit them to the day's wall (step 1) before firing.</p>
+  <div id="commands"></div>
+
+  <h2 id="trust">How far to trust it</h2>
+  <div class="col"><p>Each line was rerun with one model constant changed, without changing its command, and with the column held in place. Each cell gives the flat top's peak-to-peak in % of the level, then its mean level.</p></div>
+  <div class="tablewrap"><table id="sens-table"><thead><tr id="sens-head"><th>Line</th></tr></thead><tbody></tbody></table></div>
+  <div class="col">
+    <ul class="tight">
+      <li><b>The wall decides.</b> T2 run on Session 4812's wall bends by 16 %, T6 by 11 %, and T2r on a median wall by 25 %. This is why step 1 exists.</li>
+      <li><b>T6 holds up at least as well as T2.</b> It bends less under the doubled changes, with a coupling of −15 turns and on the other wall. With the other changes to the coupling, the coil gain, the Rogowski scale or the bank it stays within 0.3 points of T2.</li>
+      <li><b>Weaker shots bend the flat top, stronger ones barely do.</b> For T2, confinement −10 % gives 2.5 % and impurities ×1.25 give 2.4 %, while confinement +10 % gives 1.4 % and impurities ×0.8 give 1.0 %. The coil can brake but not drive.</li>
+      <li><b>Robust to the coil and the circuit.</b> A quench flux ±5 mV·s and a bank 2 % low leave T2 unchanged. A coupling of −8 turns and a 60 A/V gain add under 0.7 points. A coupling of −15 turns gives 3.7 %, and a Rogowski scale 10 % off 1.4 %.</li>
+      <li><b>The model's spread is too wide</b> (see <a href="#spread">Level from shot to shot</a>), and its held-out shots end 4 ms late in the median. The quench flux was fitted on one Session.</li>
+      <li><b>Not modelled:</b> the fast quenches at 1–3 kA that end most short GOLEM shots, and runaway electrons (implemented, but not adopted).</li>
+      <li><b>Left out on purpose:</b> pre-biasing the core. It needs Bt off while the bias builds, and this study keeps the banks at 1.0/1.2 ms.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d);
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || mag * 10;
+    const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+
+  // line chart: crosshair + tooltip; optional bands (p10-p90) and breakpoint dots
+  function lineChart(svg, o) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 520), Hh = o.height || 210, m = { l: 48, r: 12, t: 10, b: 28 };
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
+    const ymin = o.ymin, ymax = o.ymax, xmax = o.xmax;
+    const X = v => m.l + (v / xmax) * iw, Y = v => m.t + ih - ((v - ymin) / (ymax - ymin)) * ih;
+    const g = el("g", {}, svg);
+    niceTicks(ymin, ymax, 4).forEach(v => {
+      el("line", { class: "gridline", x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v) }, g);
+      el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, g).textContent = Math.abs(v) < 1e-12 ? 0 : v;
+    });
+    niceTicks(0, xmax, W < 420 ? 4 : 6).forEach(v => { el("text", { x: X(v), y: Hh - 8, "text-anchor": "middle" }, g).textContent = v; });
+    if (ymin < 0) el("line", { x1: m.l, x2: m.l + iw, y1: Y(0), y2: Y(0), stroke: css("--rule") }, g);
+    el("text", { x: m.l + iw, y: m.t + 12, "text-anchor": "end" }, g).textContent = "t [ms]";
+    (o.vlines || []).forEach(v => el("line", { class: "vmark", x1: X(v), x2: X(v), y1: m.t, y2: m.t + ih }, g));
+    const clip = "c" + Math.random().toString(36).slice(2);
+    const defs = el("defs", {}, svg); const cp = el("clipPath", { id: clip }, defs); el("rect", { x: m.l, y: m.t, width: iw, height: ih }, cp);
+    const cl = v => Math.max(ymin - (ymax - ymin), Math.min(ymax + (ymax - ymin), v));
+    (o.bands || []).forEach(b => {
+      let up = "", dn = "";
+      o.x.forEach((x, i) => { if (x > xmax || b.hi[i] === null) return; up += (up ? "L" : "M") + X(x).toFixed(1) + " " + Y(cl(b.hi[i])).toFixed(1); });
+      for (let i = o.x.length - 1; i >= 0; i--) { if (o.x[i] > xmax || b.lo[i] === null) continue; dn += "L" + X(o.x[i]).toFixed(1) + " " + Y(cl(b.lo[i])).toFixed(1); }
+      el("path", { d: up + dn + "Z", fill: css(b.color), "fill-opacity": 0.2, stroke: "none", "clip-path": `url(#${clip})` }, svg);
+    });
+    o.series.forEach(s => {
+      let d = "", pen = false;
+      s.y.forEach((v, i) => {
+        if (v === null || o.x[i] > xmax) { pen = false; return; }
+        d += (pen ? "L" : "M") + X(o.x[i]).toFixed(1) + " " + Y(cl(v)).toFixed(1); pen = true;
+      });
+      el("path", { d, fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash || "none", "clip-path": `url(#${clip})` }, svg);
+    });
+    (o.dots || []).forEach(dd => dd.pts.forEach(([x, y]) => {
+      if (x > xmax) return;
+      el("circle", { cx: X(x), cy: Y(y), r: 4, fill: css(dd.color), stroke: css("--surface"), "stroke-width": 2 }, svg);
+    }));
+    const xh = el("line", { class: "xh", y1: m.t, y2: m.t + ih, x1: -10, x2: -10 }, svg);
+    const hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+    const panel = svg.closest(".panel");
+    if (svg._tip) svg._tip.remove();
+    const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; panel.appendChild(tip); svg._tip = tip;
+    const api = {
+      show(xv) {
+        const i = Math.max(0, Math.min(o.x.length - 1, Math.round(xv / (o.x[1] - o.x[0]))));
+        if (o.x[i] > xmax) { api.hide(); return; }
+        xh.setAttribute("x1", X(o.x[i])); xh.setAttribute("x2", X(o.x[i]));
+        let rows = o.series.filter(s => !s.notip).map(s => `<div><span class="sw" style="background:${css(s.color)}"></span>${s.short || s.name}: ${fmt(s.y[i], o.digits ?? 2)} ${o.unit || ""}</div>`);
+        (o.bands || []).forEach(b => rows.push(`<div><span class="sw" style="background:${css(b.color)};opacity:.35"></span>${b.name}: ${fmt(b.lo[i], o.digits ?? 2)}–${fmt(b.hi[i], o.digits ?? 2)} ${o.unit || ""}</div>`));
+        tip.innerHTML = `<div>t = ${fmt(o.x[i], 1)} ms</div>` + rows.join("");
+        tip.hidden = false;
+        const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+        const px = r.left - pr.left + (X(o.x[i]) / W) * r.width;
+        const left = px + 12 + tip.offsetWidth > pr.width ? px - 12 - tip.offsetWidth : px + 12;
+        tip.style.left = Math.max(4, left) + "px"; tip.style.top = (r.top - pr.top + 8) + "px";
+      },
+      hide() { xh.setAttribute("x1", -10); xh.setAttribute("x2", -10); tip.hidden = true; }
+    };
+    const toX = ev => { const r = svg.getBoundingClientRect(); return ((ev.clientX - r.left) / r.width * W - m.l) / iw * xmax; };
+    hit.addEventListener("pointermove", ev => (o.group ? o.group.forEach(c => c.show(toX(ev))) : api.show(toX(ev))));
+    hit.addEventListener("pointerleave", () => (o.group ? o.group.forEach(c => c.hide()) : api.hide()));
+    if (o.group) o.group.push(api);
+    return api;
+  }
+  const legend = (node, items) => { node.innerHTML = items.map(it => `<span style="color:${css(it.color)}"><i class="${it.kind || ""}"></i><span style="color:var(--ink-2)">${it.name}</span></span>`).join(""); };
+  function panel(parent, title, sub) {
+    const p = document.createElement("div"); p.className = "panel";
+    p.innerHTML = `<h4>${title}</h4>` + (sub ? `<div class="sub">${sub}</div>` : "");
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "chart"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", title);
+    p.appendChild(svg); parent.appendChild(p); return svg;
+  }
+
+  function heatmap(svg, G) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Math.max(420, Math.round(svg.getBoundingClientRect().width) || 520);
+    const levels = [...new Set(G.map(g => g.I))].sort((a, b) => b - a);
+    const tfs = [...new Set(G.map(g => g.tf))].sort((a, b) => a - b), trs = [...new Set(G.map(g => g.tr))].sort((a, b) => a - b);
+    const dns = [...new Set(G.map(g => g.te - g.tf))].sort((a, b) => a - b);
+    const cols = []; tfs.forEach(tf => trs.forEach(tr => dns.forEach(dn => cols.push({ tf, tr, dn }))));
+    const per = trs.length * dns.length;
+    const sub = trs.length > 1 || dns.length > 1;
+    const m = { l: 58, r: 6, t: sub ? 56 : 28, b: 6 }, cw = (W - m.l - m.r) / cols.length, ch = 34;
+    const val = g => g.day_pp_mean;
+    const Hh = m.t + m.b + levels.length * ch;
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    const vmax = 10, mix = v => `color-mix(in srgb, ${css("--s1")} ${Math.round(100 * Math.max(0.06, 1 - Math.min(v, vmax) / vmax))}%, ${css("--surface")})`;
+    tfs.forEach((tf, k) => {
+      const x0 = m.l + k * per * cw;
+      el("text", { class: "lab", x: x0 + per * cw / 2, y: 14, "text-anchor": "middle" }, svg).textContent = `flat to ${tf} ms`;
+      el("line", { x1: x0 + 3, x2: x0 + per * cw - 3, y1: 20, y2: 20, stroke: css("--rule") }, svg);
+    });
+    if (sub) {
+      cols.forEach((c, j) => {
+        el("text", { x: m.l + j * cw + cw / 2, y: 36, "text-anchor": "middle" }, svg).textContent = c.tr;
+        el("text", { x: m.l + j * cw + cw / 2, y: 49, "text-anchor": "middle" }, svg).textContent = c.dn;
+      });
+      el("text", { x: m.l - 6, y: 36, "text-anchor": "end" }, svg).textContent = "ramp to";
+      el("text", { x: m.l - 6, y: 49, "text-anchor": "end" }, svg).textContent = "down for";
+    }
+    levels.forEach((I, i) => {
+      const y = m.t + i * ch;
+      el("text", { class: "lab", x: m.l - 6, y: y + ch / 2 + 4, "text-anchor": "end" }, svg).textContent = (I / 1000).toFixed(1) + " kA";
+      cols.forEach((c, j) => {
+        const g = G.find(d => d.I === I && d.tr === c.tr && d.tf === c.tf && d.te - d.tf === c.dn); if (!g) return;
+        const x = m.l + j * cw;
+        const r = el("rect", { x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, fill: mix(val(g)) }, svg);
+        el("text", { x: x + cw / 2, y: y + ch / 2 + 4, "text-anchor": "middle", style: `fill:${val(g) < vmax * 0.45 ? "#fff" : css("--ink-2")}` }, svg).textContent = fmt(val(g), 1);
+        el("title", {}, r).textContent = `${(I / 1000).toFixed(1)} kA, ramp to ${c.tr} ms, flat to ${c.tf} ms, down to ${g.te} ms: flat top ${fmt(g.flat_pp_pct, 2)} % p-p nominal; shot-to-shot changes ${fmt(g.day_pp_mean)} % mean, ${fmt(g.day_pp_max)} % worst; doubled changes ${fmt(g.big_pp_mean)} % mean · coil peak ${fmt(g.Ia_max_A, 0)} A`;
+      });
+    });
+  }
+
+  function rangeChart(svg, rows, targets) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 900), narrow = W < 640;
+    const rowH = narrow ? 46 : 32, m = { l: narrow ? 12 : 250, r: 60, t: 16, b: 30 };
+    const Hh = m.t + m.b + rows.length * rowH; svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    const xmin = 4, xmax = 11, iw = W - m.l - m.r, X = v => m.l + (v - xmin) / (xmax - xmin) * iw;
+    niceTicks(xmin, xmax, narrow ? 4 : 7).forEach(v => {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: Hh - m.b, stroke: css("--grid") }, svg);
+      el("text", { class: "tick", x: X(v), y: Hh - 10, "text-anchor": "middle" }, svg).textContent = v + " kA";
+    });
+    targets.forEach(v => el("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: Hh - m.b, stroke: css("--ink-3"), "stroke-dasharray": "3 4" }, svg));
+    rows.forEach((r, i) => {
+      const y0 = m.t + i * rowH, y = narrow ? y0 + rowH - 12 : y0 + rowH / 2;
+      el("text", narrow ? { x: m.l, y: y0 + 14 } : { x: m.l - 12, y: y + 4, "text-anchor": "end" }, svg).textContent = r.name;
+      if (r.lo === null || r.hi === null) return;
+      const b = el("line", { x1: X(r.lo), x2: X(r.hi), y1: y, y2: y, stroke: css(r.color), "stroke-width": 8, "stroke-linecap": "round", "stroke-opacity": 0.85 }, svg);
+      el("title", {}, b).textContent = `${r.name}: ${fmt(r.lo, 2)}–${fmt(r.hi, 2)} kA (10th–90th percentile)`;
+      el("text", { class: "tick", x: X(r.hi) + 10, y: y + 4 }, svg).textContent = `${fmt(r.hi - r.lo, 1)} kA`;
+    });
+  }
+
+  const LC = { N0: "--s5", R0: "--measured", T2: "--s1", T3: "--s3", T4: "--s4", T5: "--s2", T2r: "--s6", T6: "--s3" };
+  const SHORT = { N0: "N0 · natural, median wall", R0: "R0 · #55094 recipe, 4812's wall", T2: "T2 · 6.3 kA, FF + Kp −4096", T3: "T3 · FF only",
+                  T4: "T4 · PID only", T5: "T5 · FF + Kp −4096, Ki −1", T2r: "T2r · 8.5 kA, 4812's wall", T6: "T6 · 6.6 kA, robust FF + Kp −4096" };
+  const pct = v => v === null || v === undefined ? "–" : fmt(v, 1) + " %";
+
+  let DATA = null, lastW = 0;
+  function render(D) {
+    ["ip-grid", "in-grid", "wf-grid", "wi-ki-grid", "wi-amp-grid"].forEach(id => (document.getElementById(id).innerHTML = ""));
+    const L = Object.fromEntries(D.lines.map(l => [l.key, l]));
+    const grid80 = Array.from({ length: 320 }, (_, i) => i * 0.25);
+    const onGrid = y => grid80.map((_, i) => (i < y.length ? y[i] : null));
+
+    // 1. measured shapes, model R0 on the reference wall
+    const MS = ["--s1", "--s2", "--s3", "--s4"];
+    lineChart(document.getElementById("meas"), { x: grid80, xmax: 70, ymin: 0, ymax: 10, unit: "kA", digits: 2, height: 230,
+      series: [...D.measured.map((s, i) => ({ name: "#" + s.shot, y: onGrid(s.Ip), color: MS[i], width: 1.8 })),
+               { name: "model, #55094 recipe", short: "model", y: onGrid(L.R0.trace.Ip), color: "--measured", dash: "5 4", width: 1.6 }] });
+    legend(document.getElementById("meas-legend"), [...D.measured.map((s, i) => ({ name: `#${s.shot} (${Math.round(s.U_bt)}/${Math.round(s.U_cd)} V)`, color: MS[i] })), { name: "model, #55094 recipe", color: "--measured", kind: "dash" }]);
+    document.querySelector("#meas-table tbody").innerHTML = D.measured.map((s, i) => { const f = s.fit;
+      return `<tr><td><span class="sw" style="background:${css(MS[i])}"></span>#${s.shot}</td><td class="r">${Math.round(s.U_bt)}/${Math.round(s.U_cd)} V</td><td class="r">${fmt(f.I / 1000, 2)} kA</td><td class="r">${fmt(f.tr)} ms</td><td class="r">${f.tf > s.end_ms - 1.5 ? "to the end" : fmt(f.tf) + " ms"}</td><td class="r">${fmt(f.rms_pct)} %</td><td class="r">${fmt(s.end_ms)} ms</td><td class="r">${fmt(s.Ip_at_end_kA, 1)} kA</td></tr>`; }).join("");
+
+    // walls
+    const Wd = D.walls, WR = [["median", "N0", "N0, median wall", "--s5", ""], ["reference", "N0", "N0, Session 4812's wall", "--s5", "5 4"], ["reference", "R0", "R0 (#55094 recipe), Session 4812's wall", "--measured", ""], ["median", "R0", "R0, median wall", "--measured", "5 4"]];
+    lineChart(document.getElementById("walls"), { x: grid80, xmax: 70, ymin: 0, ymax: 10, unit: "kA", digits: 2, height: 220,
+      series: WR.map(([w, k, name, c, dash]) => ({ name, short: name.replace("Session ", ""), y: onGrid(Wd[w][k].Ip), color: c, dash: dash || "none", width: 1.8 })) });
+    legend(document.getElementById("walls-legend"), WR.map(([w, k, name, c, dash]) => ({ name, color: c, kind: dash ? "dash" : "" })));
+    const endBy = r => r.startsWith("quench") ? "flux quench" : r.startsWith("q(a)") ? "q(a) < 2" : r.startsWith("position") ? "column on the limiter" : r;
+    document.querySelector("#walls-table tbody").innerHTML = WR.map(([w, k, name]) => { const x = Wd[w][k];
+      return `<tr><td>${name}</td><td class="r">${fmt(x.plateau_kA, 2)} kA</td><td class="r">${fmt(x.t_plateau_ms)} ms</td><td class="r">${fmt(x.t_fall3_ms)} ms</td><td class="r">${fmt(x.t_end_ms)} ms</td><td>${endBy(x.end)}</td><td class="r">${fmt(x.q_min, 1)}</td></tr>`; }).join("");
+
+    // 2. authority
+    const AC = ["--measured", "--s1", "--s2", "--s3"], ga = [], A = D.authority;
+    lineChart(document.getElementById("auth-ip"), { x: A[0].t, xmax: 60, ymin: 0, ymax: 9, unit: "kA", digits: 2, group: ga, height: 200,
+      series: A.map((a, i) => ({ name: a.name, short: a.name.split(":")[0], y: a.Ip, color: AC[i] })) });
+    lineChart(document.getElementById("auth-ia"), { x: A[0].t, xmax: 60, ymin: -160, ymax: 160, unit: "A", digits: 0, group: ga, height: 200,
+      series: A.map((a, i) => ({ name: a.name, short: a.name.split(":")[0], y: a.Ia, color: AC[i] })) });
+    legend(document.getElementById("auth-legend"), A.map((a, i) => ({ name: a.name, color: AC[i] })));
+
+    // 3. heatmaps
+    heatmap(document.getElementById("heat-median"), D.grid.filter(g => g.wall === "median"));
+    heatmap(document.getElementById("heat-reference"), D.grid.filter(g => g.wall === "reference"));
+
+    // 4. lines: Ip vs target with the MC band
+    const gi = [], ipg = document.getElementById("ip-grid");
+    ["T6", "T2", "T3", "T4", "T5", "T2r", "R0"].forEach(k => {
+      const l = L[k], t = l.trace, mc = l.mc;
+      const sub = !l.target ? `kA · dashed: best-fit trapezoid` : `kA · ${l.wall === "median" ? "median wall" : "Session 4812's wall"} · target ${fmt(l.target[0] / 1000, 1)} kA, ${l.target[2]}–${l.target[3]} ms, down by ${l.target[4]} ms`;
+      lineChart(panel(ipg, SHORT[k], sub), { x: t.t, xmax: 65, ymin: 0, ymax: 11, unit: "kA", digits: 2, group: gi, height: 190,
+        bands: [{ name: "MC p10–p90", lo: mc.p10, hi: mc.p90, color: LC[k] }],
+        series: [{ name: "target", y: t.target, color: "--ink-3", dash: "5 4", width: 1.6 }, { name: "Ip", y: t.Ip, color: LC[k] }] });
+    });
+    document.querySelector("#lines-table tbody").innerHTML = ["N0", "R0", "T6", "T2", "T3", "T4", "T5", "T2r"].map(k => { const l = L[k], m = l.metrics, mc = l.mc;
+      return `<tr class="${k === "T6" ? "hl" : ""}"><td><span class="sw" style="background:${css(LC[k])}"></span><b>${k}</b></td><td>${l.what}</td><td class="r"><b>${fmt(m.flat_pp_pct, 2)} %</b><span class="sub2">${fmt(m.flat_dev_pct, 2)} % rms</span></td><td class="r">${l.straight ? `${pct(l.straight.day_pp_mean)}<span class="sub2">worst ${pct(l.straight.day_pp_max)}</span>` : "–"}</td><td class="r">${l.straight ? `${pct(l.straight.big_pp_mean)}<span class="sub2">worst ${pct(l.straight.big_pp_max)}</span>` : "–"}</td><td class="r">${pct(m.up_lin_rms_pct)}</td><td class="r">${fmt(m.down_rate_kA_ms, 2)} kA/ms<span class="sub2">${pct(m.down_lin_rms_pct)}</span></td><td class="r">${fmt(m.t_below10_ms)} ms<span class="sub2">from ${fmt(m.Ip_at_end_kA, 1)} kA</span></td><td class="r">${fmt(m.Ia_max_A, 0)} A</td><td class="r">${fmt(m.q_min, 1)}</td><td class="r">${mc.start_failures}/${mc.n}</td><td class="r">${Math.round(100 * mc.completed_flat)} %</td></tr>`; }).join("");
+
+    // inside the lines
+    const KS = ["N0", "R0", "T6", "T2", "T5", "T2r"], gin = [], ing = document.getElementById("in-grid");
+    legend(document.getElementById("in-legend"), KS.map(k => ({ name: SHORT[k], color: LC[k] })));
+    [["Ia", "AE Techron current", "A", 0, -320, 320], ["U_loop", "Loop voltage", "V", 2, -1, 8], ["phi", "Core flux", "V·s", 3, 0, 0.2], ["q", "Edge safety factor q(a)", "", 1, 0, 10]]
+      .forEach(([key, title, unit, dg, lo, hi]) => {
+        lineChart(panel(ing, title, unit || "at the column's edge"), { x: L.T2.trace.t, xmax: 65, ymin: lo, ymax: hi, unit, digits: dg, group: gin, height: 200,
+          series: KS.map(k => ({ name: SHORT[k], short: k, y: L[k].trace[key], color: LC[k], width: k === "T6" || k === "T2" ? 2.4 : 1.6 })) });
+      });
+
+    // level spread
+    rangeChart(document.getElementById("range"), ["N0", "R0", "T6", "T2", "T3", "T4", "T5", "T2r"].map(k => ({ name: SHORT[k], lo: L[k].mc.flat_mean_p10, hi: L[k].mc.flat_mean_p90, color: LC[k] })), [6.3, 6.6, 8.5]);
+
+    // Ki comparison
+    document.querySelector("#ki-table tbody").innerHTML = D.ki.map(k => { const n = k.nominal, st = k.straight;
+      const tag = (k.name.match(/\((T\d)\)/) || [])[1];
+      return `<tr class="${tag === "T2" ? "hl" : ""}"><td>${k.name.replace(/^(FF|PID only), /, "").replace(/ \(T\d\)/, "")}${tag ? ` <span class="pill">${tag}</span>` : ""}</td><td>${k.fitted_ff ? "fitted" : "pulse only"}</td><td class="r">${fmt(n.flat_pp_pct, 2)} %</td><td class="r">${pct(st.day_pp_mean)}<span class="sub2">worst ${pct(st.day_pp_max)}</span></td><td class="r">${pct(st.big_pp_mean)}<span class="sub2">worst ${pct(st.big_pp_max)}</span></td><td class="r">${fmt(n.Ia_max_A, 0)} A</td></tr>`; }).join("");
+
+    // 5. FPGA waveforms
+    legend(document.getElementById("wf-legend"), [{ name: "setpoint, FPGA_waveform (Ip + I_ch)", color: "--ink-3", kind: "dash" }, { name: "feed-forward, waveform_FF", color: "--measured" }, { name: "its breakpoints", color: "--measured", kind: "dot" }, { name: "DAC A output, in the line's colour", color: "--s1" }]);
+    const wg = document.getElementById("wf-grid"), gw = [];
+    const pwl = s => s ? s.split(";").map(p => p.split(",").map(Number)) : [];
+    ["T6", "T2", "T3", "T5", "T2r"].forEach(k => {
+      const l = L[k], t = l.trace;
+      lineChart(panel(wg, SHORT[k], `counts · Kp ${l.Kp} · Ki ${l.Ki}`), { x: t.t, xmax: 65, ymin: -8192, ymax: 8192, unit: "", digits: 0, group: gw, height: 210,
+        series: [{ name: "setpoint", y: t.sp_counts, color: "--ink-3", dash: "5 4", width: 1.6 }, { name: "feed-forward", y: t.ff_counts, color: "--measured", width: 1.6 }, { name: "DAC A", y: t.dac_counts, color: LC[k], width: 2.2 }],
+        dots: [{ pts: pwl(l.ff), color: "--measured" }] });
+    });
+    document.querySelector("#wf-table tbody").innerHTML = ["N0", "T6", "T2", "T3", "T4", "T5", "T2r"].map(k => { const l = L[k];
+      return `<tr><td style="font-family:var(--f-body);color:var(--ink)"><span class="sw" style="background:${css(LC[k])}"></span><b>${k}</b></td><td>${l.version} · Kp ${l.Kp}, Ki ${l.Ki}, Kd 0</td><td>${esc(l.setpoint)}</td><td>${esc(l.ff || "(none)")}</td></tr>`; }).join("");
+
+    // is there more in the coil? T2's coil under the plasma changes, the options, the wider/higher grids
+    const RG = D.range, U2 = RG.use.T2, U6 = RG.use.T6, gh = [];
+    const HV = [["nominal", "nominal", "--s1", "none", 2.4], ["confinement +10 %", "stronger: confinement +10 %", "--s2", "none", 1.6], ["impurities ×0.8", "stronger: impurities ×0.8", "--s2", "5 4", 1.6],
+                ["confinement −10 %", "weaker: confinement −10 %", "--s4", "none", 1.6], ["impurities ×1.25", "weaker: impurities ×1.25", "--s4", "5 4", 1.6]];
+    const tH = L.T2.trace.t, rail = v => tH.map(() => v);
+    lineChart(document.getElementById("hr-ia"), { x: tH, xmax: 50, ymin: -200, ymax: 200, unit: "A", digits: 0, group: gh, height: 220,
+      series: [{ name: "+150 A", y: rail(150), color: "--ink-3", dash: "2 3", width: 1.2, notip: true }, { name: "−150 A", y: rail(-150), color: "--ink-3", dash: "2 3", width: 1.2, notip: true },
+               ...HV.map(([k, n, c, d, w]) => ({ name: n, short: k, y: U2[k].Ia, color: c, dash: d, width: w }))] });
+    lineChart(document.getElementById("hr-ip"), { x: tH, xmax: 50, ymin: 0, ymax: 8, unit: "kA", digits: 2, group: gh, height: 220,
+      series: [{ name: "target", y: L.T2.trace.target, color: "--ink-3", dash: "5 4", width: 1.4 }, ...HV.map(([k, n, c, d, w]) => ({ name: n, short: k, y: U2[k].Ip, color: c, dash: d, width: w }))] });
+    legend(document.getElementById("hr-legend"), [...HV.map(([k, n, c, d]) => ({ name: n, color: c, kind: d === "none" ? "" : "dash" })), { name: "±150 A limit / target", color: "--ink-3", kind: "dash" }]);
+    const ms = v => v === null || v === undefined ? "never" : fmt(v, 1) + " ms", amp = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), 0) + " A";
+    document.querySelector("#hr-table tbody").innerHTML = Object.keys(U2).map(k => { const a = U2[k], b = U6[k];
+      return `<tr class="${k === "nominal" ? "hl" : ""}"><td>${k}<span class="sub2">${a.group === "nominal" ? "as designed" : a.group === "day" ? "shot-to-shot size" : "doubled"}</span></td><td class="r">${amp(a.Ia_tr)}</td><td class="r">${amp(a.Ia_tf)}</td><td class="r">${ms(a.t_rail_hi)}</td><td class="r">${ms(a.t_rail_lo)}</td><td class="r">${pct(a.flat_pp_pct)}</td><td class="r">${ms(b.t_rail_hi)}</td><td class="r">${ms(b.t_rail_lo)}</td><td class="r">${pct(b.flat_pp_pct)}</td></tr>`; }).join("");
+    const gfind = (I, tr, tf, rob) => RG.grid.find(g => g.target[0] === I && g.target[2] === tr && g.target[3] === tf && g.robust === rob);
+    const optRow = (name, tgt, n, st, hl) => `<tr class="${hl ? "hl" : ""}"><td>${name}</td><td class="r">${fmt(tgt[0] / 1000, 1)} kA<span class="sub2">${tgt[2]}–${tgt[3]} ms</span></td><td class="r">${fmt(n.flat_pp_pct, 2)} %</td><td class="r">${pct(st.day_pp_mean)}<span class="sub2">worst ${pct(st.day_pp_max)}</span></td><td class="r">${pct(st.big_pp_mean)}<span class="sub2">worst ${pct(st.big_pp_max)}</span></td><td class="r">${fmt(n.Ia_max_A, 0)} A</td></tr>`;
+    const OPT = [["<b>T2</b> · fitted on the nominal plasma", L.T2.target, L.T2.metrics, L.T2.straight, false],
+      ...RG.options.map(o => [`<b>${o.key}</b> · ${o.label}`, o.target, o.nominal, o.straight, false]),
+      ...[["Wider: flat top to 34 ms", 6300, 22, 34], ["Wider: flat top to 36 ms", 6300, 22, 36], ["Wider: ramp up ends at 20 ms", 6300, 20, 32],
+          ["Higher: 6.6 kA, ramp to 22 ms", 6600, 22, 32], ["Higher: 7.0 kA, ramp to 22 ms", 7000, 22, 32], ["Higher: 7.0 kA, ramp to 24 ms", 7000, 24, 32]]
+        .map(([n, I, tr, tf]) => { const g = gfind(I, tr, tf, true); return g ? [n + " · robust", g.target, g.nominal, g.straight, false] : null; }).filter(Boolean),
+      ["<b>T6</b> · 6.6 kA, ramp to 23 ms · robust", L.T6.target, L.T6.metrics, L.T6.straight, true]];
+    document.querySelector("#hr-opt-table tbody").innerHTML = OPT.map(o => optRow(...o)).join("");
+    const asCell = g => ({ I: g.target[0], tr: g.target[2], tf: g.target[3], te: g.target[4], flat_pp_pct: g.nominal.flat_pp_pct, Ia_max_A: g.nominal.Ia_max_A, ...g.straight });
+    const rob = RG.grid.filter(g => g.robust);
+    heatmap(document.getElementById("hr-heat-wide"), rob.filter(g => [20, 22].includes(g.target[2]) && [32, 34, 36].includes(g.target[3]) && [6300, 6600, 7000].includes(g.target[0])).map(asCell));
+    heatmap(document.getElementById("hr-heat-high"), rob.filter(g => [22, 23, 24].includes(g.target[2]) && [32, 33].includes(g.target[3])).map(asCell));
+
+    // what-ifs
+    const WI = Object.fromEntries(D.whatif.map(w => [w.key, w]));
+    const WS = [["A0", "--s1", "T2 (150 A, Ki 0)", ""], ["A4", "--s2", "150 A, Ki −1", ""], ["B0", "--s3", "300 A, Ki 0", ""], ["B1", "--s6", "300 A, Ki −1", ""]];
+    const gwi = [], tx = WI.A0.trace.t;
+    const tgtA = L.T2.trace.target;
+    lineChart(document.getElementById("wi-nom"), { x: tx, xmax: 60, ymin: 0, ymax: 8.5, unit: "kA", digits: 2, group: gwi, height: 200,
+      series: [{ name: "T2's target", y: tgtA, color: "--ink-3", dash: "5 4", width: 1.4 },
+               ...WS.map(([k, c, n]) => ({ name: n, short: k, y: WI[k].trace.Ip, color: c }))] });
+    lineChart(document.getElementById("wi-conf"), { x: tx, xmax: 60, ymin: 0, ymax: 8.5, unit: "kA", digits: 2, group: gwi, height: 200,
+      series: [{ name: "T2's target", y: tgtA, color: "--ink-3", dash: "5 4", width: 1.4 }, ...WS.map(([k, c, n]) => ({ name: n, short: k, y: WI[k].trace.Ip_conf_m10, color: c }))] });
+    lineChart(document.getElementById("wi-ia"), { x: tx, xmax: 60, ymin: -320, ymax: 320, unit: "A", digits: 0, group: gwi, height: 180,
+      series: WS.map(([k, c, n]) => ({ name: n, short: k, y: WI[k].trace.Ia, color: c })) });
+    lineChart(document.getElementById("wi-ia-conf"), { x: tx, xmax: 60, ymin: -320, ymax: 320, unit: "A", digits: 0, group: gwi, height: 180,
+      series: WS.map(([k, c, n]) => ({ name: n, short: k, y: WI[k].trace.Ia_conf_m10, color: c })) });
+    legend(document.getElementById("wi-legend"), [...WS.map(([k, c, n]) => ({ name: `${k} · ${n}`, color: c })), { name: "targets", color: "--ink-3", kind: "dash" }]);
+    const VN = ["confinement −10 %", "confinement +10 %", "impurities ×0.8", "impurities ×1.25"];
+    const wiHead = `<tr><th>Variant</th><th class="r">Flat top, nominal</th><th class="r">Shot-to-shot changes</th><th class="r">Doubled changes</th>` + VN.map(v => `<th class="r">${v}</th>`).join("") + `<th class="r">Quench</th><th class="r">Coil peak</th></tr>`;
+    const wiRow = w => { const n = w.nominal, t = w.target, st = w.straight;
+      return `<tr class="${w.key === "A0" ? "hl" : ""}"><td><b>${w.key}</b> · ${w.label}<span class="sub2">${w.wall === "median" ? "median wall" : "Session 4812's wall"} · ${fmt(t[0] / 1000, 1)} kA, flat ${t[2]}–${t[3]} ms</span></td><td class="r"><b>${fmt(n.flat_pp_pct, 2)} %</b></td><td class="r">${pct(st.day_pp_mean)}<span class="sub2">worst ${pct(st.day_pp_max)}</span></td><td class="r">${pct(st.big_pp_mean)}<span class="sub2">worst ${pct(st.big_pp_max)}</span></td>` +
+        VN.map(v => { const x = w.per[v]; return x && x.flat_pp_pct !== null && x.flat_pp_pct !== undefined ? `<td class="r">${pct(x.flat_pp_pct)}<span class="sub2">${fmt(x.flat_mean_kA, 2)} kA</span></td>` : `<td class="r">no flat top</td>`; }).join("") +
+        `<td class="r">${fmt(n.t_below10_ms)} ms<span class="sub2">from ${fmt(n.Ip_at_end_kA, 2)} kA</span></td><td class="r">${fmt(n.Ia_max_A, 0)} A</td></tr>`; };
+    // per-variant rows: Ip vs target (nominal and confinement -10 %) | FPGA waveforms
+    const WC = { A0: "--s1", A1: "--s5", A2: "--s4", A3: "--s3", A4: "--s2", B0: "--s2", B1: "--s6", B2: "--s3", B3: "--s4", B4: "--s5" };
+    const variantRows = (gridId, keys) => {
+      const grid = document.getElementById(gridId), gv = [];
+      keys.forEach(k => {
+        const w = WI[k], t = w.trace, tg = w.target, c = WC[k];
+        const wall = w.wall === "median" ? "median wall" : "Session 4812's wall";
+        lineChart(panel(grid, `${k} · ${w.label}`, `kA · ${wall} · ${fmt(tg[0] / 1000, 1)} kA, ${tg[2]}–${tg[3]} ms, down by ${tg[4]} ms`),
+          { x: t.t, xmax: 65, ymin: 0, ymax: 10, unit: "kA", digits: 2, group: gv, height: 180,
+            series: [{ name: "target", y: t.target, color: "--ink-3", dash: "5 4", width: 1.4 },
+                     { name: "confinement −10 %", short: "conf −10 %", y: t.Ip_conf_m10, color: c, dash: "2 3", width: 1.4 },
+                     { name: "Ip", y: t.Ip, color: c }] });
+        lineChart(panel(grid, `${k} · FPGA waveforms`, `counts · Kp ${String(w.Kp).replace("-", "−")} · Ki ${w.ki_scale === 1 ? String(w.Ki).replace("-", "−") : "−1/" + Math.round(1 / w.ki_scale)} · ${w.gain_factor === 2 ? "8192 = 300 A" : "8192 = 150 A"}`),
+          { x: t.t, xmax: 65, ymin: -8192, ymax: 8192, unit: "", digits: 0, group: gv, height: 180,
+            series: [{ name: "setpoint", y: t.sp_counts, color: "--ink-3", dash: "5 4", width: 1.4 }, { name: "feed-forward", y: t.ff_counts, color: "--measured", width: 1.5 },
+                     { name: "DAC A", y: t.dac_counts, color: c, width: 2.1 }],
+            dots: [{ pts: pwl(w.ff), color: "--measured" }] });
+      });
+    };
+    const wiLegend = [{ name: "Ip", color: "--ink-2" }, { name: "Ip, confinement −10 %", color: "--ink-2", kind: "dash" }, { name: "target / setpoint", color: "--ink-3", kind: "dash" },
+                      { name: "feed-forward and its breakpoints", color: "--measured" }, { name: "DAC A output, in the variant's colour", color: "--s1" }];
+    legend(document.getElementById("wi-ki-legend"), wiLegend);
+    legend(document.getElementById("wi-amp-legend"), wiLegend);
+    variantRows("wi-ki-grid", ["A0", "A1", "A2", "A3", "A4"]);
+    variantRows("wi-amp-grid", ["B0", "B1", "B2", "B3", "B4"]);
+    document.querySelector("#wi-ki-table thead").innerHTML = wiHead;
+    document.querySelector("#wi-ki-table tbody").innerHTML = D.whatif.filter(w => w.group === "ki").map(wiRow).join("");
+    document.querySelector("#wi-amp-table thead").innerHTML = wiHead;
+    document.querySelector("#wi-amp-table tbody").innerHTML = [WI.A0, ...D.whatif.filter(w => w.group === "amp")].map(wiRow).join("");
+
+    // 6. commands
+    document.getElementById("commands").innerHTML = ["N0", "T3", "T6", "T2", "T4", "T5", "T2r", "R0"].map(k => { const l = L[k];
+      const c = l.command + ` --comment "Flat-top series ${k}"`;
+      return `<div class="kv"><b>${k}</b> · ${l.what}</div><div class="cmd"><pre>${esc(c)}</pre><button type="button" data-cmd="${encodeURIComponent(c)}">Copy</button></div>`; }).join("");
+    document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+      const text = decodeURIComponent(b.dataset.cmd);
+      const sel = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; };
+      try { navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); }, sel); } catch (e) { sel(); }
+    }));
+
+    // 7. sensitivity
+    const S = D.sensitivity;
+    document.getElementById("sens-head").innerHTML = "<th>Line</th>" + S.variants.map(v => `<th class="r">${v}</th>`).join("");
+    document.querySelector("#sens-table tbody").innerHTML = S.rows.map(r => `<tr><td><span class="sw" style="background:${css(LC[r.key])}"></span><b>${r.key}</b></td>` +
+      r.values.map(v => v.flat_pp_pct === null || v.flat_pp_pct === undefined ? `<td class="r">no flat top</td>` : `<td class="r">${fmt(v.flat_pp_pct)} %<span class="sub2">${fmt(v.flat_mean_kA, 2)} kA</span></td>`).join("") + "</tr>").join("");
+  }
+  fetch("flattop-data.json").then(r => r.json()).then(D => {
+    DATA = D; lastW = document.documentElement.clientWidth; render(D);
+    let timer = null;
+    window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => {
+      const w = document.documentElement.clientWidth; if (Math.abs(w - lastW) > 30) { lastW = w; render(DATA); } }, 200); });
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", () => render(DATA));
+    new MutationObserver(() => render(DATA)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }).catch(err => {
+    document.querySelectorAll(".grid2, .grid3").forEach(n => n.innerHTML = '<p class="loading">The chart data (flattop-data.json) did not load: ' + err + '</p>');
+  });
+})();
+</script>

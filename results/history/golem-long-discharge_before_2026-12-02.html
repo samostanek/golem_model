@@ -1,0 +1,499 @@
+<meta charset="utf-8">
+<title>GOLEM Long-Discharge Simulations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with full-width figure bands; charts as small multiples on a two-column grid. */
+:root {
+  --bg: #f7f8f9;
+  --surface: #fcfcfb;
+  --ink: #12161b;
+  --ink-2: #4a525c;
+  --ink-3: #6f7782;
+  --rule: #d9dee4;
+  --grid: #e7eaee;
+  --accent: #1f5fae;
+  --accent-soft: #e3edf9;
+  --measured: #3a4048;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --warn: #9a5b00; --warn-soft: #fbf0dc;
+  --good: #1f7a3a;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121519; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8d959f;
+    --rule: #2f353c; --grid: #252a30; --accent: #7fb1ee; --accent-soft: #1d2b3c; --measured: #d6dadf;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+    --warn: #e9b35c; --warn-soft: #2f2617; --good: #5fc27c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121519; --surface: #1a1d21; --ink: #eef0f2; --ink-2: #b9c0c8; --ink-3: #8d959f;
+  --rule: #2f353c; --grid: #252a30; --accent: #7fb1ee; --accent-soft: #1d2b3c; --measured: #d6dadf;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --warn: #e9b35c; --warn-soft: #2f2617; --good: #5fc27c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; margin-top: 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.12rem; margin-top: 1.8rem; }
+p { margin: 0.7rem 0; }
+.eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: 1.08rem; color: var(--ink-2); margin-top: 0.9rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1rem; font: 0.82rem/1.4 var(--f-mono); color: var(--ink-3); }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+a { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+.findings { display: grid; gap: 0.9rem; margin-top: 1.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; min-width: 0; }
+.finding .k { font: 600 1.6rem/1.1 var(--f-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.finding .t { font-weight: 600; margin-top: 0.35rem; }
+.finding p { color: var(--ink-2); font-size: 0.92rem; margin: 0.35rem 0 0; }
+
+.note { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; margin: 1.2rem 0; max-width: 72ch; }
+.note b { color: var(--warn); }
+
+.tablewrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font: 500 0.72rem/1.3 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); background: var(--bg); white-space: nowrap; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr.hl td { background: var(--accent-soft); }
+#p6-table td:nth-child(2), #revised-table td:nth-child(2), #proposal-table td:nth-child(2) { min-width: 15rem; }
+.pill { display: inline-block; font: 500 0.72rem/1.5 var(--f-mono); padding: 0 0.45rem; border-radius: 99px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; }
+.pill.pos { border-color: var(--warn); color: var(--warn); }
+.pill.flux { border-color: var(--accent); color: var(--accent); }
+.pill.mhd, .pill.bt { color: var(--ink-3); }
+
+figure { margin: 1.4rem 0; }
+figcaption { font-size: 0.86rem; color: var(--ink-2); margin-top: 0.5rem; max-width: 80ch; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+.panel { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.8rem 0.4rem; position: relative; }
+.panel h4 { margin: 0 0 0.2rem; font: 600 0.86rem/1.3 var(--f-body); }
+.panel .sub { font: 0.74rem/1.3 var(--f-mono); color: var(--ink-3); }
+.chart { width: 100%; display: block; }
+.chart text { fill: var(--ink-3); font: 11px var(--f-mono); }
+.chart .axis line, .chart .axis path { stroke: var(--rule); }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .xh { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .vmark { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: 0.6rem 0 0.2rem; font-size: 0.84rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend i { width: 18px; height: 0; border-top: 2.5px solid currentColor; display: inline-block; }
+.legend i.dash { border-top-style: dashed; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.6rem; font: 0.75rem/1.45 var(--f-mono); color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,0.12); z-index: 5; white-space: nowrap; }
+.tip .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+.dumbbell text { fill: var(--ink-2); font: 13px var(--f-body); }
+.dumbbell .tick { fill: var(--ink-3); font: 11px var(--f-mono); }
+
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmd { position: relative; margin: 0.5rem 0 1rem; }
+.cmd pre { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.8rem; overflow-x: auto; font: 0.76rem/1.5 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; word-break: break-all; }
+.cmd button { position: absolute; top: 6px; right: 6px; font: 500 0.72rem var(--f-mono); background: var(--bg); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 4px; padding: 0.15rem 0.5rem; cursor: pointer; }
+.steps { display: grid; gap: 1rem; margin-top: 1rem; }
+.step { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.step .tag { font: 600 0.95rem/1 var(--f-display); color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 0.45rem 0; text-align: center; }
+.step h3 { margin: 0; font-size: 1.02rem; }
+.step p { margin: 0.3rem 0; color: var(--ink-2); font-size: 0.93rem; }
+.kv { font: 0.8rem/1.4 var(--f-mono); color: var(--ink-3); }
+ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25rem 0; }
+.loading { color: var(--ink-3); font: 0.85rem var(--f-mono); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="page">
+  <header class="col">
+    <div class="eyebrow">GOLEM tokamak · real_time_pid · discharge model</div>
+    <h1>GOLEM Long-Discharge Simulations</h1>
+    <p class="lede">A 0D model of GOLEM, calibrated on 2026 shots, run against the PID long-discharge proposal. What limits the plasma length today, how the AE Techron can pre-bias the transformer core for about 45 % more flux, and which shots to take next.</p>
+    <div class="meta"><span>29 Nov 2026</span><span>model: golem_model/ (calibrate.py, gm/)</span><span>record: #55094, 59.4 ms</span></div>
+  </header>
+
+  <section class="findings" aria-label="Main findings">
+    <div class="finding"><div class="k">≈ 60 ms</div><div class="t">Today's limit: the position waveforms</div><p>#55094's radial and vertical waveforms ramp to 0 V between 50 and 65 ms. In the model the column then reaches the limiter, just where the measured records end (62–63 ms).</p></div>
+    <div class="finding"><div class="k">0.20 → 0.28 V·s</div><div class="t">Pre-bias the core</div><p>Feed-forward drives the AE Techron to +147 A before the Ecd bank fires and pushes the core to −0.09 V·s. Released at breakdown, it leaves about 45 % more flux, and it starts burn-through more reliably.</p></div>
+    <div class="finding"><div class="k">61 → 77 ms</div><div class="t">At today's banks</div><p>775/320 V with delayed timing: 61 ms without bias, 74.5 ms with it, 77 ms with feed-forward braking. A lower U_cd and more Bt reach 93–108 ms in the model.</p></div>
+    <div class="finding"><div class="k">68 A/V · Kp &lt; 0</div><div class="t">The PID side is known</div><p>Measured on 14 shots: DAC A full scale commands ±150 A, as much as #55094's open-loop waveform. Shots 54969–54983 show that a positive gain drives the wrong way.</p></div>
+  </section>
+
+  <h2 id="limits">What limits the length</h2>
+  <div class="col">
+    <p>Each line was run twice: once with the position model, and once with position effects off, so that only the transformer flux and q(a) can end the shot. The gap between the two is the time lost to position control.</p>
+  </div>
+  <figure>
+    <div class="panel"><svg id="dumbbell" class="chart dumbbell" role="img" aria-label="Discharge length with and without the position model, per line"></svg>
+      <div class="legend" id="dumbbell-legend"></div></div>
+    <figcaption>Nominal runs, median wall, no random disruptions. Dots further right than about 66 ms need both a longer-lasting position program and a lower loop voltage.</figcaption>
+  </figure>
+  <div class="tablewrap"><table id="limits-table"><thead><tr><th>Line</th><th class="r">With position model</th><th>Ends by</th><th class="r">Flux and q only</th><th class="r">Mean U_loop</th><th class="r">Core flux at end</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="prebias">Pre-biasing the core</h2>
+  <div class="col">
+    <p>Every long shot so far ended after about 0.2 V·s, counted from a core that starts at zero flux. The bank can swing it only from zero to saturation. Iron-core tokamaks get around this with a bias current: STOR-M normally runs with one and ran without it only "to obtain an earlier iron core saturation" (Mitarai et al., PLASMA 2014).</p>
+    <p>On GOLEM the AE Techron winding can be the bias winding. <code>waveform_FF</code> acts from the FPGA trigger at t = 0, whatever the gains. So the feed-forward can drive +147 A while the primary is still open, which pushes the core to negative flux. The banks then fire at 35 ms, the bias is released over 4 ms, and the bank swings the core from about −0.09 V·s.</p>
+  </div>
+  <figure>
+    <div class="grid2">
+      <div class="panel"><h4>Vacuum test: core flux (B0a, B0b)</h4><div class="sub">800/400 V, vacuum · V·s · banks fire at 35 ms</div><svg id="vac-phi" class="chart" role="img" aria-label="Core flux in the two vacuum test shots"></svg></div>
+      <div class="panel"><h4>Vacuum test: AE Techron current</h4><div class="sub">A · feed-forward 8000 counts</div><svg id="vac-ia" class="chart" role="img" aria-label="AE Techron current in the two vacuum test shots"></svg></div>
+    </div>
+    <div class="legend" id="vac-legend"></div>
+    <figcaption>The prediction to test first. Without bias the core swings 0.214 V·s; with bias it sits at −0.101 V·s when the bank fires and swings 0.315 V·s. During the bias the loop voltage stays above −4.8 V, and Bt is off, so nothing breaks down.</figcaption>
+  </figure>
+  <div class="legend" id="p6-legend"></div>
+  <div class="grid2" id="p6-grid"></div>
+  <p class="kv">B1–B6 use the same bias program, and B2, B5 and B6 the same brake, so their coil-current lines lie on top of each other.</p>
+  <figure>
+    <div class="panel"><svg id="p6-dumbbell" class="chart dumbbell" role="img" aria-label="Phase 6 lines: model length and flux limit"></svg><div class="legend" id="p6-dumbbell-legend"></div></div>
+    <figcaption>Nominal model length with shaped position waveforms, against the length if position were held perfectly (flux and q only). B1ref is the same delayed timing without bias.</figcaption>
+  </figure>
+  <div class="tablewrap"><table id="p6-table"><thead><tr><th>Line</th><th>What</th><th class="r">Model length</th><th class="r">Flux limit</th><th class="r">MC median</th><th class="r">Burn-through failures</th><th class="r">Core flux start → end</th><th class="r">Ip max</th><th class="r">q min</th><th class="r">Mean U_loop</th></tr></thead><tbody></tbody></table></div>
+  <div class="col">
+    <h3>What the model found</h3>
+    <ul class="tight">
+      <li><b>More flux:</b> the plasma draws 0.27 V·s instead of 0.19 V·s. The gain is +11 to +20 ms in every variant tried (table below).</li>
+      <li><b>Easier start:</b> releasing the bias adds about 2.4 V of loop voltage at breakdown. Burn-through failures drop from 9/40 to 0–1/40, and U_cd can come down to 220–260 V. That lowers Ip and the loop voltage, so the flux lasts longer.</li>
+      <li><b>Brake, don't drive late:</b> positive feed-forward through the flat top lowers the loop voltage. Switching to negative current when the bank fades (tested at 70–100 ms) raised Ip and ended every shot sooner than steady braking.</li>
+      <li><b>No PID needed for the gain:</b> B1–B6 run with Kp = 0, so they need no K1 fix. The PID (B7) adds reproducibility, not length.</li>
+    </ul>
+  </div>
+  <h3>How much of it is model</h3>
+  <div class="tablewrap"><table id="sens-table"><thead><tr id="sens-head"><th>Line</th></tr></thead><tbody></tbody></table></div>
+  <div class="note"><b>Untested ground.</b> The core curve was fitted on 0…+0.2 V·s and is assumed symmetric. Hysteresis and remanence are not modelled, so the bias could fall short. Measure it first with the vacuum pair B0a/B0b, integrating the raw <code>loop_voltage_v</code> from t = 0 (StandardDAS zeroes U_loop before t_cd). STOR-M also saw a bias current spoil the field null at breakdown; if breakdown gets worse, finish the release at t_cd instead of t_cd + 4 ms.</div>
+
+  <h2 id="traces">Inside the proposal lines</h2>
+  <div class="col">
+    <p>Nominal traces for five lines from the proposal and the revised series. Hover a panel to read every line at the same time. The q(a) panel uses the nominal radius; the drift panel shows how far the column has moved toward the limiter, as a fraction of the minor radius.</p>
+  </div>
+  <div class="legend" id="traces-legend"></div>
+  <div class="grid2" id="traces-grid"></div>
+  <div class="tablewrap"><table id="traces-table"><thead><tr><th>Line</th><th class="r">Length</th><th>Ends by</th><th class="r">Ip max</th><th class="r">q min</th><th class="r">Coil current max</th><th class="r">Flux at end</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="series">Recommended series</h2>
+  <div class="col">
+    <p>The original proposal is sound in order and in its safety rules. The simulations change three things:</p>
+    <ul class="tight">
+      <li>The sign is known: run Kp &lt; 0 and keep a single +256 check.</li>
+      <li>Position waveforms must last past the target length and follow Ip.</li>
+      <li>The gain is known (68 A/V), so Phase 1 measures the response instead of the authority.</li>
+    </ul>
+    <p>Lines R2–R6 use position waveforms shaped by the model from the required vertical field. Scan the radial amplitude around them on the machine. The model's position response rests on a crude calibration.</p>
+  </div>
+  <div class="note"><b>Operator only.</b> These are text proposals. The operator checks each line with <code>./Dirigent.sh --dry-run</code> and fires it. Agents never run <code>Dirigent.sh</code>, <code>Cn</code> or <code>Conductor.sh</code>. Lines with <code>FPGA_bitstream_version='1.2.0'</code> need the 75 ms bitstream built and loaded first, and the scope records lengthened to at least 90 ms by hand.</div>
+
+  <div class="steps" id="phases">
+    <div class="step"><div class="tag">0</div><div><h3>Reference with the PID loaded, gains 0</h3><p>R1 below. This is #55094's recipe without the open-loop waveform, on the new bitstream. Model: about 60 ms, ended by the position ramp-down.</p></div></div>
+    <div class="step"><div class="tag">1</div><div><h3>Sign check: Kp −256, then one Kp +256</h3><p>Shots 54969–54983 already show that a positive gain drives the coil the wrong way. Read the sign from the AE Techron current against the error, not from the length: the two differ by under 0.5 ms in the model. Expected q min: 3.8 (−256) against 3.6 (+256).</p></div></div>
+    <div class="step"><div class="tag">2</div><div><h3>Gain ladder, negative only: −512, −1024, −2048</h3><p>Model: Ip trimmed by 0.1–0.5 kA, q min up from 3.7 to 4.3. −2048 saturates DAC A on a 6 kA setpoint; settle on Kp* = −1024 unless −2048 is clearly better.</p></div></div>
+    <div class="step"><div class="tag">3</div><div><h3>Flat-top level at Kp*: SP50, SP60, SP70</h3><p>SP50 gives the lowest loop voltage (2.66 V, against 2.81 V) and the most flux left over. With #55094's position waveforms all three still end at about 60 ms; the difference shows only once the position program lasts longer.</p></div></div>
+    <div class="step"><div class="tag">4</div><div><h3>Position program that lasts: R2, R3</h3><p>The new step. The radial waveform peaks at 16 V around 40–50 ms and tapers to 0 V at about 80 ms. Scan the radial amplitude ×1.0 / ×1.25. A flat 16 V held to 70 ms over-pushes the column in the model (about 53 ms).</p></div></div>
+    <div class="step"><div class="tag">5</div><div><h3>More Bt: R4 (850 V), R5 (900 V); R6 for comparison</h3><p>More Bt means a hotter plasma and a lower loop voltage. Model: 67.6–68 ms. R6 swaps the PID for #55094's open-loop waveform and lands at the same length; the PID's gain is in reproducibility and q, not in flux. 75 ms is beyond the flux limit at 775–900 V.</p></div></div>
+    <div class="step"><div class="tag">6</div><div><h3>Pre-bias the core: B0 → B7</h3><p>Needs a PID window of about 130 ms and Conductor's breakpoint cap raised to 130 ms. Bitstream 1.3.0 (130 ms window on the existing 24-bit counter, K1 fixed) is built (clean, timing met, 2026-11-30) from the dirigent branch <code>pid-v1.3.0</code> but not yet on the board, and the Conductor checks on <code>real-time-pid-kp-kd</code> are not merged, so a bench test with no plasma comes first. Also needs t_Bt/t_cd at 34.8/35 ms, and records of at least 170 ms. First the vacuum pair B0a/B0b, run through Conductor. Then B1ref/B1 interleaved, then braking (B2), U_cd stepped down only while breakdown holds (B3), then Bt up (B4–B6). B7 adds the PID and needs K1 fixed.</p></div></div>
+  </div>
+
+  <div class="tablewrap"><table id="revised-table"><thead><tr><th>Line</th><th>What</th><th class="r">Model length</th><th>Ends by</th><th class="r">Flux limit</th><th class="r">Ip max</th><th class="r">q min</th><th class="r">MC median</th><th class="r">Burn-through failures</th></tr></thead><tbody></tbody></table></div>
+  <figure>
+    <div class="grid2">
+      <div class="panel"><h4>Radial coil waveforms</h4><div class="sub">volts at the Kepco input · R1 = #55094's</div><svg id="wf-radial" class="chart" role="img" aria-label="Radial position waveforms of R1 to R5"></svg></div>
+      <div class="panel"><h4>Vertical coil waveforms</h4><div class="sub">volts at the Kepco input</div><svg id="wf-vertical" class="chart" role="img" aria-label="Vertical position waveforms of R1 to R5"></svg></div>
+    </div>
+    <div class="legend" id="wf-legend"></div>
+  </figure>
+  <h3>Command lines, R1–R6</h3>
+  <div id="commands"></div>
+  <h3>Command lines, Phase 6</h3>
+  <p class="kv">B0a/B0b: vacuum, 800/400 V, through Conductor (<code>infrastructure.working_gas.vacuum=1</code>; the legacy shim refuses vacuum mode). B0a: no <code>waveform_FF</code>. B0b: <code>waveform_FF='<span id="bias-ff"></span>'</code>, gains 0, t_Bt/t_cd 34 800/35 000 µs.</p>
+  <div id="commands6"></div>
+
+  <details>
+    <summary>All 27 lines of the original proposal, simulated (60 Monte Carlo copies each)</summary>
+    <div class="tablewrap"><table id="proposal-table"><thead><tr><th>Line</th><th>What</th><th class="r">Nominal</th><th>Ends by</th><th class="r">Ip max</th><th class="r">q min</th><th class="r">DAC sat.</th><th class="r">MC median</th><th class="r">MC max</th><th class="r">Short shots</th></tr></thead><tbody></tbody></table></div>
+    <p class="kv">Kp* = −1024 for Phases 3–5. POS = #55094's waveforms; POSx = the proposal's extended waveforms.</p>
+  </details>
+
+  <h2 id="trust">How far to trust it</h2>
+  <div class="col">
+    <p>Each part of the model was fitted to a different set of shots, and then checked on shots it was not fitted to.</p>
+  </div>
+  <h3>Plasma current and loop voltage, measured against model</h3>
+  <div class="legend"><span style="color:var(--measured)"><i></i>measured</span><span style="color:var(--s1)"><i></i>model</span></div>
+  <div class="grid2" id="val-grid"></div>
+  <p class="kv">#54785 (12 kA) shows the weak spot: at high current the position model ends the shot far too early.</p>
+
+  <h3>Closed-loop PID shots with the AE Techron scope</h3>
+  <div class="col"><p>Bitstream 1.0.0, Ki only (54975, 54978, 54983) and feed-forward only (54984). These shots set the amplifier gain and checked the FPGA model. The PID sees Ip alone, not Ip plus the chamber current.</p></div>
+  <div class="legend"><span style="color:var(--measured)"><i></i>measured</span><span style="color:var(--s1)"><i></i>model</span><span style="color:var(--ink-3)"><i class="dash"></i>plasma end</span></div>
+  <div class="grid2" id="pid-grid"></div>
+
+  <h3>Calibration</h3>
+  <div class="tablewrap"><table id="cal-table"><thead><tr><th>Part</th><th>Fitted on</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Toroidal field</td><td>Bt of 8 shots</td><td>RLC + crowbar, 2.5 mT rms. Peak at 31 ms, decay τ 43.6 ms</td></tr>
+    <tr><td>Transformer and core</td><td>U_loop of 7 plasma shots, measured Ip imposed</td><td>N1 = 33.4, R1 = 0.36 Ω, leakage 11 mH, saturation midpoint 0.125 V·s (2018 fit: 0.126). Reproduces the vacuum shot #55009, which was not in the fit</td></tr>
+    <tr><td>AE Techron</td><td>Scope of 54969–54984</td><td>68 A/V (68–71 on 14 shots). Effective coupling −10.6 turns; halves the U_loop misfit. The Nov-25 open-loop shots independently give 160 A at the waveform's 14 (147 A from the 14 → 8000 counts mapping)</td></tr>
+    <tr><td>Breakdown and burn-through</td><td>Plasma start of 6 shots</td><td>Start within 0.3 ms. Threshold between 285 and 300 V at 12 mPa (measured: 273 V fails, 293 V works)</td></tr>
+    <tr><td>Confinement</td><td>Ip and U_loop of 6 shots</td><td>τ_E ∝ q^2.2, 0.10 × neo-Alcator. Flat-top Te0 150–200 eV</td></tr>
+    <tr><td>Position</td><td>Ends of 11 shots without position control; #55094</td><td>Ends within 2.2 ms rms. Radial-coil gain from one shot only. Vertical channel assumed</td></tr>
+    <tr><td>Scatter</td><td>14 repeats #55105–#55118</td><td>Burn-through failure rate matches (13–18 % against 21 %). The spread of the long shots is too narrow: median 59.5 ms against 46 ms measured</td></tr>
+  </tbody></table></div>
+  <div class="col">
+    <h3>Known limits</h3>
+    <ul class="tight">
+      <li><b>Position:</b> no position measurement exists in the Conductor era. Every conclusion that turns on the position waveforms is a direction to scan, not a setting.</li>
+      <li><b>Validity domain:</b> U_Bt 740–900 V, U_cd 290–400 V, 10–12 mPa, Ip up to about 9 kA.</li>
+      <li><b>AE Techron limits:</b> its voltage compliance and current limit were never reached in the data. The bias holds about 147 A for 30 ms; check the amplifier's pulse rating.</li>
+      <li><b>Core negative branch:</b> the pre-bias numbers assume the core curve is symmetric and ignore hysteresis and remanence. The B0 vacuum pair measures this.</li>
+      <li><b>Not modelled:</b> runaway electrons, core hysteresis, remanent flux.</li>
+      <li><b>To check on the machine:</b> HANDOFF (21 Nov) says Conductor's current stabilization never powers the AE Techron. The U_loop of #55094, #55118, #54785 and #55075 shows it was powered.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const SER = ["--s1", "--s2", "--s3", "--s4", "--s5"];
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d);
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || mag * 10;
+    const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  const reasonPill = r => {
+    if (!r) return "";
+    if (r.startsWith("position")) return '<span class="pill pos">position</span>';
+    if (r.startsWith("current decayed")) return '<span class="pill flux">flux</span>';
+    if (r.startsWith("radiative")) return '<span class="pill">burn-through</span>';
+    if (r.startsWith("q(a)")) return '<span class="pill">q(a) &lt; 2</span>';
+    if (r.startsWith("MHD")) return '<span class="pill mhd">random MHD</span>';
+    if (r.startsWith("plasma outlasted")) return '<span class="pill">outlasted record</span>';
+    return '<span class="pill">' + r + '</span>';
+  };
+
+  // ---- line chart with crosshair + tooltip; charts in a group share the crosshair
+  function lineChart(svg, o) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width) || 520), Hh = o.height || 210, m = { l: 44, r: 12, t: 10, b: 28 };
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    const iw = W - m.l - m.r, ih = Hh - m.t - m.b;
+    let ymin = o.ymin, ymax = o.ymax;
+    if (ymin === undefined || ymax === undefined) {
+      let lo = Infinity, hi = -Infinity;
+      o.series.forEach(s => s.y.forEach(v => { if (v !== null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+      if (ymin === undefined) ymin = Math.min(0, lo); if (ymax === undefined) ymax = hi + (hi - ymin) * 0.08;
+    }
+    const xmax = o.xmax || o.x[o.x.length - 1];
+    const X = v => m.l + (v / xmax) * iw, Y = v => m.t + ih - ((v - ymin) / (ymax - ymin)) * ih;
+    const g = el("g", {}, svg);
+    niceTicks(ymin, ymax, 4).forEach(v => {
+      el("line", { class: "gridline", x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v) }, g);
+      if (Math.abs(v) < 1e-12) v = 0;
+      el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, g).textContent = v;
+    });
+    niceTicks(0, xmax, W < 420 ? 4 : 6).forEach(v => {
+      el("text", { x: X(v), y: Hh - 8, "text-anchor": "middle" }, g).textContent = v;
+    });
+    el("line", { class: "axis", x1: m.l, x2: m.l + iw, y1: Y(Math.max(ymin, 0)), y2: Y(Math.max(ymin, 0)), stroke: css("--rule") }, g);
+    el("text", { x: m.l + iw, y: m.t + 12, "text-anchor": "end" }, g).textContent = o.xunit || "t [ms]";
+    (o.vlines || []).forEach(v => el("line", { class: "vmark", x1: X(v), x2: X(v), y1: m.t, y2: m.t + ih }, g));
+    const clip = "c" + Math.random().toString(36).slice(2);
+    const defs = el("defs", {}, svg); const cp = el("clipPath", { id: clip }, defs); el("rect", { x: m.l, y: m.t, width: iw, height: ih }, cp);
+    o.series.forEach(s => {
+      let d = "", pen = false;
+      s.y.forEach((v, i) => {
+        if (v === null || o.x[i] > xmax) { pen = false; return; }
+        const yy = Math.max(ymin - (ymax - ymin), Math.min(ymax + (ymax - ymin), v));
+        d += (pen ? "L" : "M") + X(o.x[i]).toFixed(1) + " " + Y(yy).toFixed(1); pen = true;
+      });
+      el("path", { d, fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash || "none", "clip-path": `url(#${clip})` }, svg);
+    });
+    const xh = el("line", { class: "xh", y1: m.t, y2: m.t + ih, x1: -10, x2: -10 }, svg);
+    const hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+    const panel = svg.closest(".panel");
+    if (svg._tip) svg._tip.remove();
+    const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; panel.appendChild(tip); svg._tip = tip;
+    const api = {
+      show(xv) {
+        const i = Math.max(0, Math.min(o.x.length - 1, Math.round(xv / (o.x[1] - o.x[0]))));
+        if (o.x[i] > xmax) { api.hide(); return; }
+        xh.setAttribute("x1", X(o.x[i])); xh.setAttribute("x2", X(o.x[i]));
+        tip.innerHTML = `<div>t = ${fmt(o.x[i], 1)} ms</div>` + o.series.map(s => `<div><span class="sw" style="background:${css(s.color)}"></span>${s.short || s.name}: ${fmt(s.y[i], o.digits ?? 2)} ${o.unit || ""}</div>`).join("");
+        tip.hidden = false;
+        const r = svg.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+        const px = r.left - pr.left + (X(o.x[i]) / W) * r.width;
+        const left = px + 12 + 220 > pr.width ? px - 12 - tip.offsetWidth : px + 12;
+        tip.style.left = Math.max(4, left) + "px"; tip.style.top = (r.top - pr.top + 8) + "px";
+      },
+      hide() { xh.setAttribute("x1", -10); xh.setAttribute("x2", -10); tip.hidden = true; }
+    };
+    const toX = ev => { const r = svg.getBoundingClientRect(); return ((ev.clientX - r.left) / r.width * W - m.l) / iw * xmax; };
+    hit.addEventListener("pointermove", ev => (o.group ? o.group.forEach(c => c.show(toX(ev))) : api.show(toX(ev))));
+    hit.addEventListener("pointerleave", () => (o.group ? o.group.forEach(c => c.hide()) : api.hide()));
+    if (o.group) o.group.push(api);
+    return api;
+  }
+  const legend = (node, items) => { node.innerHTML = items.map(it => `<span style="color:${css(it.color)}"><i class="${it.dash ? "dash" : ""}"></i><span style="color:var(--ink-2)">${it.name}</span></span>`).join(""); };
+
+  function panel(parent, title, sub) {
+    const p = document.createElement("div"); p.className = "panel";
+    p.innerHTML = `<h4>${title}</h4>` + (sub ? `<div class="sub">${sub}</div>` : "");
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "chart"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", title);
+    p.appendChild(svg); parent.appendChild(p); return svg;
+  }
+
+  function dumbbell(svg, rows, opt = {}) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 900), narrow = W < 680;
+    const rowH = narrow ? 50 : 34, m = { l: narrow ? 12 : Math.min(360, W * 0.38), r: 20, t: 22, b: 30 };
+    const Hh = m.t + m.b + rows.length * rowH;
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+    const xmin = opt.xmin || 50, xmax = opt.xmax || 80, iw = W - m.l - m.r, X = v => m.l + (v - xmin) / (xmax - xmin) * iw;
+    niceTicks(xmin, xmax, narrow ? 3 : 6).forEach(v => {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: Hh - m.b, stroke: css("--grid") }, svg);
+      el("text", { class: "tick", x: X(v), y: Hh - 10, "text-anchor": "middle" }, svg).textContent = v + " ms";
+    });
+    el("line", { x1: X(59.4), x2: X(59.4), y1: m.t - 8, y2: Hh - m.b, stroke: css("--ink-3"), "stroke-dasharray": "3 4" }, svg);
+    el("text", { class: "tick", x: X(59.4) + 5, y: m.t - 10 }, svg).textContent = "record 59.4 ms";
+    rows.forEach((r, i) => {
+      const y0 = m.t + i * rowH, y = narrow ? y0 + rowH - 14 : y0 + rowH / 2;
+      el("text", narrow ? { x: m.l, y: y0 + 16 } : { x: m.l - 12, y: y + 4, "text-anchor": "end" }, svg).textContent = r.name;
+      el("line", { x1: X(r.with_position), x2: X(r.flux_only), y1: y, y2: y, stroke: css("--rule"), "stroke-width": 3 }, svg);
+      const b = el("circle", { cx: X(r.flux_only), cy: y, r: 8, fill: css("--s1"), stroke: css("--surface"), "stroke-width": 2 }, svg);
+      const a = el("circle", { cx: X(r.with_position), cy: y, r: 5, fill: css("--s2"), stroke: css("--surface"), "stroke-width": 2 }, svg);
+      el("title", {}, a).textContent = `${r.name}: ${fmt(r.with_position)} ms ${opt.aLabel || "with the position model"}`;
+      el("title", {}, b).textContent = `${r.name}: ${fmt(r.flux_only)} ms on flux and q alone`;
+    });
+  }
+
+  let DATA = null, lastW = 0;
+  function render(D) {
+    ["traces-grid", "val-grid", "pid-grid", "p6-grid"].forEach(id => (document.getElementById(id).innerHTML = ""));
+    // dumbbell + limits table
+    dumbbell(document.getElementById("dumbbell"), D.limits);
+    legend(document.getElementById("dumbbell-legend"), [{ name: "with the position model", color: "--s2" }, { name: "flux and q only (position held)", color: "--s1" }]);
+    document.querySelector("#limits-table tbody").innerHTML = D.limits.map(r =>
+      `<tr><td>${r.name}</td><td class="r">${fmt(r.with_position)} ms</td><td>${reasonPill(r.reason)}</td><td class="r">${fmt(r.flux_only)} ms</td><td class="r">${fmt(r.U_mean, 2)} V</td><td class="r">${fmt(r.phi_end, 3)} V·s</td></tr>`).join("");
+
+    // pre-bias section
+    const P6 = D.phase6, vac = P6.vacuum;
+    const gv = [];
+    lineChart(document.getElementById("vac-phi"), { x: vac.B0a.trace.t, xmax: 140, ymin: -0.12, ymax: 0.24, unit: "V·s", digits: 3, group: gv, height: 190, vlines: [P6.T0_ms],
+      series: [{ name: "B0a, no bias", y: vac.B0a.trace.phi, color: "--measured" }, { name: "B0b, bias", y: vac.B0b.trace.phi, color: "--s1" }] });
+    lineChart(document.getElementById("vac-ia"), { x: vac.B0a.trace.t, xmax: 140, ymin: -20, ymax: 170, unit: "A", digits: 0, group: gv, height: 190, vlines: [P6.T0_ms],
+      series: [{ name: "B0a, no bias", y: vac.B0a.trace.Ia, color: "--measured" }, { name: "B0b, bias", y: vac.B0b.trace.Ia, color: "--s1" }] });
+    legend(document.getElementById("vac-legend"), [{ name: "B0a, no bias", color: "--measured" }, { name: "B0b, bias 8000 counts", color: "--s1" }]);
+    const p6t = P6.lines.filter(l => l.trace);
+    const p6names = { B1ref: "B1ref 775/320, no bias", B1: "B1 775/320, bias", B2: "B2 775/320, bias + brake", B5: "B5 1100/240, bias + brake", B6: "B6 1200/220, bias + brake" };
+    legend(document.getElementById("p6-legend"), p6t.map((l, i) => ({ name: p6names[l.key] || l.key, color: SER[i] })));
+    const g6 = [], p6g = document.getElementById("p6-grid");
+    p6g.innerHTML = "";
+    [["Ip", "Plasma current", "kA", 2, 0, 10], ["phi", "Core flux", "V·s", 3, -0.12, 0.22], ["Ia", "AE Techron current", "A", 0, -40, 170], ["U_loop", "Loop voltage", "V", 2, -6, 10]]
+      .forEach(([k, title, unit, dg, lo, hi]) => {
+        lineChart(panel(p6g, title, unit + " · banks fire at 35 ms"), { x: p6t[0].trace.t, xmax: 135, ymin: lo, ymax: hi, unit, digits: dg, group: g6, height: 200, vlines: [P6.T0_ms],
+          series: p6t.map((l, i) => ({ name: p6names[l.key] || l.key, short: l.key, y: l.trace[k], color: SER[i] })) });
+      });
+    dumbbell(document.getElementById("p6-dumbbell"), P6.lines.map(l => ({ name: l.key + " · " + l.what.split(",")[0] + (l.key === "B1ref" ? ", no bias" : ""), with_position: l.nominal.duration_ms, flux_only: l.flux_only })),
+      { xmin: 55, xmax: 115, aLabel: "in the model" });
+    legend(document.getElementById("p6-dumbbell-legend"), [{ name: "model length", color: "--s2" }, { name: "flux and q only (position held)", color: "--s1" }]);
+    document.querySelector("#p6-table tbody").innerHTML = P6.lines.map(l => { const n = l.nominal;
+      return `<tr class="${l.key === "B2" ? "hl" : ""}"><td><b>${l.key}</b></td><td>${l.what}</td><td class="r">${fmt(n.duration_ms)} ms</td><td class="r">${fmt(l.flux_only)} ms</td><td class="r">${fmt(l.mc.duration_median_ms)} ms</td><td class="r">${l.start_failures}/40</td><td class="r">${fmt(n.phi_start_Vs, 3)} → ${fmt(n.phi_end_Vs, 3)} V·s</td><td class="r">${fmt(n.Ip_max_kA, 1)} kA</td><td class="r">${fmt(n.q_min, 1)}</td><td class="r">${fmt(n.U_loop_mean_V, 2)} V</td></tr>`; }).join("");
+    const S = D.sensitivity;
+    document.getElementById("sens-head").innerHTML = "<th>Line</th>" + S.variants.map(v => `<th class="r">${v}</th>`).join("");
+    document.querySelector("#sens-table tbody").innerHTML = S.rows.map(r => `<tr><td>${r.name}</td>` + r.values.map(v => `<td class="r">${v < 5 ? "fails" : v + " ms"}</td>`).join("") + "</tr>").join("");
+    document.getElementById("bias-ff").textContent = P6.bias_ff;
+    document.getElementById("commands6").innerHTML = P6.lines.map(r =>
+      `<div class="kv"><b>${r.key}</b> · ${r.what}</div><div class="cmd"><pre>${r.command.replace(/&/g, "&amp;").replace(/</g, "&lt;")} --comment "PID series P6 ${r.key}"</pre><button type="button" data-cmd="${encodeURIComponent(r.command + ' --comment "PID series P6 ' + r.key + '"')}">Copy</button></div>`).join("");
+
+    // traces
+    const tg = document.getElementById("traces-grid"), group = [];
+    const tr = D.traces;
+    const short = ["#55094 recipe", "gains 0", "Kp −1024", "Kp +2048", "R5 900 V"];
+    legend(document.getElementById("traces-legend"), tr.map((t, i) => ({ name: t.name, color: SER[i] })));
+    [["Ip", "Plasma current", "kA", 1, 0, 10], ["U_loop", "Loop voltage", "V", 2, -1, 9], ["phi", "Core flux", "V·s", 3, 0, 0.22],
+     ["q", "Edge safety factor q(a)", "", 1, 0, 10], ["Ia", "AE Techron current", "A", 0, -160, 160], ["shift", "Column drift toward the limiter", "share of a", 2, 0, 0.55]]
+      .forEach(([k, title, unit, dg, lo, hi]) => {
+        const svg = panel(tg, title, unit);
+        lineChart(svg, { x: tr[0].t, xmax: 85, series: tr.map((t, i) => ({ name: t.name, short: short[i], y: t[k], color: SER[i] })), ymin: lo, ymax: hi, unit, digits: dg, group, height: 200 });
+      });
+    document.querySelector("#traces-table tbody").innerHTML = tr.map((t, i) => { const s = t.summary;
+      return `<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${css(SER[i])};margin-right:8px"></span>${t.name}</td><td class="r">${fmt(s.duration_ms)} ms</td><td>${reasonPill(s.end_reason)}</td><td class="r">${fmt(s.Ip_max_kA, 2)} kA</td><td class="r">${fmt(s.q_min, 2)}</td><td class="r">${fmt(s.Ia_max_A, 0)} A</td><td class="r">${fmt(s.phi_end_Vs, 3)} V·s</td></tr>`; }).join("");
+
+    // revised series
+    document.querySelector("#revised-table tbody").innerHTML = D.revised.map(r => { const n = r.nominal, mc = r.mc;
+      const fails = mc.end_reasons["radiative collapse (burn-through failed)"] || 0;
+      return `<tr class="${r.key === "R5" ? "hl" : ""}"><td><b>${r.key}</b></td><td>${r.what}</td><td class="r">${fmt(n.duration_ms)} ms</td><td>${reasonPill(n.end_reason)}</td><td class="r">${fmt(r.flux_only)} ms</td><td class="r">${fmt(n.Ip_max_kA, 2)} kA</td><td class="r">${fmt(n.q_min, 2)}</td><td class="r">${fmt(mc.duration_median_ms)} ms</td><td class="r">${Math.round(100 * fails / mc.n)} %</td></tr>`; }).join("");
+    const parseWf = s => s.split(";").map(p => p.split(",").map(Number)).map(([t, v]) => [t / 1000, v]);
+    const wfX = Array.from({ length: 401 }, (_, i) => i * 0.25);
+    const interp = (pts, x) => { if (x < pts[0][0] || x > pts[pts.length - 1][0]) return 0; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [t0, v0] = pts[i - 1], [t1, v1] = pts[i]; return t1 > t0 ? v0 + (v1 - v0) * (x - t0) / (t1 - t0) : v1; } return 0; };
+    const wfRows = D.revised.filter(r => r.key !== "R6");
+    ["radial", "vertical"].forEach(k => {
+      lineChart(document.getElementById("wf-" + k), { x: wfX, xmax: 100, ymin: k === "radial" ? 0 : -18, ymax: k === "radial" ? 18 : 2, unit: "V", digits: 0, height: 190,
+        series: wfRows.map((r, i) => ({ name: r.key, y: wfX.map(x => interp(parseWf(r[k]), x)), color: SER[i] })) });
+    });
+    legend(document.getElementById("wf-legend"), wfRows.map((r, i) => ({ name: r.key + (r.key === "R1" ? " (#55094's)" : ""), color: SER[i] })));
+    document.getElementById("commands").innerHTML = D.revised.map(r =>
+      `<div class="kv"><b>${r.key}</b> · ${r.what}</div><div class="cmd"><pre>${r.command.replace(/&/g, "&amp;").replace(/</g, "&lt;")} --comment "PID series ${r.key}"</pre><button type="button" data-cmd="${encodeURIComponent(r.command + ' --comment "PID series ' + r.key + '"')}">Copy</button></div>`).join("");
+    document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+      const text = decodeURIComponent(b.dataset.cmd);
+      const done = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; });
+    }));
+
+    // original proposal table
+    document.querySelector("#proposal-table tbody").innerHTML = D.proposal.rows.map(r => { const n = r.nominal, mc = r.mc;
+      return `<tr><td class="mono">${r.name}</td><td>${r.what}</td><td class="r">${fmt(n.duration_ms)}</td><td>${reasonPill(n.end_reason)}</td><td class="r">${fmt(n.Ip_max_kA, 2)}</td><td class="r">${fmt(n.q_min, 2)}</td><td class="r">${fmt(n.dac_saturated_ms, 1)} ms</td><td class="r">${fmt(mc.duration_median_ms)}</td><td class="r">${fmt(mc.duration_max_ms)}</td><td class="r">${Math.round(100 * mc.short_fraction)} %</td></tr>`; }).join("");
+
+    // validation
+    const vg = document.getElementById("val-grid");
+    D.validation.forEach(v => {
+      const sub = `${v.U_bt.toFixed(0)}/${v.U_cd.toFixed(0)} V · ${v.p} mPa · measured ${fmt(v.measured_ms)} ms · model ${fmt(v.model_ms)} ms`;
+      const g = [];
+      lineChart(panel(vg, `#${v.shot} plasma current`, sub), { x: v.t, xmax: 72, ymin: 0, ymax: 14, unit: "kA", digits: 2, group: g, height: 170,
+        series: [{ name: "measured", y: v.Ip_meas, color: "--measured", width: 1.6 }, { name: "model", y: v.Ip_model, color: "--s1" }] });
+      lineChart(panel(vg, `#${v.shot} loop voltage`, "V, clipped at 14 V"), { x: v.t, xmax: 72, ymin: -1, ymax: 12, unit: "V", digits: 2, group: g, height: 170,
+        series: [{ name: "measured", y: v.U_meas, color: "--measured", width: 1.2 }, { name: "model", y: v.U_model, color: "--s1" }] });
+    });
+
+    // PID shots
+    const pg = document.getElementById("pid-grid");
+    D.pid.forEach(p => {
+      const sub = (p.Ki ? `Ki = ${p.Ki}` : "feed-forward only") + ` · setpoint ${p.setpoint}`;
+      const g = [];
+      lineChart(panel(pg, `#${p.shot} DAC A`, sub), { x: p.t, xmax: 35, ymin: -2.4, ymax: 2.4, unit: "V", digits: 2, group: g, height: 160, vlines: [p.plasma_end_ms],
+        series: [{ name: "measured", y: p.dac_meas, color: "--measured", width: 1.6 }, { name: "model", y: p.dac_model, color: "--s1" }] });
+      lineChart(panel(pg, `#${p.shot} AE Techron current`, "A (scope clips at ±150 A)"), { x: p.t, xmax: 35, ymin: -170, ymax: 170, unit: "A", digits: 0, group: g, height: 160, vlines: [p.plasma_end_ms],
+        series: [{ name: "measured", y: p.Ia_meas, color: "--measured", width: 1.6 }, { name: "model", y: p.Ia_model, color: "--s1" }] });
+    });
+  }
+  fetch("data.json").then(r => r.json()).then(D => {
+    DATA = D; lastW = document.documentElement.clientWidth; render(D);
+    let timer = null;
+    window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => {
+      const w = document.documentElement.clientWidth; if (Math.abs(w - lastW) > 30) { lastW = w; render(DATA); } }, 200); });
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", () => render(DATA));
+    new MutationObserver(() => render(DATA)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }).catch(err => {
+    document.querySelectorAll(".grid2, .grid3").forEach(n => n.innerHTML = '<p class="loading">The chart data (data.json) did not load: ' + err + '</p>');
+  });
+})();
+</script>

@@ -75,12 +75,18 @@ class Plasma0D:
     def a_eff(self):
         return self.m.a * max(1.0 - math.hypot(self.shift_r, self.shift_z), 0.05)
 
+    def _area_factor(self):
+        """(a / a_eff)^2 with aeff_model 1 (the current channel's cross-section), else 1."""
+        if self.P.aeff_model != 1:
+            return 1.0
+        return (self.m.a / self.a_eff()) ** 2
+
     def resistance(self):
         """Loop resistance [ohm] from Spitzer, scaled from the KB's Te0 formula (Zeff = 3)."""
         Te = max(self.Te, 0.5)
-        # nominal radius: a displaced column keeps its current channel; the shift only
-        # matters through q at the limiter and the end criterion
-        R = self.P.spitzer_coef * (self.zeff / 3.0) / Te**1.5
+        # aeff_model 0: nominal radius (a displaced column keeps its current channel; the shift only matters through q at
+        # the limiter and the end criterion). aeff_model 1: the channel is the column inside the limiter, radius a_eff
+        R = self.P.spitzer_coef * (self.zeff / 3.0) / Te**1.5 * self._area_factor()
         if self.P.en_model >= 1 and self.n_e > 0:
             R *= 1.0 + EN_COEF * sigma_en_of(self.P, Te) * self.n0 / self.n_e * Te * Te / self.zeff
         return min(R, 5.0)
@@ -218,13 +224,14 @@ class Plasma0D:
         balance = P.dens_model == 1
         n0, Q = self.n0, self.Q
         inv_tau_p, R_rec, k_w, k_we = 1.0 / P.tau_p, P.recycling, P.k_wall, P.k_wall_exp
-        r_coef = P.spitzer_coef * (self.zeff / 3.0)
+        area = self._area_factor()                           # aeff_model 1: the column's cross-section
+        r_coef = P.spitzer_coef * (self.zeff / 3.0) * area
         Pohm_I2 = (abs(Ip) - self.I_re) ** 2                 # the thermal electrons carry Ip - I_re
         rad_coef = self.f_Z * P.Lz_peak * self.V
         inv_Lz_Te, inv_Lz_w = 1.0 / P.Lz_Te, 1.0 / P.Lz_width
         imp_wall = P.imp_model == 1                          # wall impurity source (round 5)
         Yw, inv_tau_Z, Z, Z2, nZw = P.wall_yield, 1.0 / P.tau_Z, P.Z_imp, P.Z_imp**2, self.nZw
-        r_base, rad_base = P.spitzer_coef / 3.0, P.Lz_peak * self.V
+        r_base, rad_base = P.spitzer_coef / 3.0 * area, P.Lz_peak * self.V
         lz_tab = P.lz_model == 1                             # non-coronal C/O table (round 5)
         if lz_tab:
             age = max(self.t_now - (self.t_start if self.t_start is not None else self.t_now), 1e-6)

@@ -122,14 +122,14 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <header class="col">
     <div class="eyebrow">GOLEM tokamak · real_time_pid · discharge model</div>
     <h1>GOLEM Long-Discharge Simulations</h1>
-    <p class="lede">A 0D model of GOLEM, calibrated on 2026 shots, run against the PID long-discharge proposal. What limits the plasma length today, how the AE Techron can pre-bias the transformer core for about 45 % more flux, and which shots to take next.</p>
-    <div class="meta"><span>29 Nov 2026</span><span>model: golem_model/ (calibrate.py, gm/)</span><span>record: #55094, 59.4 ms</span></div>
+    <p class="lede">A 0D model of GOLEM, calibrated on 2026 shots, run against the PID long-discharge proposal. What limits the plasma length today, how the AE Techron can pre-bias the transformer core for about 40 % more flux swing, and which shots to take next. Numbers rebuilt on the joint refit of 2 December.</p>
+    <div class="meta"><span>2 Dec 2026 (first version 29 Nov)</span><span>model: golem_model/ (calibrate.py, gm/), joint refit of 2 Dec</span><span>record: #55094, 59.4 ms</span></div>
   </header>
 
   <section class="findings" aria-label="Main findings">
-    <div class="finding"><div class="k">≈ 60 ms</div><div class="t">Today's limit: the position waveforms</div><p>#55094's radial and vertical waveforms ramp to 0 V between 50 and 65 ms. In the model the column then reaches the limiter, just where the measured records end (62–63 ms).</p></div>
-    <div class="finding"><div class="k">0.20 → 0.28 V·s</div><div class="t">Pre-bias the core</div><p>Feed-forward drives the AE Techron to +147 A before the Ecd bank fires and pushes the core to −0.09 V·s. Released at breakdown, it leaves about 45 % more flux, and it starts burn-through more reliably.</p></div>
-    <div class="finding"><div class="k">61 → 77 ms</div><div class="t">At today's banks</div><p>775/320 V with delayed timing: 61 ms without bias, 74.5 ms with it, 77 ms with feed-forward braking. A lower U_cd and more Bt reach 93–108 ms in the model.</p></div>
+    <div class="finding"><div class="k">≈ 50 ms</div><div class="t">Today's limit: the transformer flux</div><p>Every 775–1000 V line of the proposal ends on the flux quench at 49.5–54.8 ms in the model, with the core at 0.18 V·s, whatever the PID, the setpoint or the position waveform does. The model quenches about 6 ms early on #55094's recipe (53.4 against 59.4 ms measured).</p></div>
+    <div class="finding"><div class="k">0.21 → 0.29 V·s</div><div class="t">Pre-bias the core</div><p>Feed-forward drives the AE Techron to about +140 A before the Ecd bank fires and pushes the core to −0.085 V·s (vacuum). Released at breakdown, it leaves about 40 % more swing. It no longer improves burn-through in the model.</p></div>
+    <div class="finding"><div class="k">50 → 56 ms</div><div class="t">At today's banks, the column becomes the limit</div><p>775/320 V with delayed timing: 50 ms without bias, 52 ms with it, 56 ms with feed-forward braking. Every biased line then ends on q(a) &lt; 2 with flux left: held in place, the column would give 65–84 ms. A lower U_cd and more Bt reach 61–83 ms (87–103 ms held).</p></div>
     <div class="finding"><div class="k">68 A/V · Kp &lt; 0</div><div class="t">The PID side is known</div><p>Measured on 14 shots: DAC A full scale commands ±150 A, as much as #55094's open-loop waveform. Shots 54969–54983 show that a positive gain drives the wrong way.</p></div>
   </section>
 
@@ -147,7 +147,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <h2 id="prebias">Pre-biasing the core</h2>
   <div class="col">
     <p>Every long shot so far ended after about 0.2 V·s, counted from a core that starts at zero flux. The bank can swing it only from zero to saturation. Iron-core tokamaks get around this with a bias current: STOR-M normally runs with one and ran without it only "to obtain an earlier iron core saturation" (Mitarai et al., PLASMA 2014).</p>
-    <p>On GOLEM the AE Techron winding can be the bias winding. <code>waveform_FF</code> acts from the FPGA trigger at t = 0, whatever the gains. So the feed-forward can drive +147 A while the primary is still open, which pushes the core to negative flux. The banks then fire at 35 ms, the bias is released over 4 ms, and the bank swings the core from about −0.09 V·s.</p>
+    <p>On GOLEM the AE Techron winding can be the bias winding. <code>waveform_FF</code> acts from the FPGA trigger at t = 0, whatever the gains. So the feed-forward can drive +147 A while the primary is still open, which pushes the core to negative flux. The banks then fire at 35 ms, the bias is released over 4 ms, and the bank swings the core from about −0.085 V·s (−0.072 V·s at breakdown in the plasma lines).</p>
   </div>
   <figure>
     <div class="grid2">
@@ -155,7 +155,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
       <div class="panel"><h4>Vacuum test: AE Techron current</h4><div class="sub">A · feed-forward 8000 counts</div><svg id="vac-ia" class="chart" role="img" aria-label="AE Techron current in the two vacuum test shots"></svg></div>
     </div>
     <div class="legend" id="vac-legend"></div>
-    <figcaption>The prediction to test first. Without bias the core swings 0.214 V·s; with bias it sits at −0.101 V·s when the bank fires and swings 0.315 V·s. During the bias the loop voltage stays above −4.8 V, and Bt is off, so nothing breaks down.</figcaption>
+    <figcaption>The prediction to test first. Without bias the core swings 0.209 V·s; with bias it sits at −0.085 V·s when the bank fires and swings 0.293 V·s. During the bias the loop voltage stays above −4.0 V, and Bt is off, so nothing breaks down.</figcaption>
   </figure>
   <div class="legend" id="p6-legend"></div>
   <div class="grid2" id="p6-grid"></div>
@@ -168,9 +168,9 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="col">
     <h3>What the model found</h3>
     <ul class="tight">
-      <li><b>More flux:</b> the plasma draws 0.27 V·s instead of 0.19 V·s. The gain is +11 to +20 ms in every variant tried (table below).</li>
-      <li><b>Easier start:</b> releasing the bias adds about 2.4 V of loop voltage at breakdown. Burn-through failures drop from 9/40 to 0–1/40, and U_cd can come down to 220–260 V. That lowers Ip and the loop voltage, so the flux lasts longer.</li>
-      <li><b>Brake, don't drive late:</b> positive feed-forward through the flat top lowers the loop voltage. Switching to negative current when the bank fades (tested at 70–100 ms) raised Ip and ended every shot sooner than steady braking.</li>
+      <li><b>More flux, but the column runs out first:</b> the biased lines start from −0.072 V·s and draw 0.19–0.21 V·s, against 0.17 V·s without bias. Every one of them ends on q(a) &lt; 2, 13–28 ms before its flux would run out, as Bt decays and the shaped radial waveform ramps down. The position program, not the flux, now sets the length of a biased shot.</li>
+      <li><b>Lower U_cd:</b> releasing the bias adds about 2.4 V of loop voltage at breakdown, so U_cd can come down to 220–260 V. That lowers Ip and the loop voltage, so the flux lasts longer. Since the refit of 2 December the model's start failures are a fast-quench hazard in the ramp-up that the coil does not change: 6–11/40 with the bias, 9/40 without.</li>
+      <li><b>Brake, don't drive late:</b> positive feed-forward through the flat top lowers the loop voltage. Switching to negative current when the bank fades (tested at 70–100 ms) raised Ip and ended every shot sooner than steady braking (runs of 29 Nov, not repeated).</li>
       <li><b>No PID needed for the gain:</b> B1–B6 run with Kp = 0, so they need no K1 fix. The PID (B7) adds reproducibility, not length.</li>
     </ul>
   </div>
@@ -199,12 +199,12 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="note"><b>Operator only.</b> These are text proposals. The operator checks each line with <code>./Dirigent.sh --dry-run</code> and fires it. Agents never run <code>Dirigent.sh</code>, <code>Cn</code> or <code>Conductor.sh</code>. Lines with <code>FPGA_bitstream_version='1.2.0'</code> need the 75 ms bitstream built and loaded first, and the scope records lengthened to at least 90 ms by hand.</div>
 
   <div class="steps" id="phases">
-    <div class="step"><div class="tag">0</div><div><h3>Reference with the PID loaded, gains 0</h3><p>R1 below. This is #55094's recipe without the open-loop waveform, on the new bitstream. Model: about 60 ms, ended by the position ramp-down.</p></div></div>
-    <div class="step"><div class="tag">1</div><div><h3>Sign check: Kp −256, then one Kp +256</h3><p>Shots 54969–54983 already show that a positive gain drives the coil the wrong way. Read the sign from the AE Techron current against the error, not from the length: the two differ by under 0.5 ms in the model. Expected q min: 3.8 (−256) against 3.6 (+256).</p></div></div>
-    <div class="step"><div class="tag">2</div><div><h3>Gain ladder, negative only: −512, −1024, −2048</h3><p>Model: Ip trimmed by 0.1–0.5 kA, q min up from 3.7 to 4.3. −2048 saturates DAC A on a 6 kA setpoint; settle on Kp* = −1024 unless −2048 is clearly better.</p></div></div>
-    <div class="step"><div class="tag">3</div><div><h3>Flat-top level at Kp*: SP50, SP60, SP70</h3><p>SP50 gives the lowest loop voltage (2.66 V, against 2.81 V) and the most flux left over. With #55094's position waveforms all three still end at about 60 ms; the difference shows only once the position program lasts longer.</p></div></div>
-    <div class="step"><div class="tag">4</div><div><h3>Position program that lasts: R2, R3</h3><p>The new step. The radial waveform peaks at 16 V around 40–50 ms and tapers to 0 V at about 80 ms. Scan the radial amplitude ×1.0 / ×1.25. A flat 16 V held to 70 ms over-pushes the column in the model (about 53 ms).</p></div></div>
-    <div class="step"><div class="tag">5</div><div><h3>More Bt: R4 (850 V), R5 (900 V); R6 for comparison</h3><p>More Bt means a hotter plasma and a lower loop voltage. Model: 67.6–68 ms. R6 swaps the PID for #55094's open-loop waveform and lands at the same length; the PID's gain is in reproducibility and q, not in flux. 75 ms is beyond the flux limit at 775–900 V.</p></div></div>
+    <div class="step"><div class="tag">0</div><div><h3>Reference with the PID loaded, gains 0</h3><p>R1 below. This is #55094's recipe without the open-loop waveform, on the new bitstream. Model: 50 ms, ended by the flux quench (#55094 itself ran 59 ms; the model quenches about 6 ms early on this recipe).</p></div></div>
+    <div class="step"><div class="tag">1</div><div><h3>Sign check: Kp −256, then one Kp +256</h3><p>Shots 54969–54983 already show that a positive gain drives the coil the wrong way. Read the sign from the AE Techron current against the error, not from the length: the two differ by 0.2 ms in the model. Expected Ip max: 9.3 kA (−256) against 9.6 kA (+256).</p></div></div>
+    <div class="step"><div class="tag">2</div><div><h3>Gain ladder, negative only: −512, −1024, −2048</h3><p>Model: Ip max trimmed from 9.45 kA to 9.2, 9.0 and 8.6 kA; q min stays at 3.0–3.1 and the length at 50 ms. −2048 saturates DAC A for 9 ms on a 6 kA setpoint; settle on Kp* = −1024 unless −2048 is clearly better.</p></div></div>
+    <div class="step"><div class="tag">3</div><div><h3>Flat-top level at Kp*: SP50, SP60, SP70</h3><p>All three end on the flux quench at 49.5–50.6 ms in the model, with mean loop voltages of 3.30–3.37 V. SP50 saturates DAC A for 9.5 ms. <b>Re-breakdown:</b> after the quench of SP50 and SP60 the model's avalanche reaches breakdown again (margin 1.00 at 55 ms) while the PID holds the coil current; watch for a second current pulse after the quench.</p></div></div>
+    <div class="step"><div class="tag">4</div><div><h3>Position program that lasts: R2, R3</h3><p>The radial waveform peaks at 16 V around 40–55 ms and tapers to 0 V by 59 ms. Scan the radial amplitude ×1.0 / ×1.25. At 775/320 V the model ends both on the flux quench at 51 ms, so the position program matters only once the flux lasts longer (Phase 6).</p></div></div>
+    <div class="step"><div class="tag">5</div><div><h3>More Bt: R4 (850 V), R5 (900 V); R6 for comparison</h3><p>More Bt means a hotter plasma and a lower loop voltage. Model: 52 ms for R4 and R5, 55 ms for R6, which swaps the PID for #55094's open-loop waveform; the PID's gain is in reproducibility and q, not in flux. 60 ms is beyond the flux limit at 775–900 V in this model.</p></div></div>
     <div class="step"><div class="tag">6</div><div><h3>Pre-bias the core: B0 → B7</h3><p>Needs a PID window of about 130 ms and Conductor's breakpoint cap raised to 130 ms. Bitstream 1.3.0 (130 ms window on the existing 24-bit counter, K1 fixed) is built (clean, timing met, 2026-11-30) from the dirigent branch <code>pid-v1.3.0</code> but not yet on the board, and the Conductor checks on <code>real-time-pid-kp-kd</code> are not merged, so a bench test with no plasma comes first. Also needs t_Bt/t_cd at 34.8/35 ms, and records of at least 170 ms. First the vacuum pair B0a/B0b, run through Conductor. Then B1ref/B1 interleaved, then braking (B2), U_cd stepped down only while breakdown holds (B3), then Bt up (B4–B6). B7 adds the PID and needs K1 fixed.</p></div></div>
   </div>
 
@@ -235,7 +235,7 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <h3>Plasma current and loop voltage, measured against model</h3>
   <div class="legend"><span style="color:var(--measured)"><i></i>measured</span><span style="color:var(--s1)"><i></i>model</span></div>
   <div class="grid2" id="val-grid"></div>
-  <p class="kv">#54785 (12 kA) shows the weak spot: at high current the position model ends the shot far too early.</p>
+  <p class="kv">#54785 (12 kA): the model now ends it on the flux quench at 47.6 ms, 3.3 ms before the measured end; since the position refits the column no longer limits it. #55075 is the opposite case: the model runs 15 ms past its measured end.</p>
 
   <h3>Closed-loop PID shots with the AE Techron scope</h3>
   <div class="col"><p>Bitstream 1.0.0, Ki only (54975, 54978, 54983) and feed-forward only (54984). These shots set the amplifier gain and checked the FPGA model. The PID sees Ip alone, not Ip plus the chamber current.</p></div>
@@ -255,11 +255,11 @@ ul.tight { padding-left: 1.2rem; margin: 0.5rem 0; } ul.tight li { margin: 0.25r
   <div class="col">
     <h3>Known limits</h3>
     <ul class="tight">
-      <li><b>Position:</b> no position measurement exists in the Conductor era. Every conclusion that turns on the position waveforms is a direction to scan, not a setting.</li>
+      <li><b>Position:</b> no radial position measurement exists. The Conductor era records none, and the legacy limiter Mirnov coils were healthy on only 64 of 497 shots (README 2026-12-02). Every conclusion that turns on the position waveforms, including the q(a) &lt; 2 ends of the biased lines, is a direction to scan, not a setting.</li>
       <li><b>Validity domain:</b> U_Bt 740–900 V, U_cd 290–400 V, 10–12 mPa, Ip up to about 9 kA.</li>
       <li><b>AE Techron limits:</b> its voltage compliance and current limit were never reached in the data. The bias holds about 147 A for 30 ms; check the amplifier's pulse rating.</li>
       <li><b>Core negative branch:</b> the pre-bias numbers assume the core curve is symmetric and ignore hysteresis and remanence. The B0 vacuum pair measures this.</li>
-      <li><b>Not modelled:</b> runaway electrons, core hysteresis, remanent flux.</li>
+      <li><b>Not modelled:</b> runaway electrons (implemented, off), core hysteresis, remanent flux. The "How much of it is model" table is from the sensitivity runs of 29 Nov and was not repeated on the refitted model.</li>
       <li><b>To check on the machine:</b> HANDOFF (21 Nov) says Conductor's current stabilization never powers the AE Techron. The U_loop of #55094, #55118, #54785 and #55075 shows it was powered.</li>
     </ul>
   </div>
